@@ -374,6 +374,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     })();
   </script>
+  <script>
+    (function () {
+      if (location.hostname.indexOf('github.io') === -1) return;
+      var SB_URL = 'https://mrlwnewsdjmtomuqgzdx.supabase.co';
+      var SB_KEY = 'sb_publishable_MdsCFHQM3mi6KWKQgRKdVw_31OcPbEq';
+      var LOCAL_ONLY = { rkic_role: 1, rkic_user_email: 1, rkic_user_name: 1 };
+      var origSet = Storage.prototype.setItem;
+      var syncing = false;
+      function pushKey(k, v) {
+        if (!k || k.indexOf('rkic_') !== 0 || LOCAL_ONLY[k]) return;
+        fetch(SB_URL + '/rest/v1/app_state', {
+          method: 'POST',
+          headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates' },
+          body: JSON.stringify({ key: k, value: v, updated_at: new Date().toISOString() })
+        }).catch(function () {});
+      }
+      Storage.prototype.setItem = function (k, v) {
+        origSet.call(this, k, v);
+        if (!syncing) pushKey(k, String(v));
+      };
+      fetch(SB_URL + '/rest/v1/app_state?select=key,value', {
+        headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
+      }).then(function (r) { return r.ok ? r.json() : []; }).then(function (rows) {
+        if (!Array.isArray(rows) || !rows.length) return;
+        var changed = false;
+        syncing = true;
+        rows.forEach(function (row) {
+          if (!row || !row.key || LOCAL_ONLY[row.key]) return;
+          var nextVal = typeof row.value === 'string' ? row.value : JSON.stringify(row.value);
+          if (localStorage.getItem(row.key) !== nextVal) {
+            origSet.call(localStorage, row.key, nextVal);
+            changed = true;
+          }
+        });
+        syncing = false;
+        if (changed && location.hostname.indexOf('github.io') !== -1) {
+          var last = Number(sessionStorage.getItem('rkic_sb_reload') || '0');
+          if (Date.now() - last > 3000) {
+            sessionStorage.setItem('rkic_sb_reload', String(Date.now()));
+            location.reload();
+          }
+        }
+      }).catch(function () { syncing = false; });
+    })();
+  </script>
 
 
 </body></html>
