@@ -574,6 +574,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>
     (function () {
       if (location.hostname.indexOf('github.io') === -1) return;
+      var ROUTE_MAP = {'sign-in/SignIn.html':'sign_in/code.html','home/Home.html':'home_dashboard/code.html','calendar/Calendar.html':'rkic_calendar/code.html','training-plans/TrainingPlans.html':'training_plans/code.html','training-detail/TrainingDetail.html':'training_detail/code.html','my-workouts/MyWorkouts.html':'my_workouts/code.html','admin-panel/AdminPanel.html':'admin_panel/code.html','community/Community.html':'community/code.html','messages/Messages.html':'messages/code.html','athlete-profile/AthleteProfile.html':'athlete_profile/code.html','edit-profile/EditProfile.html':'edit_profile/code.html'};
+      function mapHref(h){if(!h)return h;for(var k in ROUTE_MAP){if(h.indexOf(k)!==-1)return h.replace(k,ROUTE_MAP[k]);}return h;}
+      document.querySelectorAll('a[href]').forEach(function(a){a.setAttribute('href',mapHref(a.getAttribute('href')));});
+      document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(a)a.setAttribute('href',mapHref(a.getAttribute('href')));},true);
       var SB_URL = 'https://mrlwnewsdjmtomuqgzdx.supabase.co';
       var SB_KEY = 'sb_publishable_MdsCFHQM3mi6KWKQgRKdVw_31OcPbEq';
       var LOCAL_ONLY = { rkic_role: 1, rkic_user_email: 1, rkic_user_name: 1 };
