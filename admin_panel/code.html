@@ -1,0 +1,948 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — RKIC Athletic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#AAC7FF',
+        'on-primary': '#002F65',
+        'primary-container': '#0264C8',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#95CCFF',
+        'on-secondary': '#003352',
+        'secondary-container': '#04A8FF',
+        'on-secondary-container': '#00233B',
+        'tertiary': '#FFB693',
+        'on-tertiary': '#562000',
+        'tertiary-container': '#AC4700',
+        'on-tertiary-container': '#FFDED0',
+        'discipline-green': '#00DC7D',
+        'on-discipline-green': '#002414',
+        'discipline-gold': '#FFB800',
+        'on-discipline-gold': '#291B00',
+        'discipline-red': '#FF4252',
+        'on-discipline-red': '#290005',
+        'discipline-red-text': '#FF858F',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#03122E',
+        'on-background': '#F1F5FF',
+        'surface': '#03122E',
+        'surface-dim': '#020C21',
+        'surface-bright': '#1B2A46',
+        'surface-container-lowest': '#000D28',
+        'surface-container-low': '#0B1B37',
+        'surface-container': '#101F3B',
+        'surface-container-high': '#1B2A46',
+        'surface-container-highest': '#263452',
+        'on-surface': '#F1F5FF',
+        'surface-variant': '#22304D',
+        'on-surface-variant': '#B8C6EB',
+        'outline': '#8C919E',
+        'outline-variant': '#22304D',
+        'inverse-surface': '#D8E2FF',
+        'inverse-on-surface': '#0B1B37',
+        'inverse-primary': '#005CBA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Red Hat Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '0.75px', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '24px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'carousel-slide': '240ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'carousel-slide': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'carousel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,700;0,800;1,700;1,800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+  <div class="relative min-h-[884px] w-full max-w-md mx-auto flex flex-col justify-between px-page-margin py-gutter-md overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="relative flex flex-col gap-gutter-md">
+      <!-- Club Brand Logo -->
+      <section aria-label="Club Identity" class="flex flex-col items-center">
+        <img src="images/image_1.png" alt="RKIC — RK Inlinecenter Performance: Results, Knowledge, Innovation, Community" class="w-full mx-auto object-contain mix-blend-lighten">
+      </section>
+
+      <!-- Top Back Navigation -->
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <a href="../home/Home.html" class="inline-flex items-center gap-gutter-xs text-secondary font-body hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container rounded-sm">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+          <span data-design-text-token="body-lg" class="font-body text-body-lg">Back</span>
+        </a>
+
+        <span class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm uppercase tracking-wide">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">admin_panel_settings</span>
+          Admin Only
+        </span>
+      </header>
+
+      <!-- Access Denied State (for non-admin role) -->
+      <section id="access-denied-box" hidden class="rounded-md bg-surface-container border border-discipline-red p-gutter-lg flex flex-col items-center text-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-display-lg-mobile text-discipline-red-text" aria-hidden="true">lock</span>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-on-surface">Admin Access Only</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">This section is restricted to club administrators and coaches.</p>
+        <a href="../home/Home.html" class="inline-flex items-center gap-1 px-gutter-md py-2 rounded-md bg-primary-container text-on-primary-container font-label text-label-md uppercase tracking-wide">Back to Home</a>
+      </section>
+
+      <!-- Main Admin Content -->
+      <div id="admin-content" class="flex flex-col gap-gutter-md">
+        <!-- Page Title -->
+        <section aria-label="Admin Panel Title" class="flex flex-col items-start gap-gutter-xs">
+          <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile uppercase italic text-on-surface tracking-wide">ADMIN PANEL</h1>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-secondary">COACH &amp; CLUB MANAGEMENT</p>
+        </section>
+
+        <!-- Section Ribbon: QUICK ACTIONS -->
+        <div class="relative flex items-center">
+          <div class="relative -ml-page-margin pl-page-margin pr-gutter-lg py-gutter-xs bg-gradient-to-r from-surface via-surface-container-low to-primary-container flex items-center">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md uppercase italic text-on-primary-container tracking-wide">QUICK ACTIONS</span>
+            <span class="pointer-events-none absolute top-0 -right-3 bottom-0 w-6 bg-primary-container -skew-x-[30deg]" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <!-- Quick Management Links -->
+        <section aria-label="Management Shortcuts" class="grid grid-cols-2 gap-gutter-sm">
+          <a href="../training-plans/TrainingPlans.html" class="rounded-md bg-gradient-to-r from-secondary-container/30 via-secondary-container/10 to-surface-container border border-secondary-container p-gutter-md flex flex-col gap-gutter-xs hover:brightness-110 transition-all">
+            <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">fitness_center</span>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface leading-tight">Training Plans</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Add &amp; edit sessions</span>
+          </a>
+
+          <a href="../calendar/Calendar.html" class="rounded-md bg-gradient-to-r from-primary-container/35 via-primary-container/15 to-surface-container border border-primary-container p-gutter-md flex flex-col gap-gutter-xs hover:brightness-110 transition-all">
+            <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface leading-tight">Club Calendar</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Manage events</span>
+          </a>
+        </section>
+
+        <!-- Section Ribbon: ATHLETES -->
+        <div class="relative flex items-center justify-between gap-gutter-sm">
+          <div class="relative -ml-page-margin pl-page-margin pr-gutter-lg py-gutter-xs bg-gradient-to-r from-surface via-surface-container-low to-primary-container flex items-center">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md uppercase italic text-on-primary-container tracking-wide">ATHLETES</span>
+            <span class="pointer-events-none absolute top-0 -right-3 bottom-0 w-6 bg-primary-container -skew-x-[30deg]" aria-hidden="true"></span>
+          </div>
+
+          <button id="open-add-athlete-btn" type="button" class="inline-flex items-center gap-1 px-gutter-sm py-1.5 rounded-md bg-primary-container text-on-primary-container font-label text-label-sm uppercase tracking-wide hover:brightness-110 transition-all">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">person_add</span>
+            Add Athlete
+          </button>
+        </div>
+
+        <!-- Add Athlete Inline Form -->
+        <form id="add-athlete-form" hidden class="rounded-md bg-surface-container border border-primary-container/60 p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface uppercase">New Athlete</span>
+            <button id="cancel-add-athlete-btn" type="button" class="text-on-surface-variant hover:text-on-surface" aria-label="Close form">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="athlete-name-input" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Full Name</label>
+            <input id="athlete-name-input" type="text" required placeholder="Simona Kováčová" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-2 text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-1">
+              <label for="athlete-email-input" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Email</label>
+              <input id="athlete-email-input" type="email" required placeholder="simona@rkic.sk" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-2 text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="athlete-init-password" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Initial Password</label>
+              <input id="athlete-init-password" type="text" value="rkic2026" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-2 font-mono text-body-md text-on-surface focus:border-secondary-container focus:ring-0">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-1">
+              <label for="athlete-group-select" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Category</label>
+              <select id="athlete-group-select" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-2 text-body-md text-on-surface focus:border-secondary-container focus:ring-0">
+                <option value="Senior • Inline">Senior • Inline</option>
+                <option value="Junior • Inline">Junior • Inline</option>
+                <option value="Youth • Inline">Youth • Inline</option>
+                <option value="Senior • Bike">Senior • Bike</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="athlete-role-select" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Role</label>
+              <select id="athlete-role-select" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-2 text-body-md text-on-surface focus:border-secondary-container focus:ring-0">
+                <option value="Athlete">Athlete</option>
+                <option value="Admin">Admin</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-1">
+            <button type="submit" class="inline-flex items-center gap-1 px-gutter-md py-2 rounded-md bg-primary-container text-on-primary-container font-label text-label-md uppercase tracking-wide hover:brightness-110 transition-all">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check</span>
+              Save Athlete
+            </button>
+          </div>
+        </form>
+
+        <!-- Athlete Roster List -->
+        <section id="athletes-list" aria-label="Club Athletes" class="flex flex-col gap-gutter-sm">
+          <button type="button" data-athlete="Jolka Test" data-meta="Senior • Inline" class="athlete-row w-full text-left rounded-md bg-surface-container border border-outline-variant hover:border-secondary-container p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors">
+            <div class="flex flex-col gap-0.5">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Jolka Test</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Senior • Inline</p>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-secondary-container/20 border border-secondary-container text-secondary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Athlete</span>
+              </span>
+              <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">chevron_right</span>
+            </div>
+          </button>
+
+          <button type="button" data-athlete="Marek Kováč" data-meta="Junior • Inline" class="athlete-row w-full text-left rounded-md bg-surface-container border border-outline-variant hover:border-secondary-container p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors">
+            <div class="flex flex-col gap-0.5">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Marek Kováč</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Junior • Inline</p>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-secondary-container/20 border border-secondary-container text-secondary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Athlete</span>
+              </span>
+              <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">chevron_right</span>
+            </div>
+          </button>
+
+          <button type="button" data-athlete="Lukáš Novák" data-meta="Senior • Bike" class="athlete-row w-full text-left rounded-md bg-surface-container border border-outline-variant hover:border-secondary-container p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors">
+            <div class="flex flex-col gap-0.5">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Lukáš Novák</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Senior • Bike</p>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Admin</span>
+              </span>
+              <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">chevron_right</span>
+            </div>
+          </button>
+        </section>
+
+        <!-- Selected Athlete Management Panel -->
+        <section id="athlete-detail-panel" hidden aria-label="Selected Athlete Management" class="rounded-md bg-surface-container-high border border-secondary-container p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-xs">
+            <div class="flex flex-col gap-0.5">
+              <h3 id="selected-athlete-name" data-design-text-token="headline-md" class="font-headline text-headline-md uppercase italic text-on-surface">Jolka Test</h3>
+              <p id="selected-athlete-meta" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Senior • Inline</p>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <a id="selected-athlete-workouts-link" href="../my-workouts/MyWorkouts.html?athlete=Jolka%20Test" class="inline-flex items-center gap-1 px-gutter-sm py-1.5 rounded-md bg-primary-container text-on-primary-container font-label text-label-sm uppercase tracking-wide hover:brightness-110 transition-all">
+                <span>Workouts</span>
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
+              </a>
+              <button id="close-athlete-detail-btn" type="button" aria-label="Close athlete panel" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-secondary hover:text-on-surface hover:bg-surface-container transition-colors">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Unified Athlete Card Tabs -->
+          <div role="tablist" aria-label="Athlete management tabs" class="grid grid-cols-3 gap-1 rounded-md bg-surface-container-low p-1 border border-outline-variant">
+            <button id="tab-btn-profile" type="button" role="tab" aria-selected="true" class="px-2 py-1.5 rounded font-label text-label-sm uppercase tracking-wide bg-primary-container text-on-primary-container transition-colors">Profile</button>
+            <button id="tab-btn-testing" type="button" role="tab" aria-selected="false" class="px-2 py-1.5 rounded font-label text-label-sm uppercase tracking-wide text-on-surface-variant hover:text-on-surface transition-colors">Testing</button>
+            <button id="tab-btn-plan" type="button" role="tab" aria-selected="false" class="px-2 py-1.5 rounded font-label text-label-sm uppercase tracking-wide text-on-surface-variant hover:text-on-surface transition-colors">Plan &amp; Zones</button>
+          </div>
+
+          <!-- Tab 3: Monthly Plan, Attendance & HR Zone Distribution -->
+          <div id="admin-tab-plan" class="hidden flex flex-col gap-gutter-sm">
+            <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Monthly Plan</span>
+                <span id="admin-plan-summary" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tabular-nums">19 / 26 Done (73%)</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <label for="admin-plan-target" class="font-label text-label-sm uppercase text-on-surface-variant">Target</label>
+                <input id="admin-plan-target" type="number" min="1" max="60" value="26" class="w-16 rounded-sm bg-surface-container border border-outline-variant px-2 py-1 text-center font-mono text-body-md text-on-surface tabular-nums focus:border-secondary-container focus:ring-0">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Uploaded Workouts (Synced from Athlete)</span>
+              <div id="admin-attendance-list" class="flex flex-col gap-1 max-h-40 overflow-y-auto"></div>
+            </div>
+
+            <form id="admin-plan-form" class="flex flex-col gap-gutter-xs pt-1 border-t border-outline-variant">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">HR Zone Time (%)</span>
+                <input id="admin-plan-time" type="text" value="13h 33m" aria-label="Total training time" class="w-24 rounded-sm bg-surface-container-low border border-outline-variant px-2 py-1 text-right font-mono text-label-sm text-on-surface focus:border-secondary-container focus:ring-0">
+              </div>
+              <div class="grid grid-cols-5 gap-1">
+                <div class="flex flex-col gap-0.5"><label for="plan-z1" class="font-mono text-label-sm text-center text-on-surface-variant">Z1</label><input id="plan-z1" type="number" min="0" max="100" value="18" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-1 py-1 text-center font-mono text-label-sm text-on-surface tabular-nums"></div>
+                <div class="flex flex-col gap-0.5"><label for="plan-z2" class="font-mono text-label-sm text-center text-on-surface-variant">Z2</label><input id="plan-z2" type="number" min="0" max="100" value="38" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-1 py-1 text-center font-mono text-label-sm text-on-surface tabular-nums"></div>
+                <div class="flex flex-col gap-0.5"><label for="plan-z3" class="font-mono text-label-sm text-center text-on-surface-variant">Z3</label><input id="plan-z3" type="number" min="0" max="100" value="24" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-1 py-1 text-center font-mono text-label-sm text-on-surface tabular-nums"></div>
+                <div class="flex flex-col gap-0.5"><label for="plan-z4" class="font-mono text-label-sm text-center text-on-surface-variant">Z4</label><input id="plan-z4" type="number" min="0" max="100" value="14" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-1 py-1 text-center font-mono text-label-sm text-on-surface tabular-nums"></div>
+                <div class="flex flex-col gap-0.5"><label for="plan-z5" class="font-mono text-label-sm text-center text-on-surface-variant">Z5</label><input id="plan-z5" type="number" min="0" max="100" value="6" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-1 py-1 text-center font-mono text-label-sm text-on-surface tabular-nums"></div>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-1">
+                <span id="admin-plan-status" data-design-text-token="label-sm" class="font-label text-label-sm text-discipline-green uppercase tracking-wide" aria-live="polite"></span>
+                <button type="submit" class="inline-flex items-center gap-1 px-gutter-md py-1.5 rounded-md bg-primary-container text-on-primary-container font-label text-label-sm uppercase tracking-wide hover:brightness-110 transition-all">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check</span>
+                  Save Plan
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Tab 1: Profile, Biometrics, HR Zones & Long Track ID -->
+          <form id="admin-profile-form" class="flex flex-col gap-gutter-sm">
+            <div class="grid grid-cols-3 gap-gutter-xs">
+              <div class="flex flex-col gap-1">
+                <label for="prof-birth-year" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Birth Year</label>
+                <input id="prof-birth-year" type="number" placeholder="2012" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-2 py-1.5 text-body-md text-on-surface tabular-nums focus:border-secondary-container focus:ring-0">
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="prof-height" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Height cm</label>
+                <input id="prof-height" type="number" placeholder="168" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-2 py-1.5 text-body-md text-on-surface tabular-nums focus:border-secondary-container focus:ring-0">
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="prof-weight" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Weight kg</label>
+                <input id="prof-weight" type="number" placeholder="56" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-2 py-1.5 text-body-md text-on-surface tabular-nums focus:border-secondary-container focus:ring-0">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-xs">
+              <div class="flex flex-col gap-1">
+                <label for="prof-max-hr" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Max HR</label>
+                <input id="prof-max-hr" type="number" placeholder="196" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-2 py-1.5 text-body-md text-on-surface tabular-nums focus:border-secondary-container focus:ring-0">
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="prof-min-hr" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Min HR</label>
+                <input id="prof-min-hr" type="number" placeholder="52" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-2 py-1.5 text-body-md text-on-surface tabular-nums focus:border-secondary-container focus:ring-0">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">HR Zones (bpm)</span>
+              <div class="grid grid-cols-2 gap-1.5">
+                <input id="prof-z1" type="text" placeholder="Z1: 112 – 131 bpm" aria-label="Zone 1" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-2 py-1.5 font-mono text-label-sm text-on-surface focus:border-secondary-container focus:ring-0">
+                <input id="prof-z2" type="text" placeholder="Z2: 132 – 150 bpm" aria-label="Zone 2" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-2 py-1.5 font-mono text-label-sm text-on-surface focus:border-secondary-container focus:ring-0">
+                <input id="prof-z3" type="text" placeholder="Z3: 151 – 169 bpm" aria-label="Zone 3" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-2 py-1.5 font-mono text-label-sm text-on-surface focus:border-secondary-container focus:ring-0">
+                <input id="prof-z4" type="text" placeholder="Z4: 170 – 184 bpm" aria-label="Zone 4" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-2 py-1.5 font-mono text-label-sm text-on-surface focus:border-secondary-container focus:ring-0">
+                <input id="prof-z5" type="text" placeholder="Z5: 185+ bpm" aria-label="Zone 5" class="col-span-2 w-full rounded-sm bg-surface-container-low border border-outline-variant px-2 py-1.5 font-mono text-label-sm text-on-surface focus:border-secondary-container focus:ring-0">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="prof-longtrack-url" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Long Track ID Profile Link</label>
+              <input id="prof-longtrack-url" type="url" placeholder="https://speedskatingresults.com/index.php?p=17&amp;s=..." class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-1.5 text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm pt-1">
+              <span id="admin-profile-status" data-design-text-token="label-sm" class="font-label text-label-sm text-discipline-green uppercase tracking-wide" aria-live="polite"></span>
+              <button type="submit" class="inline-flex items-center gap-1 px-gutter-md py-2 rounded-md bg-primary-container text-on-primary-container font-label text-label-md uppercase tracking-wide hover:brightness-110 transition-all">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check</span>
+                Save Profile &amp; HR
+              </button>
+            </div>
+          </form>
+
+          <!-- Tab 2: Testing, PB-Inline & Hemoglobin -->
+          <div id="admin-tab-testing" class="hidden flex flex-col gap-gutter-sm">
+          <form id="athlete-metric-form" class="flex flex-col gap-gutter-sm">
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <label for="test-category-select" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Category</label>
+                <select id="test-category-select" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-2 text-body-md text-on-surface focus:border-secondary-container focus:ring-0">
+                  <option value="Inline">Testing — Inline</option>
+                  <option value="Gym">Testing — Gym</option>
+                  <option value="PB-Inline">PB — Inline</option>
+                  <option value="Hemoglobin">HGB — Hemoglobin</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="test-date-input" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Date</label>
+                <input id="test-date-input" type="date" required value="2026-12-30" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-2 text-body-md text-on-surface focus:border-secondary-container focus:ring-0">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <label for="test-discipline-select" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Discipline</label>
+                <select id="test-discipline-select" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-2 text-body-md text-on-surface focus:border-secondary-container focus:ring-0">
+                  <option value="100m">100m</option>
+                  <option value="300m">300m</option>
+                  <option value="500m">500m</option>
+                  <option value="1000m">1000m</option>
+                  <option value="__custom__">+ Custom discipline...</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="test-value-input" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Value</label>
+                <div class="flex items-center gap-gutter-xs">
+                  <input id="test-value-input" type="text" required placeholder="11.42" class="w-full min-w-0 rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-2 text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">
+                  <button type="submit" class="inline-flex items-center gap-1 px-gutter-sm py-2 rounded-md bg-primary-container text-on-primary-container font-label text-label-md uppercase tracking-wide hover:brightness-110 transition-all shrink-0">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">add</span>
+                    Save
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div id="test-custom-discipline-wrap" hidden class="flex flex-col gap-1">
+              <label for="test-custom-discipline-input" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">New Discipline Name</label>
+              <input id="test-custom-discipline-input" type="text" placeholder="e.g. 200m Sprint or Deadlift 1RM" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-2 text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">
+            </div>
+          </form>
+
+          <div id="admin-testing-list" class="flex flex-col gap-1 pt-gutter-xs border-t border-outline-variant max-h-48 overflow-y-auto"></div>
+          </div>
+        </section>
+
+        <!-- Section Ribbon: CLUB ANNOUNCEMENT -->
+        <div class="relative flex items-center">
+          <div class="relative -ml-page-margin pl-page-margin pr-gutter-lg py-gutter-xs bg-gradient-to-r from-surface via-surface-container-low to-primary-container flex items-center">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md uppercase italic text-on-primary-container tracking-wide">ANNOUNCEMENT</span>
+            <span class="pointer-events-none absolute top-0 -right-3 bottom-0 w-6 bg-primary-container -skew-x-[30deg]" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <!-- Club Announcement Form -->
+        <form id="announcement-form" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex flex-col gap-1">
+            <label for="notice-title" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Notice Title</label>
+            <input id="notice-title" type="text" required placeholder="Sunday Track Session Time Change" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-2 text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="notice-body" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Message to Athletes</label>
+            <textarea id="notice-body" rows="2" required placeholder="Morning warm-up starts at 09:00 at Košice Oval." class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-2 text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0"></textarea>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span id="notice-status" data-design-text-token="label-sm" class="font-label text-label-sm text-discipline-green uppercase tracking-wide" aria-live="polite"></span>
+            <button type="submit" class="inline-flex items-center gap-1 px-gutter-md py-2 rounded-md bg-primary-container text-on-primary-container font-label text-label-md uppercase tracking-wide hover:brightness-110 transition-all">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">send</span>
+              Publish
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Club Footer -->
+    <footer class="relative flex flex-col items-center pt-gutter-lg">
+      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">RKIC ACADEMY • KOŠICE</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var isAdmin = localStorage.getItem('rkic_role') !== 'athlete';
+      var adminContent = document.getElementById('admin-content');
+      var accessDenied = document.getElementById('access-denied-box');
+      if (!isAdmin) {
+        adminContent.hidden = true;
+        accessDenied.hidden = false;
+        return;
+      }
+
+      var openAddBtn = document.getElementById('open-add-athlete-btn');
+      var cancelAddBtn = document.getElementById('cancel-add-athlete-btn');
+      var addForm = document.getElementById('add-athlete-form');
+      var athletesList = document.getElementById('athletes-list');
+
+      var detailPanel = document.getElementById('athlete-detail-panel');
+      var detailName = document.getElementById('selected-athlete-name');
+      var detailMeta = document.getElementById('selected-athlete-meta');
+      var detailWorkoutsLink = document.getElementById('selected-athlete-workouts-link');
+      var closeDetailBtn = document.getElementById('close-athlete-detail-btn');
+      var metricForm = document.getElementById('athlete-metric-form');
+      var profileForm = document.getElementById('admin-profile-form');
+      var tabTestingWrap = document.getElementById('admin-tab-testing');
+      var tabPlanWrap = document.getElementById('admin-tab-plan');
+      var tabBtnProfile = document.getElementById('tab-btn-profile');
+      var tabBtnTesting = document.getElementById('tab-btn-testing');
+      var tabBtnPlan = document.getElementById('tab-btn-plan');
+      var profileStatus = document.getElementById('admin-profile-status');
+      var planForm = document.getElementById('admin-plan-form');
+      var planStatus = document.getElementById('admin-plan-status');
+      var currentAthlete = 'Jolka Test';
+
+      function setActiveTab(tab) {
+        if (profileForm) profileForm.classList.toggle('hidden', tab !== 'profile');
+        if (tabTestingWrap) tabTestingWrap.classList.toggle('hidden', tab !== 'testing');
+        if (tabPlanWrap) tabPlanWrap.classList.toggle('hidden', tab !== 'plan');
+        [['profile', tabBtnProfile], ['testing', tabBtnTesting], ['plan', tabBtnPlan]].forEach(function (pair) {
+          var active = pair[0] === tab;
+          var btn = pair[1];
+          if (!btn) return;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          btn.className = 'px-2 py-1.5 rounded font-label text-label-sm uppercase tracking-wide transition-colors ' + (active ? 'bg-primary-container text-on-primary-container' : 'text-on-surface-variant hover:text-on-surface');
+        });
+      }
+
+      if (tabBtnProfile) tabBtnProfile.addEventListener('click', function () { setActiveTab('profile'); });
+      if (tabBtnTesting) tabBtnTesting.addEventListener('click', function () { setActiveTab('testing'); });
+      if (tabBtnPlan) tabBtnPlan.addEventListener('click', function () { setActiveTab('plan'); loadAthletePlan(currentAthlete); });
+
+      var defaultWorkouts = [
+        { date: '29.12.2026', title: 'Track Intervals 6x500m', zone: 'Z4', done: true },
+        { date: '28.12.2026', title: 'Aerobic Skate 45 min', zone: 'Z2', done: true },
+        { date: '27.12.2026', title: 'Strength & Plyo', zone: 'Z3', done: true },
+        { date: '26.12.2026', title: 'Recovery Spin', zone: 'Z1', done: false }
+      ];
+
+      function getPlansMap() {
+        try {
+          var raw = localStorage.getItem('rkic_monthly_plan');
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveAthletePlanData(name, data) {
+        var map = getPlansMap();
+        map[name] = data;
+        localStorage.setItem('rkic_monthly_plan', JSON.stringify(map));
+      }
+
+      function updatePlanSummary(completed, planned) {
+        var el = document.getElementById('admin-plan-summary');
+        if (!el) return;
+        var pct = planned > 0 ? Math.min(100, Math.round((completed / planned) * 100)) : 0;
+        el.textContent = completed + ' / ' + planned + ' Done (' + pct + '%)';
+      }
+
+      function loadAthletePlan(name) {
+        var existing = getPlansMap()[name] || {
+          planned: 26,
+          completed: 19,
+          totalTime: '13h 33m',
+          zones: [18, 38, 24, 14, 6],
+          workouts: defaultWorkouts.map(function (w) { return Object.assign({}, w); })
+        };
+        var targetInput = document.getElementById('admin-plan-target');
+        var timeInput = document.getElementById('admin-plan-time');
+        if (targetInput) targetInput.value = existing.planned || 26;
+        if (timeInput) timeInput.value = existing.totalTime || '13h 33m';
+        (existing.zones || [18, 38, 24, 14, 6]).forEach(function (v, idx) {
+          var zi = document.getElementById('plan-z' + (idx + 1));
+          if (zi) zi.value = v;
+        });
+        updatePlanSummary(existing.completed || 0, existing.planned || 26);
+
+        var list = document.getElementById('admin-attendance-list');
+        if (!list) return;
+        list.innerHTML = '';
+        (existing.workouts || defaultWorkouts).forEach(function (w) {
+          var row = document.createElement('div');
+          row.className = 'w-full flex items-center justify-between gap-2 rounded bg-surface-container-low border border-outline-variant px-2.5 py-1.5 text-left';
+          row.innerHTML =
+            '<span class="font-mono text-label-sm text-secondary shrink-0"></span>' +
+            '<span class="font-body text-body-md text-on-surface truncate flex-1"></span>' +
+            '<span class="font-mono text-label-sm px-1.5 py-0.5 rounded bg-surface-container text-secondary shrink-0"></span>' +
+            '<span class="font-label text-label-sm uppercase px-2 py-0.5 rounded-full shrink-0"></span>';
+          var sp = row.querySelectorAll('span');
+          sp[0].textContent = w.date;
+          sp[1].textContent = w.uploaded ? (w.title + ' • Polar') : w.title;
+          sp[2].textContent = w.zone;
+          var isDone = !!w.done;
+          sp[3].textContent = isDone ? 'Done' : 'Pending';
+          sp[3].className = 'font-label text-label-sm uppercase px-2 py-0.5 rounded-full shrink-0 ' + (isDone ? 'bg-discipline-green/20 text-discipline-green' : 'bg-surface-container text-on-surface-variant');
+          list.appendChild(row);
+        });
+      }
+
+      if (planForm) {
+        planForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var existing = getPlansMap()[currentAthlete] || {
+            planned: 26,
+            completed: 19,
+            totalTime: '13h 33m',
+            zones: [18, 38, 24, 14, 6],
+            workouts: defaultWorkouts.map(function (w) { return Object.assign({}, w); })
+          };
+          var targetInput = document.getElementById('admin-plan-target');
+          var timeInput = document.getElementById('admin-plan-time');
+          existing.planned = Math.max(1, Number(targetInput ? targetInput.value : 26) || 26);
+          existing.totalTime = timeInput ? timeInput.value.trim() : '13h 33m';
+          existing.zones = [1, 2, 3, 4, 5].map(function (i) {
+            var el = document.getElementById('plan-z' + i);
+            return Math.max(0, Math.min(100, Number(el ? el.value : 0) || 0));
+          });
+          saveAthletePlanData(currentAthlete, existing);
+          updatePlanSummary(existing.completed || 0, existing.planned);
+          if (planStatus) {
+            planStatus.textContent = 'Plan & Zones saved';
+            setTimeout(function () { planStatus.textContent = ''; }, 2500);
+          }
+        });
+      }
+
+      function getProfilesMap() {
+        try {
+          var raw = localStorage.getItem('rkic_athlete_profiles');
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function loadAthleteProfile(name) {
+        var p = getProfilesMap()[name] || {};
+        var setVal = function (id, val) { var el = document.getElementById(id); if (el) el.value = val || ''; };
+        setVal('prof-birth-year', p.birthYear || (name === 'Jolka Test' ? '2012' : ''));
+        setVal('prof-height', p.height || '');
+        setVal('prof-weight', p.weight || '');
+        setVal('prof-max-hr', p.maxHr || '');
+        setVal('prof-min-hr', p.minHr || '');
+        setVal('prof-z1', p.z1 || '112 – 131 bpm');
+        setVal('prof-z2', p.z2 || '132 – 150 bpm');
+        setVal('prof-z3', p.z3 || '151 – 169 bpm');
+        setVal('prof-z4', p.z4 || '170 – 184 bpm');
+        setVal('prof-z5', p.z5 || '185+ bpm');
+        setVal('prof-longtrack-url', p.longTrackUrl || '');
+        if (profileStatus) profileStatus.textContent = '';
+      }
+
+      if (profileForm) {
+        profileForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var getVal = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+          var profiles = getProfilesMap();
+          profiles[currentAthlete] = Object.assign({}, profiles[currentAthlete] || {}, {
+            name: currentAthlete.toUpperCase(),
+            birthYear: getVal('prof-birth-year'),
+            height: getVal('prof-height'),
+            weight: getVal('prof-weight'),
+            maxHr: getVal('prof-max-hr'),
+            minHr: getVal('prof-min-hr'),
+            z1: getVal('prof-z1'),
+            z2: getVal('prof-z2'),
+            z3: getVal('prof-z3'),
+            z4: getVal('prof-z4'),
+            z5: getVal('prof-z5'),
+            longTrackUrl: getVal('prof-longtrack-url')
+          });
+          localStorage.setItem('rkic_athlete_profiles', JSON.stringify(profiles));
+          if (profileStatus) {
+            profileStatus.textContent = 'Profile & HR saved';
+            setTimeout(function () { profileStatus.textContent = ''; }, 2500);
+          }
+        });
+      }
+
+      var defaultTests = [
+        { athlete: 'Jolka Test', category: 'Inline', date: '22.12.2026', discipline: '100m', value: '11.42' },
+        { athlete: 'Jolka Test', category: 'Inline', date: '12.12.2026', discipline: '100m', value: '11.68' },
+        { athlete: 'Jolka Test', category: 'Gym', date: '12.12.2026', discipline: 'Vert. Jump', value: '46 cm' },
+        { athlete: 'Jolka Test', category: 'Gym', date: '14.10.2026', discipline: 'Vert. Jump', value: '43 cm' },
+        { athlete: 'Jolka Test', category: 'Hemoglobin', date: '12.12.2026', discipline: 'HGB', value: '142 g/L' },
+        { athlete: 'Marek Kováč', category: 'Inline', date: '12.12.2026', discipline: '100m', value: '10.95' }
+      ];
+
+      function getTests() {
+        try {
+          var raw = localStorage.getItem('rkic_testing_results');
+          return raw ? JSON.parse(raw) : defaultTests.slice();
+        } catch (e) {
+          return defaultTests.slice();
+        }
+      }
+
+      function renderTestsForAthlete(athleteName) {
+        var list = document.getElementById('admin-testing-list');
+        if (!list) return;
+        list.innerHTML = '';
+        var filtered = getTests().filter(function (item) {
+          return !item.athlete || item.athlete === athleteName;
+        });
+        if (filtered.length === 0) {
+          var empty = document.createElement('p');
+          empty.setAttribute('data-design-text-token', 'body-md');
+          empty.className = 'font-body text-body-md text-on-surface-variant py-1';
+          empty.textContent = 'No test or biometric entries yet.';
+          list.appendChild(empty);
+          return;
+        }
+        filtered.slice(0, 20).forEach(function (item) {
+          var row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-gutter-xs py-1 text-body-md';
+          row.innerHTML =
+            '<span data-design-text-token="label-sm" class="font-mono text-label-sm text-secondary tabular-nums shrink-0"></span>' +
+            '<span data-design-text-token="label-sm" class="font-label text-label-sm uppercase px-1.5 py-0.5 rounded bg-surface-container text-secondary shrink-0"></span>' +
+            '<span data-design-text-token="body-md" class="font-body text-body-md text-on-surface truncate flex-1"></span>' +
+            '<span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums shrink-0"></span>';
+          var spans = row.querySelectorAll('span');
+          spans[0].textContent = item.date;
+          spans[1].textContent = item.category || 'Inline';
+          spans[2].textContent = item.discipline;
+          spans[3].textContent = item.value;
+          list.appendChild(row);
+        });
+      }
+
+      function openAthletePanel(name, meta) {
+        currentAthlete = name;
+        detailName.textContent = name;
+        detailMeta.textContent = meta;
+        detailWorkoutsLink.href = '../my-workouts/MyWorkouts.html?athlete=' + encodeURIComponent(name);
+        detailPanel.hidden = false;
+        loadAthleteProfile(name);
+        renderTestsForAthlete(name);
+      }
+
+      function wireAthleteRow(btn) {
+        btn.addEventListener('click', function () {
+          openAthletePanel(
+            btn.getAttribute('data-athlete') || btn.querySelector('h2').textContent,
+            btn.getAttribute('data-meta') || btn.querySelector('p').textContent
+          );
+        });
+      }
+
+      document.querySelectorAll('.athlete-row').forEach(wireAthleteRow);
+
+      closeDetailBtn.addEventListener('click', function () {
+        detailPanel.hidden = true;
+      });
+
+      openAddBtn.addEventListener('click', function () {
+        addForm.hidden = !addForm.hidden;
+      });
+
+      cancelAddBtn.addEventListener('click', function () {
+        addForm.hidden = true;
+      });
+
+      addForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = (document.getElementById('athlete-name-input').value || '').trim();
+        var email = (document.getElementById('athlete-email-input').value || '').trim();
+        var initPassword = (document.getElementById('athlete-init-password').value || '').trim();
+        var group = document.getElementById('athlete-group-select').value;
+        var role = document.getElementById('athlete-role-select').value;
+        if (!name) return;
+
+        try {
+          var rawProfiles = localStorage.getItem('rkic_athlete_profiles');
+          var profiles = rawProfiles ? JSON.parse(rawProfiles) : {};
+          profiles[name] = Object.assign({}, profiles[name] || {}, {
+            name: name.toUpperCase(),
+            email: email,
+            initialPassword: initPassword || 'rkic2026'
+          });
+          localStorage.setItem('rkic_athlete_profiles', JSON.stringify(profiles));
+        } catch (err) {}
+
+        var badgeClass = role === 'Admin'
+          ? 'bg-primary-container text-on-primary-container'
+          : 'bg-secondary-container/20 border border-secondary-container text-secondary';
+
+        var row = document.createElement('button');
+        row.type = 'button';
+        row.setAttribute('data-athlete', name);
+        row.setAttribute('data-meta', email ? group + ' • ' + email : group);
+        row.className = 'athlete-row w-full text-left rounded-md bg-surface-container border border-outline-variant hover:border-secondary-container p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors';
+        row.innerHTML =
+          '<div class="flex flex-col gap-0.5">' +
+            '<h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface"></h2>' +
+            '<p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant"></p>' +
+          '</div>' +
+          '<div class="flex items-center gap-gutter-xs">' +
+            '<span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full ' + badgeClass + '">' +
+              '<span data-design-text-token="label-sm" class="font-label text-label-sm uppercase"></span>' +
+            '</span>' +
+            '<span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">chevron_right</span>' +
+          '</div>';
+        row.querySelector('h2').textContent = name;
+        row.querySelector('p').textContent = email ? group + ' • ' + email : group;
+        row.querySelector('span[data-design-text-token="label-sm"]').textContent = role;
+
+        wireAthleteRow(row);
+        athletesList.prepend(row);
+        addForm.reset();
+        var pwInput = document.getElementById('athlete-init-password');
+        if (pwInput) pwInput.value = 'rkic2026';
+        addForm.hidden = true;
+      });
+
+      var categorySelect = document.getElementById('test-category-select');
+      var disciplineSelect = document.getElementById('test-discipline-select');
+      var customWrap = document.getElementById('test-custom-discipline-wrap');
+      var customInput = document.getElementById('test-custom-discipline-input');
+      var valueInput = document.getElementById('test-value-input');
+      var categoryMap = {
+        Inline: { placeholder: '11.42', options: ['100m', '300m', '500m', '1000m'] },
+        Gym: { placeholder: '46 cm', options: ['Vert. Jump', 'Broad Jump', 'Squat 1RM', 'Plank'] },
+        'PB-Inline': { placeholder: '31.08', options: ['200m', '300m', '500m', '1000m', '5000m', '10000m'] },
+        Hemoglobin: { placeholder: '142 g/L', options: ['HGB'] }
+      };
+
+      function syncCustomVisibility() {
+        if (!customWrap || !disciplineSelect) return;
+        var isCustom = disciplineSelect.value === '__custom__';
+        customWrap.hidden = !isCustom;
+        if (customInput) customInput.required = isCustom;
+      }
+
+      if (categorySelect && disciplineSelect) {
+        categorySelect.addEventListener('change', function () {
+          var cfg = categoryMap[categorySelect.value] || categoryMap.Inline;
+          disciplineSelect.innerHTML = '';
+          cfg.options.forEach(function (opt) {
+            var o = document.createElement('option');
+            o.value = opt;
+            o.textContent = opt;
+            disciplineSelect.appendChild(o);
+          });
+          var customOpt = document.createElement('option');
+          customOpt.value = '__custom__';
+          customOpt.textContent = '+ Custom discipline...';
+          disciplineSelect.appendChild(customOpt);
+          if (valueInput) valueInput.placeholder = cfg.placeholder;
+          syncCustomVisibility();
+        });
+        disciplineSelect.addEventListener('change', syncCustomVisibility);
+      }
+
+      metricForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var category = categorySelect ? categorySelect.value : 'Inline';
+        var rawDate = document.getElementById('test-date-input').value;
+        var discipline = disciplineSelect ? disciplineSelect.value : '100m';
+        if (discipline === '__custom__') {
+          discipline = (customInput ? customInput.value : '').trim();
+          if (!discipline) return;
+          if (categoryMap[category] && categoryMap[category].options.indexOf(discipline) === -1) {
+            categoryMap[category].options.push(discipline);
+          }
+        }
+        var val = (valueInput ? valueInput.value : '').trim();
+        if (!rawDate || !val) return;
+        var parts = rawDate.split('-');
+        var formattedDate = parts.length === 3 ? (parts[2] + '.' + parts[1] + '.' + parts[0]) : rawDate;
+        var items = getTests();
+        items.unshift({ athlete: currentAthlete, category: category, date: formattedDate, discipline: discipline, value: val });
+        localStorage.setItem('rkic_testing_results', JSON.stringify(items));
+        if (valueInput) valueInput.value = '';
+        if (customInput) customInput.value = '';
+        if (disciplineSelect && disciplineSelect.value === '__custom__') {
+          var opt = document.createElement('option');
+          opt.value = discipline;
+          opt.textContent = discipline;
+          disciplineSelect.insertBefore(opt, disciplineSelect.lastElementChild);
+          disciplineSelect.value = discipline;
+          syncCustomVisibility();
+        }
+        renderTestsForAthlete(currentAthlete);
+      });
+
+      var noticeForm = document.getElementById('announcement-form');
+      var noticeStatus = document.getElementById('notice-status');
+      noticeForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var titleInput = document.getElementById('notice-title');
+        var bodyInput = document.getElementById('notice-body');
+        var title = (titleInput ? titleInput.value : '').trim();
+        var body = (bodyInput ? bodyInput.value : '').trim();
+        if (!title || !body) return;
+
+        try {
+          var rawAnn = localStorage.getItem('rkic_club_announcements');
+          var list = rawAnn ? JSON.parse(rawAnn) : [];
+          list.unshift({
+            id: 'ann_' + Date.now(),
+            author: 'Coach Lukáš',
+            role: 'Coach',
+            title: title,
+            body: body,
+            time: 'Just now'
+          });
+          localStorage.setItem('rkic_club_announcements', JSON.stringify(list));
+
+          var rawUnread = localStorage.getItem('rkic_unread_community');
+          var curUnread = rawUnread === null ? 2 : (parseInt(rawUnread, 10) || 0);
+          localStorage.setItem('rkic_unread_community', String(curUnread + 1));
+        } catch (err) {}
+
+        noticeForm.reset();
+        noticeStatus.textContent = 'Published to Community & Home';
+        setTimeout(function () { noticeStatus.textContent = ''; }, 2500);
+      });
+    })();
+  </script>
+
+
+</body></html>

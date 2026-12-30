@@ -1,0 +1,379 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Dashboard — RKIC Athletic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#AAC7FF',
+        'on-primary': '#002F65',
+        'primary-container': '#0264C8',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#95CCFF',
+        'on-secondary': '#003352',
+        'secondary-container': '#04A8FF',
+        'on-secondary-container': '#00233B',
+        'tertiary': '#FFB693',
+        'on-tertiary': '#562000',
+        'tertiary-container': '#AC4700',
+        'on-tertiary-container': '#FFDED0',
+        'discipline-green': '#00DC7D',
+        'on-discipline-green': '#002414',
+        'discipline-gold': '#FFB800',
+        'on-discipline-gold': '#291B00',
+        'discipline-red': '#FF4252',
+        'on-discipline-red': '#290005',
+        'discipline-red-text': '#FF858F',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#03122E',
+        'on-background': '#F1F5FF',
+        'surface': '#03122E',
+        'surface-dim': '#020C21',
+        'surface-bright': '#1B2A46',
+        'surface-container-lowest': '#000D28',
+        'surface-container-low': '#0B1B37',
+        'surface-container': '#101F3B',
+        'surface-container-high': '#1B2A46',
+        'surface-container-highest': '#263452',
+        'on-surface': '#F1F5FF',
+        'surface-variant': '#22304D',
+        'on-surface-variant': '#B8C6EB',
+        'outline': '#8C919E',
+        'outline-variant': '#22304D',
+        'inverse-surface': '#D8E2FF',
+        'inverse-on-surface': '#0B1B37',
+        'inverse-primary': '#005CBA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Red Hat Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '0.75px', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '24px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'carousel-slide': '240ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'carousel-slide': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'carousel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,700;0,800;1,700;1,800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .rkic-tile {
+      box-shadow: 0 6px 20px -4px rgba(4, 168, 255, 0.28), inset 0 1px 0 rgba(149, 204, 255, 0.45), inset 0 -14px 24px rgba(0, 13, 40, 0.65);
+    }
+    .rkic-tile:hover {
+      box-shadow: 0 8px 24px -2px rgba(4, 168, 255, 0.42), inset 0 1px 0 rgba(149, 204, 255, 0.65), inset 0 -10px 20px rgba(0, 13, 40, 0.45);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+  <div class="relative min-h-[884px] w-full max-w-md mx-auto flex flex-col justify-between px-page-margin py-gutter-md overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="relative flex flex-col gap-gutter-md">
+      <!-- Club Brand Logo with Overlaid Top Utility Bar -->
+      <section aria-label="Club Identity" class="relative flex flex-col items-center">
+        <header class="absolute top-0 inset-x-0 z-10 flex items-center justify-between">
+          <a href="../athlete-profile/AthleteProfile.html" aria-label="My Profile" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low/90 border border-secondary-container text-secondary hover:bg-primary-container/40 hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+          </a>
+
+          <button id="notifications-btn" type="button" aria-label="Notifications" aria-expanded="false" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low/90 border border-secondary-container text-secondary hover:bg-primary-container/40 hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span id="header-notif-dot" class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-tertiary-container ring-2 ring-surface" aria-hidden="true"></span>
+          </button>
+        </header>
+
+        <!-- Notifications Popover -->
+        <div id="notifications-panel" hidden role="region" aria-label="Notifications" class="absolute top-12 right-0 z-20 w-72 rounded-md bg-surface-container-high border border-secondary-container/80 shadow-xl p-gutter-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+            <span data-design-text-token="label-md" class="font-headline text-label-md uppercase tracking-wider text-on-surface">Notifications</span>
+            <button id="mark-all-read-btn" type="button" data-design-text-token="label-sm" class="font-label text-label-sm text-secondary hover:text-on-surface transition-colors">Mark all read</button>
+          </div>
+          <a href="../messages/Messages.html" id="notif-msg-row" class="rounded bg-surface-container p-gutter-xs flex items-center justify-between gap-gutter-xs hover:bg-surface-container-highest transition-colors">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-lg text-secondary-container" aria-hidden="true">chat</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">New messages</span>
+            </div>
+            <span id="notif-msg-count" data-design-text-token="label-sm" class="font-mono text-label-sm px-1.5 py-0.5 rounded-full bg-tertiary-container text-on-primary-container tabular-nums">3</span>
+          </a>
+          <a href="../community/Community.html" id="notif-comm-row" class="rounded bg-surface-container p-gutter-xs flex items-center justify-between gap-gutter-xs hover:bg-surface-container-highest transition-colors">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-lg text-secondary-container" aria-hidden="true">groups</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">New community posts</span>
+            </div>
+            <span id="notif-comm-count" data-design-text-token="label-sm" class="font-mono text-label-sm px-1.5 py-0.5 rounded-full bg-tertiary-container text-on-primary-container tabular-nums">2</span>
+          </a>
+        </div>
+
+        <img src="images/image_1.png" alt="RKIC — RK Inlinecenter Performance: Results, Knowledge, Innovation, Community" class="w-full mx-auto object-contain mix-blend-lighten">
+      </section>
+
+      <!-- Welcome Greeting -->
+      <section aria-label="Athlete Greeting" class="flex flex-col items-start gap-gutter-xs pt-gutter-xs">
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Welcome back,</span>
+        <h1 data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile uppercase italic text-secondary-container tracking-wide">JOLKA TEST!</h1>
+        <div class="w-24 h-1 rounded-full bg-secondary-container" aria-hidden="true"></div>
+      </section>
+
+      <!-- 2x3 Tile Grid (3 rows x 2 columns) -->
+      <nav aria-label="Dashboard Shortcuts" class="grid grid-cols-2 gap-gutter-sm">
+        <!-- My Profile -->
+        <a href="../athlete-profile/AthleteProfile.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rkic-tile group relative overflow-hidden h-32 rounded-md bg-gradient-to-b from-primary-container/70 via-primary-container/25 to-surface-container-lowest border border-secondary-container/80 px-gutter-sm py-gutter-sm flex flex-col items-center justify-center text-center gap-gutter-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container">
+          <span class="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-secondary to-transparent" aria-hidden="true"></span>
+          <span class="pointer-events-none absolute -bottom-2 -right-3 w-8 h-12 bg-gradient-to-t from-secondary-container/20 to-transparent -skew-x-[35deg]" aria-hidden="true"></span>
+          <svg class="relative w-14 h-14 text-on-surface transition-transform duration-state-change group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8.5" r="3.5" class="text-secondary-container" stroke="currentColor"></circle>
+            <path d="M5 19.5c1.5-3.2 4.1-4.5 7-4.5s5.5 1.3 7 4.5"></path>
+          </svg>
+          <span data-design-text-token="label-lg" class="relative font-headline text-label-lg italic text-on-surface leading-tight">My Profile</span>
+        </a>
+
+        <!-- Calendar -->
+        <a href="../calendar/Calendar.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rkic-tile group relative overflow-hidden h-32 rounded-md bg-gradient-to-b from-primary-container/70 via-primary-container/25 to-surface-container-lowest border border-secondary-container/80 px-gutter-sm py-gutter-sm flex flex-col items-center justify-center text-center gap-gutter-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container">
+          <span class="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-secondary to-transparent" aria-hidden="true"></span>
+          <span class="pointer-events-none absolute -bottom-2 -right-3 w-8 h-12 bg-gradient-to-t from-secondary-container/20 to-transparent -skew-x-[35deg]" aria-hidden="true"></span>
+          <svg class="relative w-14 h-14 text-on-surface transition-transform duration-state-change group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect>
+            <path d="M8 3v3.5M16 3v3.5M3.5 9.5h17"></path>
+            <circle cx="8.5" cy="13.5" r="0.9" fill="currentColor" stroke="none" class="text-secondary-container"></circle>
+            <circle cx="12" cy="13.5" r="0.9" fill="currentColor" stroke="none" class="text-secondary-container"></circle>
+            <circle cx="15.5" cy="13.5" r="0.9" fill="currentColor" stroke="none"></circle>
+            <circle cx="8.5" cy="17" r="0.9" fill="currentColor" stroke="none"></circle>
+            <circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none" class="text-secondary-container"></circle>
+          </svg>
+          <span data-design-text-token="label-lg" class="relative font-headline text-label-lg italic text-on-surface leading-tight">Calendar</span>
+        </a>
+
+        <!-- Training Plans -->
+        <a href="../training-plans/TrainingPlans.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rkic-tile group relative overflow-hidden h-32 rounded-md bg-gradient-to-b from-primary-container/70 via-primary-container/25 to-surface-container-lowest border border-secondary-container/80 px-gutter-sm py-gutter-sm flex flex-col items-center justify-center text-center gap-gutter-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container">
+          <span class="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-secondary to-transparent" aria-hidden="true"></span>
+          <span class="pointer-events-none absolute -bottom-2 -right-3 w-8 h-12 bg-gradient-to-t from-secondary-container/20 to-transparent -skew-x-[35deg]" aria-hidden="true"></span>
+          <svg class="relative w-14 h-14 text-on-surface transition-transform duration-state-change group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6.5 7.5v9M17.5 7.5v9M4 9.5v5M20 9.5v5" class="text-secondary-container"></path>
+            <path d="M6.5 12h11"></path>
+          </svg>
+          <span data-design-text-token="label-lg" class="relative font-headline text-label-lg italic text-on-surface leading-tight">Training Plans</span>
+        </a>
+
+        <!-- My Workouts -->
+        <a href="../my-workouts/MyWorkouts.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rkic-tile group relative overflow-hidden h-32 rounded-md bg-gradient-to-b from-primary-container/70 via-primary-container/25 to-surface-container-lowest border border-secondary-container/80 px-gutter-sm py-gutter-sm flex flex-col items-center justify-center text-center gap-gutter-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container">
+          <span class="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-secondary to-transparent" aria-hidden="true"></span>
+          <span class="pointer-events-none absolute -bottom-2 -right-3 w-8 h-12 bg-gradient-to-t from-secondary-container/20 to-transparent -skew-x-[35deg]" aria-hidden="true"></span>
+          <svg class="relative w-14 h-14 text-on-surface transition-transform duration-state-change group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="13" r="7.5"></circle>
+            <path d="M12 9v4l2.8 1.6" class="text-secondary-container"></path>
+            <path d="M9.5 3h5M12 3v2.5M18 6.5l1.5-1.5"></path>
+          </svg>
+          <span data-design-text-token="label-lg" class="relative font-headline text-label-lg italic text-on-surface leading-tight">My Workouts</span>
+        </a>
+
+        <!-- Community -->
+        <a href="../community/Community.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rkic-tile group relative overflow-hidden h-32 rounded-md bg-gradient-to-b from-primary-container/70 via-primary-container/25 to-surface-container-lowest border border-secondary-container/80 px-gutter-sm py-gutter-sm flex flex-col items-center justify-center text-center gap-gutter-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container">
+          <span class="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-secondary to-transparent" aria-hidden="true"></span>
+          <span class="pointer-events-none absolute -bottom-2 -right-3 w-8 h-12 bg-gradient-to-t from-secondary-container/20 to-transparent -skew-x-[35deg]" aria-hidden="true"></span>
+          <span id="community-tile-badge" class="absolute top-gutter-xs right-gutter-xs inline-flex items-center gap-0.5 h-5 px-1.5 rounded-full bg-tertiary-container text-on-primary-container font-label text-label-sm tabular-nums">
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">notifications</span>
+            <span id="community-badge-count" data-design-text-token="label-sm">2</span>
+          </span>
+          <svg class="relative w-14 h-14 text-on-surface transition-transform duration-state-change group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="2.75"></circle>
+            <path d="M7.5 18.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4"></path>
+            <circle cx="6" cy="10.5" r="2" class="text-secondary-container"></circle>
+            <path d="M3 18c.2-1.8 1.5-3 3.2-3.2" class="text-secondary-container"></path>
+            <circle cx="18" cy="10.5" r="2" class="text-secondary-container"></circle>
+            <path d="M21 18c-.2-1.8-1.5-3-3.2-3.2" class="text-secondary-container"></path>
+          </svg>
+          <span data-design-text-token="label-lg" class="relative font-headline text-label-lg italic text-on-surface leading-tight">Community</span>
+        </a>
+
+        <!-- Messages -->
+        <a href="../messages/Messages.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rkic-tile group relative overflow-hidden h-32 rounded-md bg-gradient-to-b from-primary-container/70 via-primary-container/25 to-surface-container-lowest border border-secondary-container/80 px-gutter-sm py-gutter-sm flex flex-col items-center justify-center text-center gap-gutter-sm transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container">
+          <span class="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-secondary to-transparent" aria-hidden="true"></span>
+          <span class="pointer-events-none absolute -bottom-2 -right-3 w-8 h-12 bg-gradient-to-t from-secondary-container/20 to-transparent -skew-x-[35deg]" aria-hidden="true"></span>
+          <span id="messages-tile-badge" class="absolute top-gutter-xs right-gutter-xs inline-flex items-center gap-0.5 h-5 px-1.5 rounded-full bg-tertiary-container text-on-primary-container font-label text-label-sm tabular-nums">
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">notifications</span>
+            <span id="messages-badge-count" data-design-text-token="label-sm">3</span>
+          </span>
+          <svg class="relative w-14 h-14 text-on-surface transition-transform duration-state-change group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4.5 6.5A2.5 2.5 0 0 1 7 4h10a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 17 16H9.5L5 19.5V16A2.5 2.5 0 0 1 4.5 13.5z"></path>
+            <circle cx="9" cy="10" r="0.9" fill="currentColor" stroke="none" class="text-secondary-container"></circle>
+            <circle cx="12" cy="10" r="0.9" fill="currentColor" stroke="none" class="text-secondary-container"></circle>
+            <circle cx="15" cy="10" r="0.9" fill="currentColor" stroke="none" class="text-secondary-container"></circle>
+          </svg>
+          <span data-design-text-token="label-lg" class="relative font-headline text-label-lg italic text-on-surface leading-tight">Messages</span>
+        </a>
+      </nav>
+
+      <!-- Admin Panel Full-Width Action (Admin Only) -->
+      <a id="admin-panel-link" href="../admin-panel/AdminPanel.html" class="rkic-tile relative overflow-hidden w-full rounded-md bg-gradient-to-b from-primary-container/60 via-primary-container/20 to-surface-container-lowest border border-secondary-container/80 px-gutter-md py-gutter-sm flex items-center justify-between transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container">
+        <span class="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-secondary to-transparent" aria-hidden="true"></span>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg text-on-surface" aria-hidden="true">admin_panel_settings</span>
+          <span data-design-text-token="label-lg" class="font-headline text-label-lg italic text-on-surface tracking-wide">Admin Panel</span>
+        </div>
+        <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">chevron_right</span>
+      </a>
+    </div>
+
+    <!-- Bottom Sign Out & Club Footer -->
+    <footer class="relative flex flex-col items-center gap-gutter-xs pt-gutter-md">
+      <!-- COMPONENT: button-tertiary -->
+      <a href="../sign-in/SignIn.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-secondary font-label uppercase hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">SIGN OUT</span>
+      </a>
+
+      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">RKIC ACADEMY • KOŠICE</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var adminLink = document.getElementById('admin-panel-link');
+      if (adminLink && localStorage.getItem('rkic_role') === 'athlete') {
+        adminLink.hidden = true;
+      }
+
+      function getCount(key, fallback) {
+        var raw = localStorage.getItem(key);
+        if (raw === null) return fallback;
+        var parsed = parseInt(raw, 10);
+        return isNaN(parsed) ? fallback : Math.max(0, parsed);
+      }
+
+      function syncNotifications() {
+        var msgCount = getCount('rkic_unread_messages', 3);
+        var commCount = getCount('rkic_unread_community', 2);
+
+        var msgTileBadge = document.getElementById('messages-tile-badge');
+        var msgTileCount = document.getElementById('messages-badge-count');
+        var commTileBadge = document.getElementById('community-tile-badge');
+        var commTileCount = document.getElementById('community-badge-count');
+        var headerDot = document.getElementById('header-notif-dot');
+        var notifMsgCount = document.getElementById('notif-msg-count');
+        var notifCommCount = document.getElementById('notif-comm-count');
+
+        if (msgTileCount) msgTileCount.textContent = msgCount;
+        if (msgTileBadge) msgTileBadge.hidden = msgCount === 0;
+        if (notifMsgCount) {
+          notifMsgCount.textContent = msgCount;
+          notifMsgCount.hidden = msgCount === 0;
+        }
+
+        if (commTileCount) commTileCount.textContent = commCount;
+        if (commTileBadge) commTileBadge.hidden = commCount === 0;
+        if (notifCommCount) {
+          notifCommCount.textContent = commCount;
+          notifCommCount.hidden = commCount === 0;
+        }
+
+        if (headerDot) headerDot.hidden = (msgCount + commCount) === 0;
+
+        try {
+          var rawAnn = localStorage.getItem('rkic_club_announcements');
+          var anns = rawAnn ? JSON.parse(rawAnn) : [];
+          var commLabel = document.querySelector('#notif-comm-row .font-body');
+          if (commLabel && Array.isArray(anns) && anns.length && anns[0].title) {
+            commLabel.textContent = anns[0].title;
+          }
+        } catch (e) {}
+      }
+
+      syncNotifications();
+
+      var notifBtn = document.getElementById('notifications-btn');
+      var notifPanel = document.getElementById('notifications-panel');
+      var markReadBtn = document.getElementById('mark-all-read-btn');
+
+      if (notifBtn && notifPanel) {
+        notifBtn.addEventListener('click', function () {
+          var nextHidden = !notifPanel.hidden;
+          notifPanel.hidden = nextHidden;
+          notifBtn.setAttribute('aria-expanded', String(!nextHidden));
+        });
+      }
+
+      if (markReadBtn) {
+        markReadBtn.addEventListener('click', function () {
+          localStorage.setItem('rkic_unread_messages', '0');
+          localStorage.setItem('rkic_unread_community', '0');
+          syncNotifications();
+          if (notifPanel) {
+            notifPanel.hidden = true;
+            if (notifBtn) notifBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

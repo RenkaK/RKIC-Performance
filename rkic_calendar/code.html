@@ -1,0 +1,822 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RKIC Calendar — RKIC Athletic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#AAC7FF',
+        'on-primary': '#002F65',
+        'primary-container': '#0264C8',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#95CCFF',
+        'on-secondary': '#003352',
+        'secondary-container': '#04A8FF',
+        'on-secondary-container': '#00233B',
+        'tertiary': '#FFB693',
+        'on-tertiary': '#562000',
+        'tertiary-container': '#AC4700',
+        'on-tertiary-container': '#FFDED0',
+        'discipline-green': '#00DC7D',
+        'on-discipline-green': '#002414',
+        'discipline-gold': '#FFB800',
+        'on-discipline-gold': '#291B00',
+        'discipline-red': '#FF4252',
+        'on-discipline-red': '#290005',
+        'discipline-red-text': '#FF858F',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#03122E',
+        'on-background': '#F1F5FF',
+        'surface': '#03122E',
+        'surface-dim': '#020C21',
+        'surface-bright': '#1B2A46',
+        'surface-container-lowest': '#000D28',
+        'surface-container-low': '#0B1B37',
+        'surface-container': '#101F3B',
+        'surface-container-high': '#1B2A46',
+        'surface-container-highest': '#263452',
+        'on-surface': '#F1F5FF',
+        'surface-variant': '#22304D',
+        'on-surface-variant': '#B8C6EB',
+        'outline': '#8C919E',
+        'outline-variant': '#22304D',
+        'inverse-surface': '#D8E2FF',
+        'inverse-on-surface': '#0B1B37',
+        'inverse-primary': '#005CBA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Red Hat Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '0.75px', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '24px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'carousel-slide': '240ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'carousel-slide': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'carousel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,700;0,800;1,700;1,800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+  <div class="relative min-h-[884px] w-full max-w-md mx-auto flex flex-col justify-between px-page-margin py-gutter-md overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="relative flex flex-col gap-gutter-md">
+      <!-- Club Brand Logo -->
+      <section aria-label="Club Identity" class="flex flex-col items-center">
+        <img src="images/image_1.png" alt="RKIC — RK Inlinecenter Performance: Results, Knowledge, Innovation, Community" class="w-full mx-auto object-contain mix-blend-lighten">
+      </section>
+
+      <!-- Top Back Navigation & Role / Sync Status -->
+      <header class="flex items-center justify-between gap-2">
+        <a href="../home/Home.html" class="inline-flex items-center gap-gutter-xs text-secondary font-body hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container rounded-sm">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+          <span data-design-text-token="body-lg" class="font-body text-body-lg">Back</span>
+        </a>
+
+        <div class="flex items-center gap-1.5">
+          <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-low border border-secondary-container/50 text-secondary">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">sync</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wide">Google</span>
+          </div>
+          <button id="role-toggle-btn" type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-container border border-secondary-container/60 text-on-primary-container font-label text-label-sm uppercase tracking-wide transition-colors" title="Switch between Admin and Athlete view">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">admin_panel_settings</span>
+            <span id="role-toggle-label">Admin</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Page Title -->
+      <section aria-label="Calendar Title" class="flex flex-col items-start gap-gutter-xs">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile uppercase italic text-on-surface tracking-wide">RKIC CALENDAR</h1>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-secondary">TRAINING CAMPS • RACES • TEAM EVENTS</p>
+      </section>
+
+      <!-- Month Switcher -->
+      <nav aria-label="Month Navigation" class="flex items-center justify-between">
+        <button id="prev-month-btn" type="button" aria-label="Previous month" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container-low border border-secondary-container/70 text-secondary hover:bg-primary-container/40 hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+        </button>
+
+        <h2 id="current-month-label" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tracking-wide">December 2026</h2>
+
+        <button id="next-month-btn" type="button" aria-label="Next month" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container-low border border-secondary-container/70 text-secondary hover:bg-primary-container/40 hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+        </button>
+      </nav>
+
+      <!-- Monthly Calendar Grid -->
+      <section aria-label="Monthly Schedule Grid" class="rounded-md bg-surface-container-low/90 border border-secondary-container/70 p-gutter-sm flex flex-col gap-gutter-xs">
+        <!-- Weekday Headers -->
+        <div class="grid grid-cols-7 text-center pb-gutter-xs border-b border-outline-variant">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">MON</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">TUE</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">WED</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">THU</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">FRI</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">SAT</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">SUN</span>
+        </div>
+
+        <!-- Calendar Weeks Container (populated/updated by inline script) -->
+        <div id="calendar-weeks" class="flex flex-col divide-y divide-outline-variant/70">
+          <!-- Week 1: Nov 30 - Dec 6 -->
+          <div class="py-gutter-xs flex flex-col gap-gutter-xs">
+            <div class="grid grid-cols-7 text-center items-start">
+              <div class="flex flex-col items-center py-0.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-outline">30</span>
+              </div>
+              <div class="flex flex-col items-center py-0.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">1</span>
+                <span class="w-1 h-1 rounded-full bg-secondary-container mt-0.5" aria-hidden="true"></span>
+              </div>
+              <div class="flex flex-col items-center py-0.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">2</span>
+              </div>
+              <div class="flex flex-col items-center py-0.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">3</span>
+              </div>
+              <div class="flex flex-col items-center py-0.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">4</span>
+              </div>
+              <div class="flex flex-col items-center py-0.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">5</span>
+                <span class="w-1 h-1 rounded-full bg-secondary-container mt-0.5" aria-hidden="true"></span>
+              </div>
+              <div class="flex flex-col items-center py-0.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">6</span>
+                <span class="w-1 h-1 rounded-full bg-secondary-container mt-0.5" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="grid grid-cols-7 gap-gutter-xs items-center">
+              <button type="button" data-event-id="national-trials" class="col-start-2 col-span-1 text-center px-1 py-0.5 rounded-sm bg-primary-container border border-secondary-container/80 text-on-primary-container hover:bg-primary-container/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm block">Nat.</span>
+              </button>
+              <button type="button" data-event-id="junior-world-cup" class="col-start-6 col-span-2 text-left px-1.5 py-0.5 rounded-sm bg-primary-container border border-secondary-container/80 text-on-primary-container truncate hover:bg-primary-container/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm block truncate">Junior World Cup #2</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Week 2: Dec 7 - Dec 13 -->
+          <div class="py-gutter-xs flex flex-col gap-gutter-xs">
+            <div class="grid grid-cols-7 text-center items-start">
+              <div class="flex flex-col items-center py-0.5"><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">7</span></div>
+              <div class="flex flex-col items-center py-0.5"><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">8</span></div>
+              <div class="flex flex-col items-center py-0.5"><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">9</span></div>
+              <div class="flex flex-col items-center py-0.5"><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">10</span></div>
+              <div class="flex flex-col items-center py-0.5"><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">11</span></div>
+              <div class="flex flex-col items-center py-0.5"><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">12</span></div>
+              <div class="flex flex-col items-center py-0.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">13</span>
+                <span class="w-1 h-1 rounded-full bg-secondary-container mt-0.5" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="grid grid-cols-7 gap-gutter-xs items-center">
+              <button type="button" data-event-id="isu-inzell" class="col-start-7 col-span-1 text-center px-1 py-0.5 rounded-sm bg-primary-container border border-secondary-container/80 text-on-primary-container hover:bg-primary-container/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm block">ISU</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Week 3: Dec 14 - Dec 20 -->
+          <div class="py-gutter-xs flex flex-col gap-gutter-xs">
+            <div class="grid grid-cols-7 text-center items-start">
+              <div class="flex flex-col items-center py-0.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">14</span>
+                <span class="w-1 h-1 rounded-full bg-secondary-container mt-0.5" aria-hidden="true"></span>
+              </div>
+              <div class="flex flex-col items-center py-0.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">15</span>
+                <span class="w-1 h-1 rounded-full bg-secondary-container mt-0.5" aria-hidden="true"></span>
+              </div>
+              <div class="flex flex-col items-center py-0.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">16</span>
+                <span class="w-1 h-1 rounded-full bg-secondary-container mt-0.5" aria-hidden="true"></span>
+              </div>
+              <div class="flex flex-col items-center py-0.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">17</span>
+                <span class="w-1 h-1 rounded-full bg-secondary-container mt-0.5" aria-hidden="true"></span>
+              </div>
+              <div class="flex flex-col items-center py-0.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">18</span>
+                <span class="w-1 h-1 rounded-full bg-secondary-container mt-0.5" aria-hidden="true"></span>
+              </div>
+              <div class="flex flex-col items-center py-0.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">19</span>
+                <span class="w-1 h-1 rounded-full bg-secondary-container mt-0.5" aria-hidden="true"></span>
+              </div>
+              <div class="flex flex-col items-center py-0.5"><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">20</span></div>
+            </div>
+            <div class="grid grid-cols-7 gap-gutter-xs items-center">
+              <button type="button" data-event-id="isu-inzell" class="col-start-1 col-span-4 text-left px-1.5 py-0.5 rounded-sm bg-primary-container border border-secondary-container/80 text-on-primary-container truncate hover:bg-primary-container/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm block truncate">ISU Project Inzell</span>
+              </button>
+              <button type="button" data-event-id="msr-long-track" class="col-start-5 col-span-2 text-left px-1.5 py-0.5 rounded-sm bg-primary-container border border-secondary-container/80 text-on-primary-container truncate hover:bg-primary-container/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm block truncate">M-SR Long track 2026</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Week 4: Dec 21 - Dec 27 -->
+          <div class="py-gutter-xs">
+            <div class="grid grid-cols-7 text-center items-start">
+              <div class="flex flex-col items-center py-0.5"><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">21</span></div>
+              <div class="flex flex-col items-center py-0.5"><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">22</span></div>
+              <div class="flex flex-col items-center py-0.5"><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">23</span></div>
+              <div class="flex flex-col items-center py-0.5"><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">24</span></div>
+              <div class="flex flex-col items-center py-0.5"><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">25</span></div>
+              <div class="flex flex-col items-center py-0.5"><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">26</span></div>
+              <div class="flex flex-col items-center py-0.5"><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">27</span></div>
+            </div>
+          </div>
+
+          <!-- Week 5: Dec 28 - Jan 3 -->
+          <div class="py-gutter-xs">
+            <div class="grid grid-cols-7 text-center items-start">
+              <div class="flex flex-col items-center py-0.5"><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">28</span></div>
+              <div class="flex flex-col items-center py-0.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-secondary-container px-1.5 rounded-full bg-secondary-container/15 ring-1 ring-secondary-container/60">29</span>
+              </div>
+              <div class="flex flex-col items-center py-0.5"><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">30</span></div>
+              <div class="flex flex-col items-center py-0.5"><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-on-surface">31</span></div>
+              <div class="flex flex-col items-center py-0.5"><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-outline">1</span></div>
+              <div class="flex flex-col items-center py-0.5"><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-outline">2</span></div>
+              <div class="flex flex-col items-center py-0.5"><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-outline">3</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Primary CTA: Add Event (Admin Only) -->
+      <!-- COMPONENT: button-primary -->
+      <button id="toggle-add-event-btn" type="button" data-admin-only="true" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-gutter-md rounded-md bg-primary-container border border-secondary-container/80 text-on-primary-container font-headline uppercase italic flex items-center justify-center gap-gutter-sm hover:bg-primary-container/90 active:scale-95 transition-all duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg">ADD EVENT</span>
+      </button>
+
+      <!-- Inline Add Event Form (hidden by default, Admin Only) -->
+      <form id="add-event-form" data-admin-only="true" hidden class="rounded-md bg-surface-container border border-secondary-container/70 p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg uppercase italic text-on-surface">New Calendar Event</span>
+          <button id="close-add-event-btn" type="button" aria-label="Close form" class="text-secondary hover:text-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-secondary">Event Title</span>
+          <input id="event-title-input" type="text" required placeholder="e.g. Ice Sprint Session" class="w-full rounded-sm bg-surface-container-lowest border border-outline-variant px-gutter-sm py-gutter-xs text-on-surface font-body text-body-md focus:border-secondary-container focus:ring-0">
+        </label>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-secondary">Date</span>
+            <input id="event-date-input" type="text" required value="30/12/2026" class="w-full rounded-sm bg-surface-container-lowest border border-outline-variant px-gutter-sm py-gutter-xs text-on-surface font-mono text-body-md tabular-nums focus:border-secondary-container focus:ring-0">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-secondary">Category</span>
+            <select id="event-category-input" class="w-full rounded-sm bg-surface-container-lowest border border-outline-variant px-gutter-sm py-gutter-xs text-on-surface font-body text-body-md focus:border-secondary-container focus:ring-0">
+              <option value="Race">Race</option>
+              <option value="Training Camp">Training Camp</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-secondary">Location</span>
+          <input id="event-location-input" type="text" placeholder="Košice" class="w-full rounded-sm bg-surface-container-lowest border border-outline-variant px-gutter-sm py-gutter-xs text-on-surface font-body text-body-md focus:border-secondary-container focus:ring-0">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-secondary">Description (Google Calendar)</span>
+          <textarea id="event-description-input" rows="3" placeholder="Departure, hotel, race schedule, gear checklist..." class="w-full rounded-sm bg-surface-container-lowest border border-outline-variant px-gutter-sm py-gutter-xs text-on-surface font-body text-body-md focus:border-secondary-container focus:ring-0"></textarea>
+        </label>
+
+        <button type="submit" class="w-full py-gutter-sm rounded-md bg-primary-container border border-secondary-container/80 text-on-primary-container font-headline uppercase italic flex items-center justify-center gap-gutter-xs hover:bg-primary-container/90 transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check</span>
+          <span data-design-text-token="label-lg" class="font-headline text-label-lg">SAVE TO CALENDAR</span>
+        </button>
+      </form>
+
+      <!-- Section Ribbon: EVENTS -->
+      <div class="relative flex items-center">
+        <div class="relative -ml-page-margin pl-page-margin pr-gutter-lg py-gutter-xs bg-gradient-to-r from-surface via-surface-container-low to-primary-container flex items-center shrink-0">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md uppercase italic text-on-primary-container tracking-wide">EVENTS</span>
+          <span class="pointer-events-none absolute top-0 -right-3 bottom-0 w-6 bg-primary-container -skew-x-[30deg]" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- Event Category Filters -->
+      <div class="flex items-center gap-gutter-xs" role="group" aria-label="Filter events">
+        <button type="button" data-event-filter="all" class="event-filter-btn px-gutter-md py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm uppercase tracking-wide whitespace-nowrap transition-colors">All</button>
+        <button type="button" data-event-filter="Race" class="event-filter-btn px-gutter-md py-1 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-sm uppercase tracking-wide whitespace-nowrap transition-colors">Race</button>
+        <button type="button" data-event-filter="Training Camp" class="event-filter-btn px-gutter-md py-1 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-sm uppercase tracking-wide whitespace-nowrap transition-colors">Training Camps</button>
+      </div>
+
+      <!-- Events List -->
+      <section id="events-list" aria-label="Upcoming Events" class="flex flex-col gap-gutter-sm">
+        <!-- Event 1 -->
+        <article id="event-national-trials" class="rounded-md bg-surface-container border border-secondary-container/70 p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">National Trials</h3>
+            <span data-design-text-token="label-sm" class="shrink-0 px-gutter-sm py-0.5 rounded-full bg-primary-container/60 border border-secondary-container/60 font-label text-label-sm uppercase text-on-primary-container">Race</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs text-secondary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_today</span>
+            <span data-design-text-token="label-md" class="font-mono text-label-md tabular-nums">01/12/2026</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs text-on-surface-variant">
+            <span class="material-symbols-outlined text-body-md text-tertiary" aria-hidden="true">location_on</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Quebec</span>
+          </div>
+        </article>
+
+        <!-- Event 2 -->
+        <article id="event-junior-world-cup" class="rounded-md bg-surface-container border border-secondary-container/70 p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Junior World Cup #2</h3>
+            <span data-design-text-token="label-sm" class="shrink-0 px-gutter-sm py-0.5 rounded-full bg-primary-container/60 border border-secondary-container/60 font-label text-label-sm uppercase text-on-primary-container">Race</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs text-secondary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_today</span>
+            <span data-design-text-token="label-md" class="font-mono text-label-md tabular-nums">05/12/2026 – 06/12/2026</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs text-on-surface-variant">
+            <span class="material-symbols-outlined text-body-md text-tertiary" aria-hidden="true">location_on</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Collalbo</span>
+          </div>
+        </article>
+
+        <!-- Event 3 -->
+        <article id="event-isu-inzell" class="rounded-md bg-surface-container border border-secondary-container/70 p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">ISU Project Inzell</h3>
+            <span data-design-text-token="label-sm" class="shrink-0 px-gutter-sm py-0.5 rounded-full bg-surface-container-highest border border-secondary-container/50 font-label text-label-sm uppercase text-secondary">Training</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs text-secondary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_today</span>
+            <span data-design-text-token="label-md" class="font-mono text-label-md tabular-nums">13/12/2026 – 17/12/2026</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs text-on-surface-variant">
+            <span class="material-symbols-outlined text-body-md text-tertiary" aria-hidden="true">location_on</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Inzell, Germany</span>
+          </div>
+        </article>
+
+        <!-- Event 4 -->
+        <article id="event-msr-long-track" class="rounded-md bg-surface-container border border-secondary-container/70 p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">M-SR Long track 2026</h3>
+            <span data-design-text-token="label-sm" class="shrink-0 px-gutter-sm py-0.5 rounded-full bg-primary-container/60 border border-secondary-container/60 font-label text-label-sm uppercase text-on-primary-container">Race</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs text-secondary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_today</span>
+            <span data-design-text-token="label-md" class="font-mono text-label-md tabular-nums">18/12/2026 – 19/12/2026</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs text-on-surface-variant">
+            <span class="material-symbols-outlined text-body-md text-tertiary" aria-hidden="true">location_on</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Inzell, Germany</span>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <!-- Club Footer -->
+    <footer class="relative flex flex-col items-center pt-gutter-lg">
+      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">RKIC ACADEMY • KOŠICE</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var role = 'admin';
+      try {
+        role = localStorage.getItem('rkic_role') || 'admin';
+      } catch (e) {}
+
+      var roleBtn = document.getElementById('role-toggle-btn');
+      var roleLabel = document.getElementById('role-toggle-label');
+      var form = document.getElementById('add-event-form');
+
+      function applyRole() {
+        var isAdmin = role === 'admin';
+        if (roleLabel) roleLabel.textContent = isAdmin ? 'Admin' : 'Athlete';
+        if (roleBtn) {
+          roleBtn.classList.toggle('bg-primary-container', isAdmin);
+          roleBtn.classList.toggle('text-on-primary-container', isAdmin);
+          roleBtn.classList.toggle('bg-surface-container-low', !isAdmin);
+          roleBtn.classList.toggle('text-secondary', !isAdmin);
+        }
+        document.querySelectorAll('[data-admin-only]').forEach(function (el) {
+          if (el === form) {
+            if (!isAdmin) {
+              el.hidden = true;
+              el.classList.add('hidden');
+            }
+            return;
+          }
+          el.hidden = !isAdmin;
+          el.classList.toggle('hidden', !isAdmin);
+        });
+      }
+
+      if (roleBtn) {
+        roleBtn.addEventListener('click', function () {
+          role = role === 'admin' ? 'athlete' : 'admin';
+          try { localStorage.setItem('rkic_role', role); } catch (e) {}
+          applyRole();
+        });
+      }
+
+      var monthData = [
+        {
+          label: 'November 2026',
+          year: 2026,
+          month: 10,
+          todayDay: null,
+          events: [
+            { id: 'nov-camp-zakopane', title: 'High-Altitude Endurance Camp', category: 'Training Camp', date: '09/11/2026 – 14/11/2026', location: 'Zakopane, Poland', startDay: 9, endDay: 14, shortLabel: 'Zakopane Camp', description: 'Departure: Mon 07:00 from RKIC Arena.\nHotel: COS Zakopane.\nBring: Inline + road bike, HR strap, winter layers.' },
+            { id: 'nov-world-cup-1', title: 'Junior World Cup #1', category: 'Race', date: '21/11/2026 – 22/11/2026', location: 'Tomaszów Mazowiecki', startDay: 21, endDay: 22, shortLabel: 'Junior WC #1', description: 'Distances: 500m, 1000m, 1500m, Mass Start.\nWarm-up ice: 08:30.\nTeam meeting: Fri 19:30.' },
+            { id: 'nov-time-trials', title: 'RKIC Club Time Trials', category: 'Race', date: '28/11/2026', location: 'RKIC Arena, Košice', startDay: 28, endDay: 28, shortLabel: 'Trials', description: '300m flying start + 1000m official club timing.\nCheck-in: 09:00.' }
+          ]
+        },
+        {
+          label: 'December 2026',
+          year: 2026,
+          month: 11,
+          todayDay: 30,
+          events: [
+            { id: 'national-trials', title: 'National Trials', category: 'Race', date: '01/12/2026', location: 'Quebec', startDay: 1, endDay: 1, shortLabel: 'Nat.', description: 'Qualification heats 500m & 1500m.\nIce warm-up: 08:00 • Racing starts 10:00.' },
+            { id: 'junior-world-cup', title: 'Junior World Cup #2', category: 'Race', date: '05/12/2026 – 06/12/2026', location: 'Collalbo', startDay: 5, endDay: 6, shortLabel: 'Junior World Cup #2', description: 'Sat: 500m + 1500m • Sun: 1000m + Mass Start.\nHotel: Sporthotel Collalbo.\nBring: Long-track blades, sharpening kit, club suit.' },
+            { id: 'isu-inzell', title: 'ISU Project Inzell', category: 'Training Camp', date: '13/12/2026 – 17/12/2026', location: 'Inzell, Germany', startDay: 13, endDay: 17, shortLabel: 'ISU Project Inzell', description: 'Departure: Sun 06:30 RKIC Košice.\n2x daily ice sessions + afternoon dryland & video review.\nBring: Running shoes, foam roller, Polar watch.' },
+            { id: 'msr-long-track', title: 'M-SR Long track 2026', category: 'Race', date: '18/12/2026 – 19/12/2026', location: 'Inzell, Germany', startDay: 18, endDay: 19, shortLabel: 'M-SR Long track 2026', description: 'Slovak National Championships (Long Track).\nFri: 500m & 3000m • Sat: 1000m & 1500m.\nCoaches meeting: Thu 19:00 at Max Aicher Arena.' }
+          ]
+        },
+        {
+          label: 'January 2027',
+          year: 2027,
+          month: 0,
+          todayDay: null,
+          events: [
+            { id: 'jan-euro-championships', title: 'European Championships', category: 'Race', date: '08/01/2027 – 10/01/2027', location: 'Heerenveen, NL', startDay: 8, endDay: 10, shortLabel: 'Euro Champ.', description: 'Thialf Ice Stadium.\nOfficial accreditation & ice training starts Thu 07/01.' },
+            { id: 'jan-sprint-camp', title: 'Indoor Sprint & Cornering Camp', category: 'Training Camp', date: '18/01/2027 – 22/01/2027', location: 'RKIC Arena, Košice', startDay: 18, endDay: 22, shortLabel: 'Sprint Camp', description: 'Starts, corner pressure & relay exchanges.\nMorning 08:30–10:30 • Afternoon 16:00–18:00.' },
+            { id: 'jan-slovak-cup', title: 'Slovak Cup #3', category: 'Race', date: '30/01/2027', location: 'Košice', startDay: 30, endDay: 30, shortLabel: 'SVK Cup', description: 'Home cup race at RKIC Arena.\nRegistration 08:00 • First heat 09:30.' }
+          ]
+        }
+      ];
+
+      var monthIdx = 1;
+      var activeFilter = 'all';
+      var monthLabel = document.getElementById('current-month-label');
+      var prevBtn = document.getElementById('prev-month-btn');
+      var nextBtn = document.getElementById('next-month-btn');
+      var weeksContainer = document.getElementById('calendar-weeks');
+      var eventsList = document.getElementById('events-list');
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function buildWeeks(year, month) {
+        var firstDay = new Date(year, month, 1);
+        var startDow = (firstDay.getDay() + 6) % 7; // Mon = 0 .. Sun = 6
+        var daysInMonth = new Date(year, month + 1, 0).getDate();
+        var prevMonthDays = new Date(year, month, 0).getDate();
+
+        var cells = [];
+        for (var i = startDow - 1; i >= 0; i--) {
+          cells.push({ day: prevMonthDays - i, inMonth: false });
+        }
+        for (var d = 1; d <= daysInMonth; d++) {
+          cells.push({ day: d, inMonth: true });
+        }
+        var nextDay = 1;
+        while (cells.length % 7 !== 0) {
+          cells.push({ day: nextDay++, inMonth: false });
+        }
+
+        var weeks = [];
+        for (var w = 0; w < cells.length; w += 7) {
+          weeks.push(cells.slice(w, w + 7));
+        }
+        return weeks;
+      }
+
+      function renderCalendarGrid() {
+        var m = monthData[monthIdx];
+        if (monthLabel) monthLabel.textContent = m.label;
+        if (!weeksContainer) return;
+
+        var weeks = buildWeeks(m.year, m.month);
+        var html = weeks.map(function (week) {
+          var dayCells = week.map(function (cell) {
+            var hasEvent = cell.inMonth && m.events.some(function (ev) {
+              return cell.day >= ev.startDay && cell.day <= ev.endDay;
+            });
+            var isToday = cell.inMonth && m.todayDay === cell.day;
+            var numClass = !cell.inMonth
+              ? 'text-outline'
+              : isToday
+                ? 'text-secondary-container px-1.5 rounded-full bg-secondary-container/15 ring-1 ring-secondary-container/60'
+                : 'text-on-surface';
+            var dot = hasEvent
+              ? '<span class="w-1 h-1 rounded-full bg-secondary-container mt-0.5" aria-hidden="true"></span>'
+              : '';
+            return '<div class="flex flex-col items-center py-0.5">' +
+              '<span data-design-text-token="label-md" class="font-label text-label-md tabular-nums ' + numClass + '">' + cell.day + '</span>' +
+              dot +
+            '</div>';
+          }).join('');
+
+          var weekEvents = [];
+          m.events.forEach(function (ev) {
+            var startCol = -1;
+            var span = 0;
+            week.forEach(function (cell, idx) {
+              if (cell.inMonth && cell.day >= ev.startDay && cell.day <= ev.endDay) {
+                if (startCol === -1) startCol = idx + 1;
+                span++;
+              }
+            });
+            if (startCol !== -1) {
+              weekEvents.push({ ev: ev, startCol: startCol, span: span });
+            }
+          });
+
+          var barsHtml = '';
+          if (weekEvents.length > 0) {
+            barsHtml = '<div class="grid grid-cols-7 gap-gutter-xs items-center">' +
+              weekEvents.map(function (item) {
+                var isRace = item.ev.category === 'Race';
+                var pillBg = isRace
+                  ? 'bg-primary-container border-secondary-container/80 text-on-primary-container'
+                  : 'bg-surface-container-highest border-secondary-container/50 text-secondary';
+                var align = item.span === 1 ? 'text-center px-1' : 'text-left px-1.5';
+                return '<button type="button" data-event-id="' + escapeHtml(item.ev.id) + '" style="grid-column: ' + item.startCol + ' / span ' + item.span + ';" class="' + align + ' py-0.5 rounded-sm border truncate hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary ' + pillBg + '">' +
+                  '<span data-design-text-token="label-sm" class="font-label text-label-sm block truncate">' + escapeHtml(item.ev.shortLabel || item.ev.title) + '</span>' +
+                '</button>';
+              }).join('') +
+            '</div>';
+          }
+
+          return '<div class="py-gutter-xs flex flex-col gap-gutter-xs">' +
+            '<div class="grid grid-cols-7 text-center items-start">' + dayCells + '</div>' +
+            barsHtml +
+          '</div>';
+        }).join('');
+
+        weeksContainer.innerHTML = html;
+        bindEventPills();
+      }
+
+      function renderEventsList() {
+        if (!eventsList) return;
+        var m = monthData[monthIdx];
+        var filtered = activeFilter === 'all'
+          ? m.events
+          : m.events.filter(function (ev) { return ev.category === activeFilter; });
+
+        if (filtered.length === 0) {
+          eventsList.innerHTML = '<div class="rounded-md bg-surface-container border border-outline-variant p-gutter-md text-center font-body text-body-md text-on-surface-variant">No ' + escapeHtml(activeFilter.toLowerCase()) + ' events in ' + escapeHtml(m.label) + '.</div>';
+          return;
+        }
+
+        eventsList.innerHTML = filtered.map(function (ev) {
+          var isRace = ev.category === 'Race';
+          var badgeClass = isRace
+            ? 'bg-primary-container/60 border-secondary-container/60 text-on-primary-container'
+            : 'bg-surface-container-highest border-secondary-container/50 text-secondary';
+          var hasDesc = Boolean(ev.description && ev.description.trim());
+          return '<article id="event-' + escapeHtml(ev.id) + '" class="rounded-md bg-surface-container border border-secondary-container/70 p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change">' +
+            '<div class="flex items-start justify-between gap-gutter-sm">' +
+              '<h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">' + escapeHtml(ev.title) + '</h3>' +
+              '<span data-design-text-token="label-sm" class="shrink-0 px-gutter-sm py-0.5 rounded-full border font-label text-label-sm uppercase ' + badgeClass + '">' + escapeHtml(ev.category) + '</span>' +
+            '</div>' +
+            '<div class="flex items-center gap-gutter-xs text-secondary">' +
+              '<span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_today</span>' +
+              '<span data-design-text-token="label-md" class="font-mono text-label-md tabular-nums">' + escapeHtml(ev.date) + '</span>' +
+            '</div>' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<div class="flex items-center gap-gutter-xs text-on-surface-variant min-w-0">' +
+                '<span class="material-symbols-outlined text-body-md text-tertiary shrink-0" aria-hidden="true">location_on</span>' +
+                '<span data-design-text-token="body-md" class="font-body text-body-md truncate">' + escapeHtml(ev.location) + '</span>' +
+              '</div>' +
+              (hasDesc
+                ? '<button type="button" data-toggle-desc="' + escapeHtml(ev.id) + '" aria-expanded="false" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-high border border-outline-variant text-secondary font-label text-label-sm uppercase tracking-wide hover:border-secondary-container transition-colors shrink-0">' +
+                    '<span class="material-symbols-outlined text-label-md" aria-hidden="true">info</span>' +
+                    '<span>Info</span>' +
+                  '</button>'
+                : '') +
+            '</div>' +
+            (hasDesc
+              ? '<div id="desc-' + escapeHtml(ev.id) + '" hidden class="hidden mt-1 rounded-sm bg-surface-container-low border border-outline-variant p-gutter-sm flex flex-col gap-1">' +
+                  '<div class="flex items-center gap-1 text-secondary">' +
+                    '<span class="material-symbols-outlined text-label-sm" aria-hidden="true">sync</span>' +
+                    '<span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider">Google Calendar Info</span>' +
+                  '</div>' +
+                  '<p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant whitespace-pre-line">' + escapeHtml(ev.description) + '</p>' +
+                '</div>'
+              : '') +
+          '</article>';
+        }).join('');
+
+        eventsList.querySelectorAll('[data-toggle-desc]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-toggle-desc');
+            var box = document.getElementById('desc-' + id);
+            if (!box) return;
+            var open = box.hidden;
+            box.hidden = !open;
+            box.classList.toggle('hidden', !open);
+            btn.setAttribute('aria-expanded', String(open));
+          });
+        });
+      }
+
+      function bindEventPills() {
+        weeksContainer.querySelectorAll('[data-event-id]').forEach(function (pill) {
+          pill.addEventListener('click', function () {
+            var evId = pill.getAttribute('data-event-id');
+            if (activeFilter !== 'all') {
+              activeFilter = 'all';
+              syncFilterButtons();
+              renderEventsList();
+            }
+            var target = document.getElementById('event-' + evId);
+            if (target) {
+              var box = document.getElementById('desc-' + evId);
+              var toggle = target.querySelector('[data-toggle-desc]');
+              if (box) {
+                box.hidden = false;
+                box.classList.remove('hidden');
+                if (toggle) toggle.setAttribute('aria-expanded', 'true');
+              }
+              target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              target.classList.add('ring-2', 'ring-secondary-container');
+              setTimeout(function () {
+                target.classList.remove('ring-2', 'ring-secondary-container');
+              }, 1400);
+            }
+          });
+        });
+      }
+
+      var filterBtns = document.querySelectorAll('.event-filter-btn');
+      function syncFilterButtons() {
+        filterBtns.forEach(function (b) {
+          var active = b.getAttribute('data-event-filter') === activeFilter;
+          b.classList.toggle('bg-primary-container', active);
+          b.classList.toggle('text-on-primary-container', active);
+          b.classList.toggle('bg-surface-container', !active);
+          b.classList.toggle('border', !active);
+          b.classList.toggle('border-outline-variant', !active);
+          b.classList.toggle('text-on-surface-variant', !active);
+        });
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFilter = btn.getAttribute('data-event-filter');
+          syncFilterButtons();
+          renderEventsList();
+        });
+      });
+
+      prevBtn.addEventListener('click', function () {
+        monthIdx = (monthIdx - 1 + monthData.length) % monthData.length;
+        renderCalendarGrid();
+        renderEventsList();
+      });
+      nextBtn.addEventListener('click', function () {
+        monthIdx = (monthIdx + 1) % monthData.length;
+        renderCalendarGrid();
+        renderEventsList();
+      });
+
+      var toggleBtn = document.getElementById('toggle-add-event-btn');
+      var closeBtn = document.getElementById('close-add-event-btn');
+
+      toggleBtn.addEventListener('click', function () {
+        form.hidden = !form.hidden;
+        form.classList.toggle('hidden', form.hidden);
+      });
+      closeBtn.addEventListener('click', function () {
+        form.hidden = true;
+        form.classList.add('hidden');
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var title = document.getElementById('event-title-input').value.trim();
+        var date = document.getElementById('event-date-input').value.trim();
+        var category = document.getElementById('event-category-input').value || 'Race';
+        var location = document.getElementById('event-location-input').value.trim() || 'Košice';
+        var description = document.getElementById('event-description-input').value.trim();
+        if (!title) return;
+
+        var dayMatch = date.match(/^(\d{1,2})\//);
+        var startDay = dayMatch ? Math.min(31, Math.max(1, parseInt(dayMatch[1], 10))) : 30;
+        var newId = 'custom-' + Date.now();
+        monthData[monthIdx].events.unshift({
+          id: newId,
+          title: title,
+          category: category,
+          date: date,
+          location: location,
+          startDay: startDay,
+          endDay: startDay,
+          shortLabel: title,
+          description: description
+        });
+
+        renderCalendarGrid();
+        renderEventsList();
+        form.reset();
+        form.hidden = true;
+        form.classList.add('hidden');
+      });
+
+      applyRole();
+      renderCalendarGrid();
+      renderEventsList();
+    })();
+  </script>
+
+
+</body></html>

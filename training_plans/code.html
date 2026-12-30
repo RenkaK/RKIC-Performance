@@ -1,0 +1,1260 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Training Plans — RKIC Athletic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#AAC7FF',
+        'on-primary': '#002F65',
+        'primary-container': '#0264C8',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#95CCFF',
+        'on-secondary': '#003352',
+        'secondary-container': '#04A8FF',
+        'on-secondary-container': '#00233B',
+        'tertiary': '#FFB693',
+        'on-tertiary': '#562000',
+        'tertiary-container': '#AC4700',
+        'on-tertiary-container': '#FFDED0',
+        'discipline-green': '#00DC7D',
+        'on-discipline-green': '#002414',
+        'discipline-gold': '#FFB800',
+        'on-discipline-gold': '#291B00',
+        'discipline-red': '#FF4252',
+        'on-discipline-red': '#290005',
+        'discipline-red-text': '#FF858F',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#03122E',
+        'on-background': '#F1F5FF',
+        'surface': '#03122E',
+        'surface-dim': '#020C21',
+        'surface-bright': '#1B2A46',
+        'surface-container-lowest': '#000D28',
+        'surface-container-low': '#0B1B37',
+        'surface-container': '#101F3B',
+        'surface-container-high': '#1B2A46',
+        'surface-container-highest': '#263452',
+        'on-surface': '#F1F5FF',
+        'surface-variant': '#22304D',
+        'on-surface-variant': '#B8C6EB',
+        'outline': '#8C919E',
+        'outline-variant': '#22304D',
+        'inverse-surface': '#D8E2FF',
+        'inverse-on-surface': '#0B1B37',
+        'inverse-primary': '#005CBA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Red Hat Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '0.75px', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '24px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'carousel-slide': '240ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'carousel-slide': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'carousel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,700;0,800;1,700;1,800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+  <div class="relative min-h-[884px] w-full max-w-md mx-auto flex flex-col justify-between px-page-margin py-gutter-md overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="relative flex flex-col gap-gutter-md">
+      <!-- Club Brand Logo -->
+      <section aria-label="Club Identity" class="flex flex-col items-center">
+        <img src="images/image_1.png" alt="RKIC — RK Inlinecenter Performance: Results, Knowledge, Innovation, Community" class="w-full mx-auto object-contain mix-blend-lighten">
+      </section>
+
+      <!-- Top Back Navigation -->
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <a href="../home/Home.html" class="inline-flex items-center gap-gutter-xs text-secondary font-body hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container rounded-sm">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+          <span data-design-text-token="body-lg" class="font-body text-body-lg">Back</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-secondary">DECEMBER 2026</span>
+          <button id="role-toggle-btn" type="button" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm uppercase tracking-wide transition-colors" title="Switch between Admin and Athlete view">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">admin_panel_settings</span>
+            <span id="role-toggle-label">Admin</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Page Title -->
+      <section aria-label="Training Plans Title" class="flex flex-col items-start gap-gutter-xs">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile uppercase italic text-on-surface tracking-wide">TRAINING PLANS</h1>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-secondary">MESO-CYCLE 04 • PEAK SPEED</p>
+      </section>
+
+      <!-- Section Ribbon: MONTHLY PLAN -->
+      <div class="relative flex items-center">
+        <div class="relative -ml-page-margin pl-page-margin pr-gutter-lg py-gutter-xs bg-gradient-to-r from-surface via-surface-container-low to-primary-container flex items-center">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md uppercase italic text-on-primary-container tracking-wide">MONTHLY PLAN</span>
+          <span class="pointer-events-none absolute top-0 -right-3 bottom-0 w-6 bg-primary-container -skew-x-[30deg]" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- Frameless Monthly Training Breakdown & Filter -->
+      <section aria-label="Monthly Training Breakdown" class="flex flex-col gap-gutter-md py-gutter-xs">
+        <div class="flex items-center gap-gutter-md">
+          <!-- Donut Ring Chart -->
+          <div class="relative shrink-0 w-32 h-32 flex items-center justify-center">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120" role="img" aria-label="26 monthly sessions: 10 Inline, 7 Bike, 5 Gym, 4 Recovery">
+              <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="12" class="text-surface-container-highest"></circle>
+              <!-- Inline (Blue): 10/26 (39%) -->
+              <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-dasharray="99 289" stroke-dashoffset="0" class="text-secondary-container"></circle>
+              <!-- Bike (Green): 7/26 (27%) -->
+              <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-dasharray="69 289" stroke-dashoffset="-107" class="text-discipline-green"></circle>
+              <!-- Gym (Red): 5/26 (19%) -->
+              <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-dasharray="49 289" stroke-dashoffset="-184" class="text-discipline-red"></circle>
+              <!-- Recovery (Gold): 4/26 (15%) -->
+              <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-dasharray="40 289" stroke-dashoffset="-241" class="text-discipline-gold"></circle>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+              <span data-design-text-token="headline-lg" class="font-display text-headline-lg tabular-nums text-on-surface leading-none">26</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary tracking-wide">Sessions</span>
+            </div>
+          </div>
+
+          <!-- Frameless Discipline Breakdown Legend -->
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between py-0.5 border-b border-outline-variant/60">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-secondary-container" aria-hidden="true"></span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Inline</span>
+              </div>
+              <span data-design-text-token="label-md" class="font-mono text-label-md tabular-nums text-secondary">10 • 39%</span>
+            </div>
+
+            <div class="flex items-center justify-between py-0.5 border-b border-outline-variant/60">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-discipline-green" aria-hidden="true"></span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Bike</span>
+              </div>
+              <span data-design-text-token="label-md" class="font-mono text-label-md tabular-nums text-discipline-green">7 • 27%</span>
+            </div>
+
+            <div class="flex items-center justify-between py-0.5 border-b border-outline-variant/60">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-discipline-red" aria-hidden="true"></span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Gym</span>
+              </div>
+              <span data-design-text-token="label-md" class="font-mono text-label-md tabular-nums text-discipline-red-text">5 • 19%</span>
+            </div>
+
+            <div class="flex items-center justify-between py-0.5">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-discipline-gold" aria-hidden="true"></span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Recovery</span>
+              </div>
+              <span data-design-text-token="label-md" class="font-mono text-label-md tabular-nums text-discipline-gold">4 • 15%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Discipline Filter Pills -->
+        <div class="flex items-center justify-between gap-1" role="group" aria-label="Filter by discipline">
+          <button type="button" data-filter="inline" class="filter-pill min-w-0 inline-flex items-center justify-center gap-1 px-1.5 py-1 rounded-full bg-secondary-container/20 border border-secondary-container text-secondary font-label text-label-sm uppercase tracking-tight whitespace-nowrap transition-colors">
+            <span class="w-1.5 h-1.5 rounded-full bg-secondary-container shrink-0" aria-hidden="true"></span>
+            Inline
+          </button>
+          <button type="button" data-filter="bike" class="filter-pill min-w-0 inline-flex items-center justify-center gap-1 px-1.5 py-1 rounded-full bg-discipline-green/20 border border-discipline-green text-discipline-green font-label text-label-sm uppercase tracking-tight whitespace-nowrap transition-colors">
+            <span class="w-1.5 h-1.5 rounded-full bg-discipline-green shrink-0" aria-hidden="true"></span>
+            Bike
+          </button>
+          <button type="button" data-filter="gym" class="filter-pill min-w-0 inline-flex items-center justify-center gap-1 px-1.5 py-1 rounded-full bg-discipline-red/20 border border-discipline-red text-discipline-red-text font-label text-label-sm uppercase tracking-tight whitespace-nowrap transition-colors">
+            <span class="w-1.5 h-1.5 rounded-full bg-discipline-red shrink-0" aria-hidden="true"></span>
+            Gym
+          </button>
+          <button type="button" data-filter="recovery" class="filter-pill min-w-0 inline-flex items-center justify-center gap-1 px-1.5 py-1 rounded-full bg-discipline-gold/20 border border-discipline-gold text-discipline-gold font-label text-label-sm uppercase tracking-tight whitespace-nowrap transition-colors">
+            <span class="w-1.5 h-1.5 rounded-full bg-discipline-gold shrink-0" aria-hidden="true"></span>
+            Recovery
+          </button>
+          <button type="button" data-filter="race" class="filter-pill min-w-0 inline-flex items-center justify-center gap-1 px-1.5 py-1 rounded-full bg-on-surface/15 border border-on-surface/80 text-on-surface font-label text-label-sm uppercase tracking-tight whitespace-nowrap transition-colors">
+            <span class="w-1.5 h-1.5 rounded-full bg-on-surface shrink-0" aria-hidden="true"></span>
+            Race
+          </button>
+        </div>
+      </section>
+
+      <!-- Section Ribbon: MONTH OVERVIEW (Admin-only) -->
+      <div data-admin-only class="relative flex items-center justify-between gap-gutter-sm">
+        <div class="relative -ml-page-margin pl-page-margin pr-gutter-lg py-gutter-xs bg-gradient-to-r from-surface via-surface-container-low to-primary-container flex items-center">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md uppercase italic text-on-primary-container tracking-wide">MONTH OVERVIEW</span>
+          <span class="pointer-events-none absolute top-0 -right-3 bottom-0 w-6 bg-primary-container -skew-x-[30deg]" aria-hidden="true"></span>
+        </div>
+        <span data-admin-only data-design-text-token="label-sm" class="font-label text-label-sm text-secondary uppercase tracking-wide">Tap day to edit</span>
+      </div>
+
+      <!-- 4-Week Microcycle Overview (W1-W4, Admin-only) -->
+      <section id="month-weeks-overview" data-admin-only aria-label="4-Week Month Overview" class="flex flex-col gap-gutter-xs">
+        <!-- Rendered by script -->
+      </section>
+
+      <!-- Section Ribbon: THIS WEEK (Detailed Plan) -->
+      <div class="relative flex items-center justify-between gap-gutter-sm">
+        <div class="relative -ml-page-margin pl-page-margin pr-gutter-lg py-gutter-xs bg-gradient-to-r from-surface via-surface-container-low to-primary-container flex items-center">
+          <span id="this-week-title" data-design-text-token="headline-md" class="font-headline text-headline-md uppercase italic text-on-primary-container tracking-wide">THIS WEEK • W1</span>
+          <span class="pointer-events-none absolute top-0 -right-3 bottom-0 w-6 bg-primary-container -skew-x-[30deg]" aria-hidden="true"></span>
+        </div>
+
+        <button id="open-add-session-btn" data-admin-only type="button" class="inline-flex items-center gap-1 px-gutter-sm py-1.5 rounded-md bg-primary-container text-on-primary-container font-label text-label-sm uppercase tracking-wide hover:brightness-110 transition-all">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">add</span>
+          Add Session
+        </button>
+      </div>
+
+      <!-- Admin-Only Week Switcher (W1-W4) + Sunday 20:00 Auto-Rollover Info -->
+      <div id="admin-week-switcher" data-admin-only class="flex items-center justify-between gap-2 rounded-md bg-surface-container-low border border-outline-variant px-gutter-sm py-1.5">
+        <div class="flex items-center gap-1" role="group" aria-label="Switch week">
+          <button type="button" data-week-btn="W1" class="week-switch-btn px-2.5 py-1 rounded-sm bg-primary-container text-on-primary-container font-mono text-label-sm uppercase transition-colors">W1</button>
+          <button type="button" data-week-btn="W2" class="week-switch-btn px-2.5 py-1 rounded-sm bg-surface-container-high text-on-surface-variant font-mono text-label-sm uppercase hover:text-on-surface transition-colors">W2</button>
+          <button type="button" data-week-btn="W3" class="week-switch-btn px-2.5 py-1 rounded-sm bg-surface-container-high text-on-surface-variant font-mono text-label-sm uppercase hover:text-on-surface transition-colors">W3</button>
+          <button type="button" data-week-btn="W4" class="week-switch-btn px-2.5 py-1 rounded-sm bg-surface-container-high text-on-surface-variant font-mono text-label-sm uppercase hover:text-on-surface transition-colors">W4</button>
+        </div>
+        <span class="inline-flex items-center gap-1 font-mono text-label-sm text-secondary whitespace-nowrap">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">schedule</span>
+          Auto: Sun 20:00
+        </span>
+      </div>
+
+      <!-- Admin-Only Add Session Form -->
+      <form id="add-session-form" data-admin-only hidden class="rounded-md bg-surface-container border border-primary-container/60 p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface uppercase">New Training Session</span>
+          <button id="cancel-add-session-btn" type="button" class="text-on-surface-variant hover:text-on-surface" aria-label="Close form">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col gap-1">
+            <label for="new-session-date" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Date</label>
+            <input id="new-session-date" type="text" required placeholder="MON • 08 DEC" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-2 text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="new-session-time" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Time</label>
+            <input id="new-session-time" type="text" required placeholder="16:30" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-2 text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col gap-1">
+            <label for="new-session-discipline" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Discipline</label>
+            <select id="new-session-discipline" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-2 text-body-md text-on-surface focus:border-secondary-container focus:ring-0">
+              <option value="inline">Inline</option>
+              <option value="bike">Bike</option>
+              <option value="gym">Gym</option>
+              <option value="recovery">Recovery</option>
+              <option value="race">Race</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="new-session-location" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Place</label>
+            <input id="new-session-location" type="text" required placeholder="RKIC Arena / Home" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-2 text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="new-session-title" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Session Title</label>
+          <input id="new-session-title" type="text" required placeholder="Speed Endurance Intervals" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-2 text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="new-session-summary" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Summary</label>
+          <input id="new-session-summary" type="text" required placeholder="75 min • 20 km • Track" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-2 text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">
+        </div>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-1">
+          <button id="save-session-btn" type="submit" class="inline-flex items-center gap-1 px-gutter-md py-2 rounded-md bg-primary-container text-on-primary-container font-label text-label-md uppercase tracking-wide hover:brightness-110 transition-all">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check</span>
+            Save Session
+          </button>
+        </div>
+      </form>
+
+      <!-- Daily Cards (Dark surface with subtle left discipline accent) -->
+      <section id="daily-sessions-list" aria-label="Daily Training Cards" class="flex flex-col gap-gutter-sm">
+        <!-- Day 1: Inline -->
+        <article data-discipline="inline" class="session-card rounded-md bg-surface-container border border-outline-variant border-l-4 border-l-secondary-container p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-mono text-label-md uppercase tabular-nums text-on-surface-variant">MON • 01 DEC • 16:30</span>
+            <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-secondary-container/15 border border-secondary-container/40 text-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Inline</span>
+            </span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Technical Cornering &amp; Starts</h2>
+          <div class="flex items-center gap-1 text-on-surface-variant pt-0.5">
+            <span class="material-symbols-outlined text-label-md text-secondary" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">RKIC Arena, Košice</span>
+          </div>
+        </article>
+
+        <!-- Day 2: Bike -->
+        <article data-discipline="bike" class="session-card rounded-md bg-surface-container border border-outline-variant border-l-4 border-l-discipline-green p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-mono text-label-md uppercase tabular-nums text-on-surface-variant">TUE • 02 DEC • 07:00</span>
+            <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-discipline-green/15 border border-discipline-green/40 text-discipline-green">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Bike</span>
+            </span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Aerobic Base Cadence Ride</h2>
+          <div class="flex items-center gap-1 text-on-surface-variant pt-0.5">
+            <span class="material-symbols-outlined text-label-md text-discipline-green" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Morning • Čermeľ Valley</span>
+          </div>
+        </article>
+
+        <!-- Day 3: Gym -->
+        <article data-discipline="gym" class="session-card rounded-md bg-surface-container border border-outline-variant border-l-4 border-l-discipline-red p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-mono text-label-md uppercase tabular-nums text-on-surface-variant">WED • 03 DEC • 17:30</span>
+            <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-discipline-red/15 border border-discipline-red/40 text-discipline-red-text">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Gym</span>
+            </span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Explosive Power &amp; Core</h2>
+          <div class="flex items-center gap-1 text-on-surface-variant pt-0.5">
+            <span class="material-symbols-outlined text-label-md text-discipline-red-text" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Individual • Home</span>
+          </div>
+        </article>
+
+        <!-- Day 4: Inline -->
+        <article data-discipline="inline" class="session-card rounded-md bg-surface-container border border-outline-variant border-l-4 border-l-secondary-container p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-mono text-label-md uppercase tabular-nums text-on-surface-variant">THU • 04 DEC • 16:30</span>
+            <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-secondary-container/15 border border-secondary-container/40 text-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Inline</span>
+            </span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">500m &amp; 1000m Tempo Intervals</h2>
+          <div class="flex items-center gap-1 text-on-surface-variant pt-0.5">
+            <span class="material-symbols-outlined text-label-md text-secondary" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">RKIC Arena, Košice</span>
+          </div>
+        </article>
+
+        <!-- Day 5: Bike -->
+        <article data-discipline="bike" class="session-card rounded-md bg-surface-container border border-outline-variant border-l-4 border-l-discipline-green p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-mono text-label-md uppercase tabular-nums text-on-surface-variant">FRI • 05 DEC • 15:30</span>
+            <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-discipline-green/15 border border-discipline-green/40 text-discipline-green">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Bike</span>
+            </span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Threshold Climb Intervals</h2>
+          <div class="flex items-center gap-1 text-on-surface-variant pt-0.5">
+            <span class="material-symbols-outlined text-label-md text-discipline-green" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Košice Road Loop</span>
+          </div>
+        </article>
+
+        <!-- Day 6: Gym -->
+        <article data-discipline="gym" class="session-card rounded-md bg-surface-container border border-outline-variant border-l-4 border-l-discipline-red p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-mono text-label-md uppercase tabular-nums text-on-surface-variant">SAT • 06 DEC • 09:30</span>
+            <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-discipline-red/15 border border-discipline-red/40 text-discipline-red-text">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Gym</span>
+            </span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Single-Leg Stability &amp; Mobility</h2>
+          <div class="flex items-center gap-1 text-on-surface-variant pt-0.5">
+            <span class="material-symbols-outlined text-label-md text-discipline-red-text" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">RKIC Gym, Košice</span>
+          </div>
+        </article>
+
+        <!-- Day 7: Recovery -->
+        <article data-discipline="recovery" class="session-card rounded-md bg-surface-container border border-outline-variant border-l-4 border-l-discipline-gold p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-mono text-label-md uppercase tabular-nums text-on-surface-variant">SUN • 07 DEC • 18:00</span>
+            <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-discipline-gold/15 border border-discipline-gold/40 text-discipline-gold">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Recovery</span>
+            </span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Active Recovery &amp; Mobility</h2>
+          <div class="flex items-center gap-1 text-on-surface-variant pt-0.5">
+            <span class="material-symbols-outlined text-label-md text-discipline-gold" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Individual • Home</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Section Ribbon: INDIVIDUAL TRAINING -->
+      <div class="relative flex items-center">
+        <div class="relative -ml-page-margin pl-page-margin pr-gutter-lg py-gutter-xs bg-gradient-to-r from-surface via-surface-container-low to-primary-container flex items-center">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md uppercase italic text-on-primary-container tracking-wide whitespace-nowrap">INDIVIDUAL TRAINING</span>
+          <span class="pointer-events-none absolute top-0 -right-3 bottom-0 w-6 bg-primary-container -skew-x-[30deg]" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- Individual Weekly Plan Card -->
+      <section aria-label="Individual Weekly Training" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="material-symbols-outlined text-title-lg text-secondary shrink-0" aria-hidden="true">person</span>
+            <span id="indiv-athlete-label" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface truncate">Jolka Test</span>
+          </div>
+          <select id="indiv-athlete-select" data-admin-only aria-label="Select athlete for individual training" class="rounded-sm bg-surface-container-low border border-outline-variant px-2 py-1 text-label-md font-label text-on-surface focus:border-secondary-container focus:ring-0">
+            <option value="Jolka Test">Jolka Test</option>
+            <option value="Marek Kováč">Marek Kováč</option>
+            <option value="Laura Horváthová">Laura Horváthová</option>
+            <option value="Tomáš Bielik">Tomáš Bielik</option>
+            <option value="Nina Szabóová">Nina Szabóová</option>
+          </select>
+        </div>
+
+        <!-- Track Switcher: Sport Gymnasium / Individuálne -->
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-sm bg-surface-container-low border border-outline-variant" role="tablist" aria-label="Individual training category">
+          <button id="indiv-tab-gymnasium" type="button" role="tab" aria-selected="true" class="px-2 py-1.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm uppercase tracking-wide transition-colors">
+            Sport Gymnasium
+          </button>
+          <button id="indiv-tab-individual" type="button" role="tab" aria-selected="false" class="px-2 py-1.5 rounded-sm text-on-surface-variant font-label text-label-sm uppercase tracking-wide hover:text-on-surface transition-colors">
+            Individuálne
+          </button>
+        </div>
+
+        <!-- 7-Day Strip (MON - SUN) -->
+        <div id="indiv-day-strip" class="grid grid-cols-7 gap-1" role="group" aria-label="Individual training days"></div>
+
+        <!-- Per-Day Individual Sessions List -->
+        <div id="indiv-days-list" class="flex flex-col gap-2"></div>
+
+        <!-- Admin Day + Video Editor -->
+        <div data-admin-only class="flex flex-col gap-gutter-xs pt-2 border-t border-outline-variant/60">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-secondary">Edit Day</span>
+            <div class="flex items-center gap-1.5">
+              <span id="indiv-editing-track-badge" class="px-2 py-0.5 rounded-full bg-surface-container-high border border-outline-variant text-secondary font-label text-label-sm uppercase">Sport Gymnasium</span>
+              <span id="indiv-editing-day-badge" class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-mono text-label-sm uppercase">MON</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-xs">
+            <select id="indiv-day-select" aria-label="Select day of week" class="rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-1.5 text-body-md text-on-surface focus:border-secondary-container focus:ring-0">
+              <option value="MON">MON</option>
+              <option value="TUE">TUE</option>
+              <option value="WED">WED</option>
+              <option value="THU">THU</option>
+              <option value="FRI">FRI</option>
+              <option value="SAT">SAT</option>
+              <option value="SUN">SUN</option>
+            </select>
+            <input id="indiv-time-input" type="text" placeholder="07:00 Morning" aria-label="Time" class="rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-1.5 text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">
+          </div>
+
+          <textarea id="indiv-plan-input" rows="2" placeholder="Write training for this day (leave empty for rest)..." aria-label="Day training description" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-2 text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0"></textarea>
+
+          <!-- Video Attachment Row -->
+          <div class="flex flex-col gap-1.5 rounded-sm bg-surface-container-low border border-outline-variant/80 p-2">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary flex items-center gap-1">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">videocam</span>
+                Video (Optional)
+              </span>
+              <label for="indiv-video-file" class="cursor-pointer inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm uppercase hover:border-secondary-container transition-colors">
+                <span class="material-symbols-outlined text-label-md text-secondary" aria-hidden="true">upload</span>
+                Upload Video
+              </label>
+              <input id="indiv-video-file" type="file" accept="video/*" class="hidden">
+            </div>
+            <input id="indiv-video-title" type="text" placeholder="Video title (e.g. Core &amp; Ankle Stability)" aria-label="Video title" class="w-full rounded-sm bg-surface-container border border-outline-variant px-2 py-1 text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">
+            <input id="indiv-video-url" type="url" placeholder="Or paste video link (YouTube / MP4)..." aria-label="Video URL" class="w-full rounded-sm bg-surface-container border border-outline-variant px-2 py-1 text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <span id="indiv-save-status" data-design-text-token="label-sm" class="font-label text-label-sm text-discipline-green" aria-live="polite"></span>
+            <button id="indiv-save-btn" type="button" class="inline-flex items-center gap-1 px-gutter-md py-1.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-md uppercase tracking-wide hover:brightness-110 transition-all">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">save</span>
+              Save Day
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Club Footer -->
+    <footer class="relative flex flex-col items-center pt-gutter-lg">
+      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">RKIC ACADEMY • KOŠICE</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var isAdmin = localStorage.getItem('rkic_role') !== 'athlete';
+      var roleToggleBtn = document.getElementById('role-toggle-btn');
+      var roleToggleLabel = document.getElementById('role-toggle-label');
+      var openAddBtn = document.getElementById('open-add-session-btn');
+      var cancelAddBtn = document.getElementById('cancel-add-session-btn');
+      var addForm = document.getElementById('add-session-form');
+      var sessionsList = document.getElementById('daily-sessions-list');
+
+      var pills = document.querySelectorAll('.filter-pill');
+      var activeFilter = null;
+      var activeMap = {
+        inline: ['bg-secondary-container', 'text-on-secondary-container'],
+        bike: ['bg-discipline-green', 'text-on-discipline-green'],
+        gym: ['bg-discipline-red', 'text-on-discipline-red'],
+        recovery: ['bg-discipline-gold', 'text-on-discipline-gold'],
+        race: ['bg-on-surface', 'text-surface']
+      };
+      var inactiveMap = {
+        inline: ['bg-secondary-container/20', 'text-secondary'],
+        bike: ['bg-discipline-green/20', 'text-discipline-green'],
+        gym: ['bg-discipline-red/20', 'text-discipline-red-text'],
+        recovery: ['bg-discipline-gold/20', 'text-discipline-gold'],
+        race: ['bg-on-surface/15', 'text-on-surface']
+      };
+      var styleMap = {
+        inline:   { card: 'bg-surface-container border-outline-variant border-l-4 border-l-secondary-container', date: 'text-secondary', badge: 'bg-secondary-container/15 border-secondary-container/40 text-secondary', label: 'Inline' },
+        bike:     { card: 'bg-surface-container border-outline-variant border-l-4 border-l-discipline-green', date: 'text-discipline-green', badge: 'bg-discipline-green/15 border-discipline-green/40 text-discipline-green', label: 'Bike' },
+        gym:      { card: 'bg-surface-container border-outline-variant border-l-4 border-l-discipline-red', date: 'text-discipline-red-text', badge: 'bg-discipline-red/15 border-discipline-red/40 text-discipline-red-text', label: 'Gym' },
+        recovery: { card: 'bg-surface-container border-outline-variant border-l-4 border-l-discipline-gold', date: 'text-discipline-gold', badge: 'bg-discipline-gold/15 border-discipline-gold/40 text-discipline-gold', label: 'Recovery' },
+        race:     { card: 'bg-surface-container border-outline-variant border-l-4 border-l-on-surface', date: 'text-on-surface', badge: 'bg-on-surface/15 border-on-surface/40 text-on-surface', label: 'Race' }
+      };
+
+      function applyFilter() {
+        document.querySelectorAll('.session-card').forEach(function (card) {
+          var disc = card.getAttribute('data-discipline');
+          card.hidden = !(!activeFilter || disc === activeFilter);
+        });
+      }
+
+      function syncRoleUI() {
+        localStorage.setItem('rkic_role', isAdmin ? 'admin' : 'athlete');
+        roleToggleLabel.textContent = isAdmin ? 'Admin' : 'Athlete';
+        if (isAdmin) {
+          roleToggleBtn.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+          roleToggleBtn.classList.add('bg-primary-container', 'text-on-primary-container');
+        } else {
+          roleToggleBtn.classList.remove('bg-primary-container', 'text-on-primary-container');
+          roleToggleBtn.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+          addForm.hidden = true;
+        }
+        document.querySelectorAll('[data-admin-only]').forEach(function (el) {
+          if (el.id === 'add-session-form') return;
+          el.hidden = !isAdmin;
+          el.classList.toggle('hidden', !isAdmin);
+        });
+        if (!isAdmin && typeof getAutoActiveWeekId === 'function') {
+          selectedWeekId = getAutoActiveWeekId();
+          if (typeof renderWeekSessions === 'function') renderWeekSessions(selectedWeekId);
+        }
+      }
+
+      function attachCardBehaviors(card, slug) {
+        card.classList.add('relative', 'cursor-pointer');
+        var topRow = card.querySelector('.flex.items-center.justify-between');
+        if (topRow && !card.querySelector('.delete-session-btn')) {
+          var rightGroup = document.createElement('div');
+          rightGroup.className = 'relative z-10 flex items-center gap-gutter-xs';
+          var badge = topRow.querySelector('span:last-child');
+          if (badge) rightGroup.appendChild(badge);
+
+          var delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.setAttribute('data-admin-only', '');
+          delBtn.setAttribute('aria-label', 'Delete session');
+          delBtn.className = 'delete-session-btn inline-flex items-center justify-center w-6 h-6 rounded-full bg-surface-container-high/80 text-on-surface-variant hover:text-error transition-colors';
+          delBtn.innerHTML = '<span class="material-symbols-outlined text-label-md" aria-hidden="true">close</span>';
+          delBtn.hidden = !isAdmin;
+          delBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            card.remove();
+          });
+          rightGroup.appendChild(delBtn);
+          topRow.appendChild(rightGroup);
+        }
+
+        var titleEl = card.querySelector('h2');
+        if (titleEl && !titleEl.querySelector('a.session-link')) {
+          var cardDate = (card.querySelector('span[data-design-text-token="label-md"]') || {}).textContent || '';
+          var cardDisc = card.getAttribute('data-discipline') || 'inline';
+          var cardTitle = titleEl.textContent || '';
+          var cardLoc = (card.querySelector('.session-loc') || {}).textContent || '';
+          var qs = new URLSearchParams({
+            session: slug,
+            date: cardDate,
+            disc: cardDisc,
+            title: cardTitle,
+            loc: cardLoc
+          });
+          var link = document.createElement('a');
+          link.href = '../training-detail/TrainingDetail.html?' + qs.toString();
+          link.className = 'session-link after:absolute after:inset-0 focus:outline-none';
+          link.textContent = cardTitle;
+          titleEl.textContent = '';
+          titleEl.appendChild(link);
+        }
+      }
+
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          var filter = pill.getAttribute('data-filter');
+          activeFilter = activeFilter === filter ? null : filter;
+
+          pills.forEach(function (p) {
+            var f = p.getAttribute('data-filter');
+            p.classList.remove.apply(p.classList, activeMap[f]);
+            p.classList.add.apply(p.classList, inactiveMap[f]);
+          });
+
+          if (activeFilter) {
+            pill.classList.remove.apply(pill.classList, inactiveMap[activeFilter]);
+            pill.classList.add.apply(pill.classList, activeMap[activeFilter]);
+          }
+
+          applyFilter();
+        });
+      });
+
+      var sessionSlugs = [
+        'mon-01-dec',
+        'tue-02-dec',
+        'wed-03-dec',
+        'thu-04-dec',
+        'fri-05-dec',
+        'sat-06-dec',
+        'sun-07-dec'
+      ];
+      document.querySelectorAll('.session-card').forEach(function (card, idx) {
+        attachCardBehaviors(card, sessionSlugs[idx] || 'mon-01-dec');
+      });
+
+      roleToggleBtn.addEventListener('click', function () {
+        isAdmin = !isAdmin;
+        syncRoleUI();
+      });
+
+      openAddBtn.addEventListener('click', function () {
+        addForm.hidden = !addForm.hidden;
+      });
+
+      cancelAddBtn.addEventListener('click', function () {
+        addForm.hidden = true;
+      });
+
+      addForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var dateVal = (document.getElementById('new-session-date').value || '').trim().toUpperCase();
+        var timeVal = (document.getElementById('new-session-time').value || '').trim();
+        var discVal = document.getElementById('new-session-discipline').value || 'inline';
+        var locVal = (document.getElementById('new-session-location').value || '').trim();
+        var titleVal = (document.getElementById('new-session-title').value || '').trim();
+        if (!dateVal || !titleVal) return;
+
+        var st = styleMap[discVal];
+        var slug = dateVal.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        var article = document.createElement('article');
+        article.setAttribute('data-discipline', discVal);
+        article.className = 'session-card rounded-md bg-gradient-to-r ' + st.card + ' border p-gutter-md flex flex-col gap-gutter-xs';
+        article.innerHTML =
+          '<div class="flex items-center justify-between gap-gutter-sm">' +
+            '<span data-design-text-token="label-md" class="font-mono text-label-md uppercase tabular-nums ' + st.date + '"></span>' +
+            '<span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full border ' + st.badge + '">' +
+              '<span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">' + st.label + '</span>' +
+            '</span>' +
+          '</div>' +
+          '<h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface"></h2>' +
+          '<div class="flex items-center gap-1 text-on-surface-variant pt-0.5">' +
+            '<span class="material-symbols-outlined text-label-md ' + st.date + '" aria-hidden="true">location_on</span>' +
+            '<span data-design-text-token="label-sm" class="session-loc font-label text-label-sm text-on-surface-variant"></span>' +
+          '</div>';
+
+        article.querySelector('span[data-design-text-token="label-md"]').textContent = timeVal ? (dateVal + ' • ' + timeVal) : dateVal;
+        article.querySelector('h2').textContent = titleVal;
+        article.querySelector('.session-loc').textContent = locVal || 'RKIC Arena, Košice';
+
+        attachCardBehaviors(article, slug);
+        sessionsList.prepend(article);
+        addForm.reset();
+        addForm.hidden = true;
+        applyFilter();
+      });
+
+      var monthWeeksEl = document.getElementById('month-weeks-overview');
+      var dayNames = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+      var discCycle = ['inline', 'bike', 'gym', 'recovery', 'race', 'rest'];
+      var discChipMap = {
+        inline:   { cls: 'bg-surface-container-low border-outline-variant/70 text-secondary', tag: 'INL' },
+        bike:     { cls: 'bg-surface-container-low border-outline-variant/70 text-discipline-green', tag: 'BIK' },
+        gym:      { cls: 'bg-surface-container-low border-outline-variant/70 text-discipline-red-text', tag: 'GYM' },
+        recovery: { cls: 'bg-surface-container-low border-outline-variant/70 text-discipline-gold', tag: 'REC' },
+        race:     { cls: 'bg-surface-container-low border-outline-variant/70 text-on-surface', tag: 'RAC' },
+        rest:     { cls: 'bg-surface-container-low border-outline-variant/40 text-on-surface-variant', tag: '—' }
+      };
+      var defaultMonthWeeks = [
+        { id: 'W1', focus: 'Base & Technique', active: true,  days: ['inline', 'bike', 'gym', 'inline', 'bike', 'gym', 'recovery'] },
+        { id: 'W2', focus: 'Speed Endurance',  active: false, days: ['inline', 'bike', 'gym', 'inline', 'recovery', 'inline', 'rest'] },
+        { id: 'W3', focus: 'Peak Intensity',   active: false, days: ['inline', 'gym', 'inline', 'bike', 'inline', 'gym', 'recovery'] },
+        { id: 'W4', focus: 'Taper & Race',     active: false, days: ['inline', 'bike', 'inline', 'recovery', 'rest', 'race', 'race'] }
+      ];
+      var monthWeeks = defaultMonthWeeks;
+      try {
+        var savedWeeks = localStorage.getItem('rkic_month_weeks');
+        if (savedWeeks) monthWeeks = JSON.parse(savedWeeks);
+      } catch (e) {}
+
+      function renderMonthOverview() {
+        if (!monthWeeksEl) return;
+        monthWeeksEl.innerHTML = '';
+        monthWeeks.forEach(function (wk, wIdx) {
+          var count = wk.days.filter(function (d) { return d !== 'rest'; }).length;
+          var card = document.createElement('div');
+          card.className = 'rounded-md border p-gutter-sm flex flex-col gap-2 ' +
+            (wk.active
+              ? 'bg-surface-container border-secondary-container/70'
+              : 'bg-surface-container-low border-outline-variant');
+
+          var header = document.createElement('div');
+          header.className = 'flex items-center justify-between gap-2';
+
+          var left = document.createElement('div');
+          left.className = 'flex items-center gap-2 min-w-0';
+
+          var wkBadge = document.createElement('span');
+          wkBadge.className = 'px-2 py-0.5 rounded-full font-mono text-label-sm uppercase shrink-0 ' +
+            (wk.active ? 'bg-primary-container text-on-primary-container' : 'bg-surface-container-high text-on-surface-variant');
+          wkBadge.textContent = wk.id;
+          left.appendChild(wkBadge);
+
+          if (wk.active) {
+            var activeTag = document.createElement('span');
+            activeTag.className = 'font-mono text-label-sm uppercase text-discipline-green shrink-0';
+            activeTag.textContent = '• Active';
+            left.appendChild(activeTag);
+          }
+
+          var countEl = document.createElement('span');
+          countEl.className = 'font-mono text-label-sm text-on-surface-variant tabular-nums shrink-0';
+          countEl.textContent = count + 'd';
+
+          header.appendChild(left);
+          header.appendChild(countEl);
+          card.appendChild(header);
+
+          var grid = document.createElement('div');
+          grid.className = 'grid grid-cols-7 gap-1';
+
+          wk.days.forEach(function (disc, dIdx) {
+            var info = discChipMap[disc] || discChipMap.rest;
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'rounded-sm border py-1 flex flex-col items-center justify-center leading-tight transition-transform ' +
+              info.cls + (isAdmin ? ' cursor-pointer hover:brightness-110 active:scale-95' : ' cursor-default');
+            btn.setAttribute('aria-label', wk.id + ' ' + dayNames[dIdx] + ': ' + disc);
+            btn.innerHTML =
+              '<span class="font-mono text-label-sm text-on-surface">' + dayNames[dIdx] + '</span>' +
+              '<span class="font-label text-label-sm uppercase">' + info.tag + '</span>';
+
+            if (isAdmin) {
+              btn.addEventListener('click', function () {
+                var nextIdx = (discCycle.indexOf(disc) + 1) % discCycle.length;
+                wk.days[dIdx] = discCycle[nextIdx];
+                try { localStorage.setItem('rkic_month_weeks', JSON.stringify(monthWeeks)); } catch (err) {}
+                renderMonthOverview();
+              });
+            }
+            grid.appendChild(btn);
+          });
+
+          card.appendChild(grid);
+          monthWeeksEl.appendChild(card);
+        });
+      }
+
+      var thisWeekTitleEl = document.getElementById('this-week-title');
+      var weekSwitchBtns = document.querySelectorAll('.week-switch-btn');
+
+      function getAutoActiveWeekId() {
+        var baseIdx = monthWeeks.findIndex(function (w) { return w.active; });
+        if (baseIdx < 0) baseIdx = 0;
+        var now = new Date();
+        // Sunday evening (20:00+) automatically rolls over to the next week so athletes see Monday's plan
+        if (now.getDay() === 0 && now.getHours() >= 20) {
+          baseIdx = (baseIdx + 1) % monthWeeks.length;
+        }
+        return monthWeeks[baseIdx].id;
+      }
+
+      var weekSessionsData = {
+        W1: null, // Uses initial DOM cards as W1 default
+        W2: [
+          { disc: 'inline', date: 'MON • 08 DEC • 16:30', title: 'Speed Endurance 300m Repeats', loc: 'RKIC Arena, Košice' },
+          { disc: 'bike', date: 'TUE • 09 DEC • 07:00', title: 'Morning Zone 2 Cadence Ride', loc: 'Morning • Čermeľ Valley' },
+          { disc: 'gym', date: 'WED • 10 DEC • 17:30', title: 'Explosive Squat & Core Power', loc: 'RKIC Gym, Košice' },
+          { disc: 'inline', date: 'THU • 11 DEC • 16:30', title: 'Relay Exchanges & Drafting', loc: 'RKIC Arena, Košice' },
+          { disc: 'recovery', date: 'FRI • 12 DEC • 17:30', title: 'Mobility & Foam Rolling', loc: 'Individual • Home' },
+          { disc: 'inline', date: 'SAT • 13 DEC • 10:00', title: 'Pace Line 20km Simulation', loc: 'Košice Track Loop' }
+        ],
+        W3: [
+          { disc: 'inline', date: 'MON • 15 DEC • 16:30', title: 'Peak Lactate Tolerance 500m', loc: 'RKIC Arena, Košice' },
+          { disc: 'gym', date: 'TUE • 16 DEC • 17:30', title: 'Max Velocity Jumps & Plyo', loc: 'RKIC Gym, Košice' },
+          { disc: 'inline', date: 'WED • 17 DEC • 16:30', title: 'Sprint Starts & Corner Exit', loc: 'RKIC Arena, Košice' },
+          { disc: 'bike', date: 'THU • 18 DEC • 07:00', title: 'Active Aerobic Spin', loc: 'Morning • Home Trainer' },
+          { disc: 'inline', date: 'FRI • 19 DEC • 16:30', title: '1000m Race Pace Intervals', loc: 'RKIC Arena, Košice' },
+          { disc: 'gym', date: 'SAT • 20 DEC • 09:30', title: 'Core Stability & Mobility', loc: 'RKIC Gym, Košice' },
+          { disc: 'recovery', date: 'SUN • 21 DEC • 18:00', title: 'Recovery Walk & Stretching', loc: 'Individual • Home' }
+        ],
+        W4: [
+          { disc: 'inline', date: 'MON • 22 DEC • 16:30', title: 'Taper Openers & Crisp Starts', loc: 'RKIC Arena, Košice' },
+          { disc: 'bike', date: 'TUE • 23 DEC • 07:00', title: 'Easy Zone 1 Flush Ride', loc: 'Morning • Home Trainer' },
+          { disc: 'inline', date: 'WED • 24 DEC • 15:00', title: 'Pre-Race Gear & Pace Check', loc: 'RKIC Arena, Košice' },
+          { disc: 'recovery', date: 'THU • 25 DEC • 18:00', title: 'Light Mobility & Activation', loc: 'Individual • Home' },
+          { disc: 'race', date: 'SAT • 27 DEC • 09:00', title: 'Winter Cup — 500m & 1000m', loc: 'Košice Indoor Track' },
+          { disc: 'race', date: 'SUN • 28 DEC • 09:30', title: 'Winter Cup — Elimination & Relay', loc: 'Košice Indoor Track' }
+        ]
+      };
+
+      // Snapshot initial W1 DOM cards
+      weekSessionsData.W1 = Array.prototype.map.call(sessionsList.querySelectorAll('.session-card'), function (el) {
+        return {
+          disc: el.getAttribute('data-discipline') || 'inline',
+          date: (el.querySelector('span[data-design-text-token="label-md"]') || {}).textContent || '',
+          title: (el.querySelector('h2') || {}).textContent || '',
+          loc: (el.querySelector('span[data-design-text-token="label-sm"]:not(.font-label.uppercase)') || el.querySelector('.flex.items-center.gap-1 span:last-child') || {}).textContent || ''
+        };
+      });
+
+      var selectedWeekId = getAutoActiveWeekId();
+
+      function syncWeekSwitchButtons() {
+        weekSwitchBtns.forEach(function (btn) {
+          var wId = btn.getAttribute('data-week-btn');
+          var active = wId === selectedWeekId;
+          btn.className = 'week-switch-btn px-2.5 py-1 rounded-sm font-mono text-label-sm uppercase transition-colors ' +
+            (active ? 'bg-primary-container text-on-primary-container' : 'bg-surface-container-high text-on-surface-variant hover:text-on-surface');
+        });
+      }
+
+      function renderWeekSessions(weekId) {
+        selectedWeekId = weekId;
+        if (thisWeekTitleEl) thisWeekTitleEl.textContent = 'THIS WEEK • ' + weekId;
+        syncWeekSwitchButtons();
+
+        var items = weekSessionsData[weekId] || weekSessionsData.W1 || [];
+        sessionsList.innerHTML = '';
+        items.forEach(function (item) {
+          var st = styleMap[item.disc] || styleMap.inline;
+          var slug = item.date.split('•').slice(0, 2).join(' ').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+          var article = document.createElement('article');
+          article.setAttribute('data-discipline', item.disc);
+          article.className = 'session-card rounded-md bg-gradient-to-r ' + st.card + ' border p-gutter-md flex flex-col gap-gutter-xs';
+          article.innerHTML =
+            '<div class="flex items-center justify-between gap-gutter-sm">' +
+              '<span data-design-text-token="label-md" class="font-mono text-label-md uppercase tabular-nums ' + st.date + '"></span>' +
+              '<span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full border ' + st.badge + '">' +
+                '<span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">' + st.label + '</span>' +
+              '</span>' +
+            '</div>' +
+            '<h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface"></h2>' +
+            '<div class="flex items-center gap-1 text-on-surface-variant pt-0.5">' +
+              '<span class="material-symbols-outlined text-label-md ' + st.date + '" aria-hidden="true">location_on</span>' +
+              '<span data-design-text-token="label-sm" class="session-loc font-label text-label-sm text-on-surface-variant"></span>' +
+            '</div>';
+          article.querySelector('span[data-design-text-token="label-md"]').textContent = item.date;
+          article.querySelector('h2').textContent = item.title;
+          article.querySelector('.session-loc').textContent = item.loc;
+          attachCardBehaviors(article, slug);
+          sessionsList.appendChild(article);
+        });
+        applyFilter();
+      }
+
+      weekSwitchBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (!isAdmin) return;
+          renderWeekSessions(btn.getAttribute('data-week-btn'));
+        });
+      });
+
+      renderWeekSessions(selectedWeekId);
+
+      roleToggleBtn.addEventListener('click', function () {
+        renderMonthOverview();
+      });
+
+      var indivAthleteSelect = document.getElementById('indiv-athlete-select');
+      var indivAthleteLabel = document.getElementById('indiv-athlete-label');
+      var indivTabGymnasium = document.getElementById('indiv-tab-gymnasium');
+      var indivTabIndividual = document.getElementById('indiv-tab-individual');
+      var indivDayStrip = document.getElementById('indiv-day-strip');
+      var indivDaysList = document.getElementById('indiv-days-list');
+      var indivEditingTrackBadge = document.getElementById('indiv-editing-track-badge');
+      var indivEditingDayBadge = document.getElementById('indiv-editing-day-badge');
+      var indivDaySelect = document.getElementById('indiv-day-select');
+      var indivTimeInput = document.getElementById('indiv-time-input');
+      var indivPlanInput = document.getElementById('indiv-plan-input');
+      var indivVideoFile = document.getElementById('indiv-video-file');
+      var indivVideoTitle = document.getElementById('indiv-video-title');
+      var indivVideoUrl = document.getElementById('indiv-video-url');
+      var indivSaveBtn = document.getElementById('indiv-save-btn');
+      var indivSaveStatus = document.getElementById('indiv-save-status');
+
+      var indivWeekDays = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
+      var selectedIndivTrack = 'gymnasium';
+      var selectedIndivDay = 'MON';
+
+      var defaultIndivPlans = {
+        'Jolka Test': {
+          gymnasium: {
+            MON: { time: '07:30 School', text: 'Morning core + ankle stability & balance drills', videoTitle: 'Core & Ankle Stability Demo.mp4', videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
+            WED: { time: '07:30 School', text: 'Track starts, low-walk technique & plyometrics', videoTitle: '', videoUrl: '' },
+            FRI: { time: '07:30 School', text: 'Hip mobility, flexibility & coordination', videoTitle: 'Hip Mobility Routine', videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4' }
+          },
+          individual: {
+            TUE: { time: '18:00 Home', text: '20 min foam rolling & upper body band work', videoTitle: '', videoUrl: '' },
+            SUN: { time: '18:00 Home', text: 'Easy 30 min recovery spin (Zone 1)', videoTitle: '', videoUrl: '' }
+          }
+        },
+        'Marek Kováč': {
+          gymnasium: {
+            TUE: { time: '07:30 School', text: '25 min plyometric jumps + explosive starts', videoTitle: 'Plyo Jump Technique', videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
+            THU: { time: '07:30 School', text: 'Strength endurance circuit & core', videoTitle: '', videoUrl: '' }
+          },
+          individual: {
+            SAT: { time: '10:00 Home', text: '20 min stretching & foam rolling', videoTitle: '', videoUrl: '' }
+          }
+        },
+        'Laura Horváthová': {
+          gymnasium: {
+            MON: { time: '07:30 School', text: 'Single-leg balance + glute activation', videoTitle: '', videoUrl: '' },
+            THU: { time: '07:30 School', text: 'Slideboard rhythm & posture drills', videoTitle: '', videoUrl: '' }
+          },
+          individual: {
+            SUN: { time: '11:00 Home', text: '30 min easy Zone 1 walk/spin', videoTitle: '', videoUrl: '' }
+          }
+        },
+        'Tomáš Bielik': {
+          gymnasium: {
+            WED: { time: '07:30 School', text: 'Upper body & core circuit', videoTitle: '', videoUrl: '' }
+          },
+          individual: {
+            SAT: { time: '16:00 Home', text: '15 min hip flexor mobility', videoTitle: '', videoUrl: '' }
+          }
+        },
+        'Nina Szabóová': {
+          gymnasium: {
+            TUE: { time: '07:30 School', text: 'Ankle stability + slideboard drills', videoTitle: '', videoUrl: '' }
+          },
+          individual: {
+            FRI: { time: '17:30 Home', text: '20 min core & stretching', videoTitle: '', videoUrl: '' },
+            SUN: { time: '18:00 Home', text: 'Rest & mobility', videoTitle: '', videoUrl: '' }
+          }
+        }
+      };
+
+      var indivPlans = JSON.parse(JSON.stringify(defaultIndivPlans));
+      try {
+        var savedIndiv = localStorage.getItem('rkic_individual_days_v3');
+        if (savedIndiv) indivPlans = Object.assign(indivPlans, JSON.parse(savedIndiv));
+      } catch (e) {}
+
+      function getTrackMap(who, track) {
+        if (!indivPlans[who]) indivPlans[who] = { gymnasium: {}, individual: {} };
+        if (!indivPlans[who][track]) indivPlans[who][track] = {};
+        return indivPlans[who][track];
+      }
+
+      function syncIndivTrackTabs() {
+        var isGym = selectedIndivTrack === 'gymnasium';
+        if (indivTabGymnasium) {
+          indivTabGymnasium.setAttribute('aria-selected', isGym ? 'true' : 'false');
+          indivTabGymnasium.className = 'px-2 py-1.5 rounded-sm font-label text-label-sm uppercase tracking-wide transition-colors ' +
+            (isGym ? 'bg-primary-container text-on-primary-container' : 'text-on-surface-variant hover:text-on-surface');
+        }
+        if (indivTabIndividual) {
+          indivTabIndividual.setAttribute('aria-selected', !isGym ? 'true' : 'false');
+          indivTabIndividual.className = 'px-2 py-1.5 rounded-sm font-label text-label-sm uppercase tracking-wide transition-colors ' +
+            (!isGym ? 'bg-primary-container text-on-primary-container' : 'text-on-surface-variant hover:text-on-surface');
+        }
+        if (indivEditingTrackBadge) {
+          indivEditingTrackBadge.textContent = isGym ? 'Sport Gymnasium' : 'Individuálne';
+        }
+      }
+
+      function syncIndivEditor() {
+        var who = indivAthleteSelect ? indivAthleteSelect.value : 'Jolka Test';
+        var athleteMap = getTrackMap(who, selectedIndivTrack);
+        var entry = athleteMap[selectedIndivDay] || { time: '', text: '', videoTitle: '', videoUrl: '' };
+        if (indivEditingDayBadge) indivEditingDayBadge.textContent = selectedIndivDay;
+        if (indivDaySelect) indivDaySelect.value = selectedIndivDay;
+        if (indivTimeInput) indivTimeInput.value = entry.time || '';
+        if (indivPlanInput) indivPlanInput.value = entry.text || '';
+        if (indivVideoTitle) indivVideoTitle.value = entry.videoTitle || '';
+        if (indivVideoUrl) indivVideoUrl.value = entry.videoUrl || '';
+      }
+
+      function renderIndividualPlan() {
+        var who = indivAthleteSelect ? indivAthleteSelect.value : 'Jolka Test';
+        var athleteMap = getTrackMap(who, selectedIndivTrack);
+        if (indivAthleteLabel) indivAthleteLabel.textContent = who;
+        syncIndivTrackTabs();
+
+        if (indivDayStrip) {
+          indivDayStrip.innerHTML = '';
+          indivWeekDays.forEach(function (day) {
+            var hasSession = !!(athleteMap[day] && athleteMap[day].text);
+            var hasVideo = !!(athleteMap[day] && (athleteMap[day].videoUrl || athleteMap[day].videoTitle));
+            var isSelected = day === selectedIndivDay;
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'rounded-sm border py-1 flex flex-col items-center justify-center gap-0.5 transition-colors ' +
+              (isSelected
+                ? 'bg-primary-container border-primary-container text-on-primary-container'
+                : hasSession
+                  ? 'bg-surface-container-high border-secondary-container/60 text-on-surface'
+                  : 'bg-surface-container-low border-outline-variant/60 text-on-surface-variant');
+            var indicators = '<span class="flex items-center gap-0.5 h-1.5">' +
+              (hasSession ? '<span class="w-1.5 h-1.5 rounded-full ' + (isSelected ? 'bg-on-primary-container' : 'bg-secondary-container') + '"></span>' : '') +
+              (hasVideo ? '<span class="w-1.5 h-1.5 rounded-full ' + (isSelected ? 'bg-on-primary-container' : 'bg-discipline-green') + '"></span>' : '') +
+              '</span>';
+            btn.innerHTML = '<span class="font-mono text-label-sm uppercase">' + day + '</span>' + indicators;
+            btn.addEventListener('click', function () {
+              selectedIndivDay = day;
+              renderIndividualPlan();
+              syncIndivEditor();
+            });
+            indivDayStrip.appendChild(btn);
+          });
+        }
+
+        if (indivDaysList) {
+          indivDaysList.innerHTML = '';
+          var activeDays = indivWeekDays.filter(function (day) {
+            return athleteMap[day] && athleteMap[day].text;
+          });
+
+          if (activeDays.length === 0) {
+            var emptyEl = document.createElement('p');
+            emptyEl.className = 'font-body text-body-md text-on-surface-variant py-2';
+            emptyEl.textContent = 'No individual training assigned for this week.';
+            indivDaysList.appendChild(emptyEl);
+          } else {
+            activeDays.forEach(function (day) {
+              var item = athleteMap[day];
+              var isSelected = day === selectedIndivDay;
+              var card = document.createElement('div');
+              card.className = 'rounded-sm border p-gutter-sm flex flex-col gap-1.5 transition-colors ' +
+                (isSelected
+                  ? 'bg-surface-container-high border-secondary-container'
+                  : 'bg-surface-container-low border-outline-variant');
+
+              var topRow = document.createElement('div');
+              topRow.className = 'flex items-center justify-between gap-2';
+
+              var dayTime = document.createElement('span');
+              dayTime.className = 'font-mono text-label-sm uppercase text-secondary tabular-nums';
+              dayTime.textContent = day + (item.time ? ' • ' + item.time : '');
+              topRow.appendChild(dayTime);
+
+              if (item.videoUrl || item.videoTitle) {
+                var vidTag = document.createElement('span');
+                vidTag.className = 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-secondary-container/20 border border-secondary-container/60 font-label text-label-sm uppercase text-secondary';
+                vidTag.innerHTML = '<span class="material-symbols-outlined text-label-sm" aria-hidden="true">videocam</span>Video';
+                topRow.appendChild(vidTag);
+              }
+              card.appendChild(topRow);
+
+              var desc = document.createElement('p');
+              desc.className = 'font-body text-body-md text-on-surface leading-snug';
+              desc.textContent = item.text;
+              card.appendChild(desc);
+
+              if (item.videoUrl || item.videoTitle) {
+                var vidBar = document.createElement('div');
+                vidBar.className = 'mt-0.5 rounded-sm bg-surface-container border border-outline-variant/80 px-2 py-1.5 flex items-center justify-between gap-2';
+
+                var vidLeft = document.createElement('div');
+                vidLeft.className = 'flex items-center gap-2 min-w-0';
+                vidLeft.innerHTML = '<span class="material-symbols-outlined text-title-lg text-secondary shrink-0" aria-hidden="true">play_circle</span>' +
+                  '<span class="font-label text-label-md text-on-surface truncate">' + (item.videoTitle || 'Training Video') + '</span>';
+                vidBar.appendChild(vidLeft);
+
+                var watchBtn = document.createElement('button');
+                watchBtn.type = 'button';
+                watchBtn.className = 'px-2 py-0.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm uppercase shrink-0 hover:brightness-110 transition-all';
+                watchBtn.textContent = 'Watch';
+                vidBar.appendChild(watchBtn);
+
+                var playerWrap = document.createElement('div');
+                playerWrap.hidden = true;
+                playerWrap.className = 'mt-1 rounded-sm overflow-hidden border border-outline-variant bg-surface-container-lowest';
+
+                watchBtn.addEventListener('click', function () {
+                  playerWrap.hidden = !playerWrap.hidden;
+                  watchBtn.textContent = playerWrap.hidden ? 'Watch' : 'Hide';
+                  if (!playerWrap.hidden && playerWrap.innerHTML === '') {
+                    var url = item.videoUrl || '';
+                    if (url.match(/\.(mp4|webm|mov)(\?.*)?$/i) || url.indexOf('blob:') === 0) {
+                      playerWrap.innerHTML = '<video controls playsinline class="w-full max-h-48 bg-surface-container-lowest"><source src="' + url + '"></video>';
+                    } else if (url) {
+                      playerWrap.innerHTML = '<div class="p-2 flex items-center justify-between gap-2"><span class="font-body text-body-md text-on-surface-variant truncate">' + url + '</span><a href="' + url + '" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm uppercase shrink-0">Open</a></div>';
+                    } else {
+                      playerWrap.innerHTML = '<p class="p-2 font-body text-body-md text-on-surface-variant">Video attached: ' + (item.videoTitle || 'Clip') + '</p>';
+                    }
+                  }
+                });
+
+                card.appendChild(vidBar);
+                card.appendChild(playerWrap);
+              }
+
+              indivDaysList.appendChild(card);
+            });
+          }
+        }
+      }
+
+      if (indivTabGymnasium) {
+        indivTabGymnasium.addEventListener('click', function () {
+          selectedIndivTrack = 'gymnasium';
+          renderIndividualPlan();
+          syncIndivEditor();
+        });
+      }
+      if (indivTabIndividual) {
+        indivTabIndividual.addEventListener('click', function () {
+          selectedIndivTrack = 'individual';
+          renderIndividualPlan();
+          syncIndivEditor();
+        });
+      }
+      if (indivAthleteSelect) {
+        indivAthleteSelect.addEventListener('change', function () {
+          renderIndividualPlan();
+          syncIndivEditor();
+        });
+      }
+      if (indivDaySelect) {
+        indivDaySelect.addEventListener('change', function () {
+          selectedIndivDay = indivDaySelect.value;
+          renderIndividualPlan();
+          syncIndivEditor();
+        });
+      }
+      if (indivVideoFile) {
+        indivVideoFile.addEventListener('change', function () {
+          var file = indivVideoFile.files && indivVideoFile.files[0];
+          if (!file) return;
+          if (indivVideoTitle && !indivVideoTitle.value.trim()) {
+            indivVideoTitle.value = file.name;
+          }
+          if (indivVideoUrl) {
+            indivVideoUrl.value = URL.createObjectURL(file);
+          }
+        });
+      }
+      if (indivSaveBtn) {
+        indivSaveBtn.addEventListener('click', function () {
+          var who = indivAthleteSelect ? indivAthleteSelect.value : 'Jolka Test';
+          var trackMap = getTrackMap(who, selectedIndivTrack);
+          var textVal = (indivPlanInput.value || '').trim();
+          var timeVal = (indivTimeInput.value || '').trim();
+          var vTitle = (indivVideoTitle.value || '').trim();
+          var vUrl = (indivVideoUrl.value || '').trim();
+
+          if (!textVal) {
+            delete trackMap[selectedIndivDay];
+          } else {
+            trackMap[selectedIndivDay] = {
+              time: timeVal,
+              text: textVal,
+              videoTitle: vTitle,
+              videoUrl: vUrl
+            };
+          }
+          try { localStorage.setItem('rkic_individual_days_v3', JSON.stringify(indivPlans)); } catch (e) {}
+          renderIndividualPlan();
+          if (indivSaveStatus) {
+            indivSaveStatus.textContent = 'Saved ' + selectedIndivDay + ' for ' + who;
+            setTimeout(function () { indivSaveStatus.textContent = ''; }, 2500);
+          }
+        });
+      }
+
+      syncRoleUI();
+      renderMonthOverview();
+      renderIndividualPlan();
+      syncIndivEditor();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — RKIC Athletic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#AAC7FF',
+        'on-primary': '#002F65',
+        'primary-container': '#0264C8',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#95CCFF',
+        'on-secondary': '#003352',
+        'secondary-container': '#04A8FF',
+        'on-secondary-container': '#00233B',
+        'tertiary': '#FFB693',
+        'on-tertiary': '#562000',
+        'tertiary-container': '#AC4700',
+        'on-tertiary-container': '#FFDED0',
+        'discipline-green': '#00DC7D',
+        'on-discipline-green': '#002414',
+        'discipline-gold': '#FFB800',
+        'on-discipline-gold': '#291B00',
+        'discipline-red': '#FF4252',
+        'on-discipline-red': '#290005',
+        'discipline-red-text': '#FF858F',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#03122E',
+        'on-background': '#F1F5FF',
+        'surface': '#03122E',
+        'surface-dim': '#020C21',
+        'surface-bright': '#1B2A46',
+        'surface-container-lowest': '#000D28',
+        'surface-container-low': '#0B1B37',
+        'surface-container': '#101F3B',
+        'surface-container-high': '#1B2A46',
+        'surface-container-highest': '#263452',
+        'on-surface': '#F1F5FF',
+        'surface-variant': '#22304D',
+        'on-surface-variant': '#B8C6EB',
+        'outline': '#8C919E',
+        'outline-variant': '#22304D',
+        'inverse-surface': '#D8E2FF',
+        'inverse-on-surface': '#0B1B37',
+        'inverse-primary': '#005CBA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Red Hat Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '0.75px', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '24px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'carousel-slide': '240ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'carousel-slide': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'carousel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,700;0,800;1,700;1,800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+  <div class="relative min-h-[884px] w-full max-w-md mx-auto flex flex-col justify-between bg-gradient-to-b from-surface-container-lowest via-surface to-surface px-page-margin py-gutter-lg overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Main Auth Content -->
+    <main class="relative flex-1 flex flex-col justify-start gap-gutter-lg pt-gutter-sm">
+      <!-- Club Brand Header -->
+      <section aria-label="Club Identity" class="flex flex-col items-center">
+        <img src="images/image_1.png" alt="RKIC — RK Inlinecenter Performance: Results, Knowledge, Innovation, Community" class="w-full mx-auto object-contain mix-blend-lighten">
+      </section>
+
+      <!-- Elevated Sign In Card -->
+      <section aria-label="Sign In Form" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- Section Ribbon: MEMBER SIGN IN -->
+        <div class="relative flex items-center -ml-gutter-lg">
+          <div class="relative inline-flex items-center gap-gutter-sm bg-gradient-to-r from-surface-container via-primary-container/75 to-primary-container text-on-primary-container pl-gutter-lg pr-gutter-xl py-gutter-xs overflow-hidden">
+            <span class="material-symbols-outlined text-title-lg text-on-primary-container" aria-hidden="true">login</span>
+            <h1 data-design-text-token="title-lg" class="font-headline text-title-lg uppercase italic text-on-primary-container pr-gutter-md">MEMBER SIGN IN</h1>
+            <div class="pointer-events-none absolute -right-4 top-0 bottom-0 w-8 bg-surface-container -skew-x-[30deg]" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Sign In Form -->
+        <form id="signin-form" class="flex flex-col gap-gutter-md" novalidate>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="member-email" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Email or Athlete ID</label>
+            <div class="relative">
+              <span class="pointer-events-none absolute inset-y-0 left-0 pl-gutter-md inline-flex items-center text-secondary" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-lg">mail</span>
+              </span>
+              <input id="member-email" type="email" autocomplete="email" placeholder="jolka@rkic-kosice.sk" class="w-full rounded bg-surface-container-low border border-outline-variant pl-11 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-1 focus:ring-secondary-container">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <label for="member-password" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Password</label>
+              <a href="#forgot-password" class="text-secondary hover:text-on-surface transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container rounded-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Forgot password?</span>
+              </a>
+            </div>
+            <div class="relative">
+              <span class="pointer-events-none absolute inset-y-0 left-0 pl-gutter-md inline-flex items-center text-secondary" aria-hidden="true">
+                <span class="material-symbols-outlined text-title-lg">lock</span>
+              </span>
+              <input id="member-password" type="password" autocomplete="current-password" placeholder="••••••••" class="w-full rounded bg-surface-container-low border border-outline-variant pl-11 pr-11 py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-1 focus:ring-secondary-container">
+              <button id="toggle-password" type="button" aria-label="Show password" class="absolute inset-y-0 right-0 px-gutter-sm inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                <span id="toggle-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Inline Feedback Banner -->
+          <div id="signin-feedback" hidden role="status" class="rounded bg-surface-container-high border border-secondary-container px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm text-on-surface">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">check_circle</span>
+              <span id="signin-feedback-text" data-design-text-token="body-md" class="font-body text-body-md">Signed in. Opening your dashboard…</span>
+            </div>
+            <a id="home-redirect-link" href="../home/Home.html" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary hover:text-on-surface shrink-0">Open</a>
+          </div>
+
+          <div class="flex flex-col items-center gap-gutter-sm pt-gutter-xs">
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-primary-container border border-secondary-container/80 text-on-primary-container font-headline uppercase italic transition-all duration-state-change ease-state-change hover:brightness-110 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg">SIGN IN</span>
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+            </button>
+
+            <!-- COMPONENT: button-tertiary -->
+            <button id="request-access-btn" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-secondary font-label uppercase hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">REQUEST CLUB ACCESS</span>
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- Club Footer -->
+    <footer class="relative flex flex-col items-center gap-gutter-xs pt-gutter-lg">
+      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">RKIC ACADEMY • KOŠICE</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('signin-form');
+      const feedback = document.getElementById('signin-feedback');
+      const feedbackText = document.getElementById('signin-feedback-text');
+      const homeLink = document.getElementById('home-redirect-link');
+      const emailInput = document.getElementById('member-email');
+      const passwordInput = document.getElementById('member-password');
+      const toggleBtn = document.getElementById('toggle-password');
+      const toggleIcon = document.getElementById('toggle-icon');
+      const forgotLink = document.querySelector('a[href="#forgot-password"]');
+      const requestBtn = document.getElementById('request-access-btn');
+
+      toggleBtn.addEventListener('click', function () {
+        const isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        toggleIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+        toggleBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+      });
+
+      if (forgotLink) {
+        forgotLink.addEventListener('click', function (e) {
+          e.preventDefault();
+          feedbackText.textContent = 'Ask Coach Lukáš to reset your initial password.';
+          homeLink.hidden = true;
+          feedback.hidden = false;
+        });
+      }
+
+      if (requestBtn) {
+        requestBtn.addEventListener('click', function () {
+          feedbackText.textContent = 'Access request noted — Coach Lukáš will create your account.';
+          homeLink.hidden = true;
+          feedback.hidden = false;
+        });
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const email = (emailInput && emailInput.value ? emailInput.value.trim().toLowerCase() : '');
+        if (email.indexOf('coach') !== -1 || email.indexOf('admin') !== -1) {
+          localStorage.setItem('rkic_role', 'admin');
+        } else if (email) {
+          localStorage.setItem('rkic_role', 'athlete');
+        }
+        feedbackText.textContent = 'Signed in. Opening your dashboard…';
+        homeLink.hidden = false;
+        feedback.hidden = false;
+        homeLink.click();
+      });
+    })();
+  </script>
+
+
+</body></html>

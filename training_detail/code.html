@@ -1,0 +1,488 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Training Detail — RKIC Athletic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#AAC7FF',
+        'on-primary': '#002F65',
+        'primary-container': '#0264C8',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#95CCFF',
+        'on-secondary': '#003352',
+        'secondary-container': '#04A8FF',
+        'on-secondary-container': '#00233B',
+        'tertiary': '#FFB693',
+        'on-tertiary': '#562000',
+        'tertiary-container': '#AC4700',
+        'on-tertiary-container': '#FFDED0',
+        'discipline-green': '#00DC7D',
+        'on-discipline-green': '#002414',
+        'discipline-gold': '#FFB800',
+        'on-discipline-gold': '#291B00',
+        'discipline-red': '#FF4252',
+        'on-discipline-red': '#290005',
+        'discipline-red-text': '#FF858F',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#03122E',
+        'on-background': '#F1F5FF',
+        'surface': '#03122E',
+        'surface-dim': '#020C21',
+        'surface-bright': '#1B2A46',
+        'surface-container-lowest': '#000D28',
+        'surface-container-low': '#0B1B37',
+        'surface-container': '#101F3B',
+        'surface-container-high': '#1B2A46',
+        'surface-container-highest': '#263452',
+        'on-surface': '#F1F5FF',
+        'surface-variant': '#22304D',
+        'on-surface-variant': '#B8C6EB',
+        'outline': '#8C919E',
+        'outline-variant': '#22304D',
+        'inverse-surface': '#D8E2FF',
+        'inverse-on-surface': '#0B1B37',
+        'inverse-primary': '#005CBA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Red Hat Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '0.75px', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '24px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'carousel-slide': '240ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'carousel-slide': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'carousel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,700;0,800;1,700;1,800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+  <div class="relative min-h-[884px] w-full max-w-md mx-auto flex flex-col justify-between px-page-margin py-gutter-md overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="relative flex flex-col gap-gutter-md">
+      <!-- Club Brand Logo -->
+      <section aria-label="Club Identity" class="flex flex-col items-center">
+        <img src="images/image_1.png" alt="RKIC — RK Inlinecenter Performance: Results, Knowledge, Innovation, Community" class="w-full mx-auto object-contain mix-blend-lighten">
+      </section>
+
+      <!-- Top Back Navigation & Session Badge -->
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <a href="../training-plans/TrainingPlans.html" class="inline-flex items-center gap-gutter-xs text-secondary font-body hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container rounded-sm">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+          <span data-design-text-token="body-lg" class="font-body text-body-lg">Back</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-xs">
+          <span id="session-date" data-design-text-token="label-md" class="font-mono text-label-md uppercase tabular-nums text-secondary">MON • 01 DEC</span>
+          <span id="session-badge" class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-secondary-container border border-secondary-container text-on-secondary-container">
+            <span id="session-discipline" data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Inline</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- Session Title -->
+      <section aria-label="Session Overview" class="flex flex-col items-start gap-gutter-xs">
+        <h1 id="session-title" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile uppercase italic text-on-surface tracking-wide">Technical Cornering &amp; Starts</h1>
+      </section>
+
+      <!-- Section Ribbon: WORKOUT PLAN -->
+      <div class="relative flex items-center">
+        <div class="relative -ml-page-margin pl-page-margin pr-gutter-lg py-gutter-xs bg-gradient-to-r from-surface via-surface-container-low to-primary-container flex items-center">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md uppercase italic text-on-primary-container tracking-wide">WORKOUT PLAN</span>
+          <span class="pointer-events-none absolute top-0 -right-3 bottom-0 w-6 bg-primary-container -skew-x-[30deg]" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- Editable Full Workout Form -->
+      <section aria-label="Full Workout Editor" class="flex flex-col gap-gutter-sm">
+        <div class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <label for="workout-warmup" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-secondary">1. Warm-Up</label>
+          <textarea id="workout-warmup" rows="2" data-design-text-token="body-md" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">15 min progressive skate (Zone 1–2) + 4×80m acceleration strides + dynamic ankle &amp; hip mobility.</textarea>
+        </div>
+
+        <div class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <label for="workout-main" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-secondary">2. Main Set</label>
+          <textarea id="workout-main" rows="4" data-design-text-token="body-md" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">• 6×30m standing &amp; rolling starts (full recovery 2 min)
+• 4×400m tight apex cornering at 90% race pace (low hip position, fast crossover exit)
+• 3×800m pack-drafting cadence blocks (3 min rest)</textarea>
+        </div>
+
+        <div class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <label for="workout-notes" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-secondary">3. Cool-Down &amp; Coach Notes</label>
+          <textarea id="workout-notes" rows="2" data-design-text-token="body-md" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">10 min easy spin down + calf/glute stretching. Focus on keeping chest low on corner exit.</textarea>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+          <span id="save-status" data-design-text-token="label-md" class="font-label text-label-md text-discipline-green" aria-live="polite"></span>
+          <button id="save-workout-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-primary-container text-on-primary-container font-label text-label-lg uppercase tracking-wide hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">save</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Save Workout</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Section Ribbon: TRAINING VIDEOS -->
+      <div class="relative flex items-center">
+        <div class="relative -ml-page-margin pl-page-margin pr-gutter-lg py-gutter-xs bg-gradient-to-r from-surface via-surface-container-low to-primary-container flex items-center">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md uppercase italic text-on-primary-container tracking-wide">TRAINING VIDEOS</span>
+          <span class="pointer-events-none absolute top-0 -right-3 bottom-0 w-6 bg-primary-container -skew-x-[30deg]" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- Attached Videos & Add Video Controls -->
+      <section aria-label="Training Videos" class="flex flex-col gap-gutter-sm">
+        <div id="video-list" class="flex flex-col gap-gutter-sm">
+          <!-- Video 1 -->
+          <article class="video-card rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+            <div class="relative w-full aspect-video bg-surface-container-lowest flex items-center justify-center">
+              <div class="absolute inset-0 bg-gradient-to-br from-primary-container/30 via-surface-container-lowest to-surface-container-low"></div>
+              <button type="button" class="play-video-btn relative z-10 w-14 h-14 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shadow-lg hover:scale-105 transition-transform" aria-label="Play Track Start Explosion — Drill Demo">
+                <span class="material-symbols-outlined text-display-lg-mobile" aria-hidden="true">play_arrow</span>
+              </button>
+              <span data-design-text-token="label-sm" class="absolute bottom-2 right-2 px-gutter-xs py-0.5 rounded-sm bg-surface-dim/90 font-mono text-label-sm tabular-nums text-on-surface">02:14</span>
+            </div>
+            <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Track Start Explosion — Drill Demo</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">First 3 strides &amp; shin angle breakdown</p>
+              </div>
+              <button type="button" class="remove-video-btn p-gutter-xs rounded-sm text-on-surface-variant hover:text-error transition-colors" aria-label="Remove video">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Video 2 -->
+          <article class="video-card rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+            <div class="relative w-full aspect-video bg-surface-container-lowest flex items-center justify-center">
+              <div class="absolute inset-0 bg-gradient-to-br from-secondary-container/25 via-surface-container-lowest to-surface-container-low"></div>
+              <button type="button" class="play-video-btn relative z-10 w-14 h-14 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shadow-lg hover:scale-105 transition-transform" aria-label="Play Left-Turn Crossover Technique">
+                <span class="material-symbols-outlined text-display-lg-mobile" aria-hidden="true">play_arrow</span>
+              </button>
+              <span data-design-text-token="label-sm" class="absolute bottom-2 right-2 px-gutter-xs py-0.5 rounded-sm bg-surface-dim/90 font-mono text-label-sm tabular-nums text-on-surface">01:48</span>
+            </div>
+            <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Left-Turn Crossover Technique</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Apex entry &amp; hip lean slow-motion</p>
+              </div>
+              <button type="button" class="remove-video-btn p-gutter-xs rounded-sm text-on-surface-variant hover:text-error transition-colors" aria-label="Remove video">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Add Video Trigger -->
+        <button id="toggle-video-form-btn" type="button" class="w-full py-gutter-sm px-gutter-md rounded-md border border-dashed border-secondary-container bg-secondary-container/10 text-secondary font-label text-label-lg uppercase tracking-wide inline-flex items-center justify-center gap-gutter-xs hover:bg-secondary-container/20 transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">video_call</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">+ Add Video</span>
+        </button>
+
+        <!-- Inline Add Video Form -->
+        <form id="add-video-form" hidden class="rounded-md bg-surface-container border border-secondary-container p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="video-title-input" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Video Title</label>
+            <input id="video-title-input" type="text" placeholder="e.g. Cornering Exit Drill" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="video-url-input" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">YouTube / Vimeo / Video Link</label>
+            <input id="video-url-input" type="url" placeholder="https://youtube.com/watch?v=..." class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="video-file-input" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Or Upload Video File</label>
+            <input id="video-file-input" type="file" accept="video/*" class="w-full font-body text-body-md text-on-surface-variant file:mr-gutter-sm file:py-1 file:px-gutter-sm file:rounded-sm file:border-0 file:bg-primary-container file:text-on-primary-container file:font-label file:text-label-sm file:uppercase">
+          </div>
+
+          <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+            <button id="cancel-video-btn" type="button" class="px-gutter-sm py-gutter-xs rounded-sm text-on-surface-variant font-label text-label-md uppercase hover:text-on-surface">Cancel</button>
+            <button type="submit" class="px-gutter-md py-gutter-xs rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-md uppercase">Attach Video</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- Club Footer -->
+    <footer class="relative flex flex-col items-center pt-gutter-lg">
+      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">RKIC ACADEMY • KOŠICE</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var sessionId = params.get('session') || 'mon-01-dec';
+      var qDate = params.get('date');
+      var qDisc = params.get('disc');
+      var qTitle = params.get('title');
+
+      var discStyles = {
+        inline:   { label: 'Inline',   badgeClass: 'bg-secondary-container border-secondary-container text-on-secondary-container', dateClass: 'text-secondary' },
+        bike:     { label: 'Bike',     badgeClass: 'bg-discipline-green border-discipline-green text-on-discipline-green', dateClass: 'text-discipline-green' },
+        gym:      { label: 'Gym',      badgeClass: 'bg-discipline-red border-discipline-red text-on-discipline-red', dateClass: 'text-discipline-red-text' },
+        recovery: { label: 'Recovery', badgeClass: 'bg-discipline-gold border-discipline-gold text-on-discipline-gold', dateClass: 'text-discipline-gold' },
+        race:     { label: 'Race',     badgeClass: 'bg-on-surface border-on-surface text-surface', dateClass: 'text-on-surface' }
+      };
+
+      var sessions = {
+        'mon-01-dec': {
+          date: 'MON • 01 DEC • 16:30',
+          disc: 'inline',
+          title: 'Technical Cornering & Starts',
+          warmup: '15 min progressive skate (Zone 1–2) + 4×80m acceleration strides + dynamic ankle & hip mobility.',
+          main: '• 6×30m standing & rolling starts (full recovery 2 min)\n• 4×400m tight apex cornering at 90% race pace (low hip position, fast crossover exit)\n• 3×800m pack-drafting cadence blocks (3 min rest)',
+          notes: '10 min easy spin down + calf/glute stretching. Focus on keeping chest low on corner exit.'
+        },
+        'tue-02-dec': {
+          date: 'TUE • 02 DEC • 07:00',
+          disc: 'bike',
+          title: 'Aerobic Base Cadence Ride',
+          warmup: '15 min easy spin (85–90 RPM, Zone 1) with 3×30s high-cadence spin-ups.',
+          main: '• 60 min steady Zone 2 aerobic ride at 95–100 RPM\n• 4×2 min single-leg pedaling efficiency drills (1 min easy between)',
+          notes: '10 min easy cool-down spin. Keep heart rate strictly in Zone 2 throughout.'
+        },
+        'wed-03-dec': {
+          date: 'WED • 03 DEC • 17:30',
+          disc: 'gym',
+          title: 'Explosive Power & Core',
+          warmup: '10 min dynamic mobility (hips, ankles, thoracic) + 3×10 bodyweight squats & plank holds.',
+          main: '• 5×5 explosive box jumps / squat jumps (90s rest)\n• 4×8 single-leg Bulgarian split squats\n• 3×45s hollow-body & side-plank core circuit',
+          notes: '10 min hip flexor & hamstring stretching. Focus on explosive concentric drive and soft landings.'
+        },
+        'thu-04-dec': {
+          date: 'THU • 04 DEC • 16:30',
+          disc: 'inline',
+          title: '500m & 1000m Tempo Intervals',
+          warmup: '15 min progressive skate + 4×100m build-ups + ankle activation.',
+          main: '• 4×500m at 92% race pace (3 min recovery)\n• 2×1000m negative-split tempo blocks (4 min recovery)',
+          notes: '10 min easy cool-down lap + static stretching. Maintain clean push-off extension on straightaways.'
+        },
+        'fri-05-dec': {
+          date: 'FRI • 05 DEC • 15:30',
+          disc: 'bike',
+          title: 'Threshold Climb Intervals',
+          warmup: '15 min Zone 1–2 spin + 2×1 min cadence openers.',
+          main: '• 4×6 min Zone 4 threshold climbs (75–85 RPM, 3 min easy recovery)\n• 15 min Zone 2 steady return ride',
+          notes: '10 min easy spin + quad/glute stretching. Stay seated during climbs to build skating leg power.'
+        },
+        'sat-06-dec': {
+          date: 'SAT • 06 DEC • 09:30',
+          disc: 'gym',
+          title: 'Single-Leg Stability & Mobility',
+          warmup: '10 min foam rolling + band walks + ankle dorsiflexion prep.',
+          main: '• 4×10 single-leg skater squats (controlled eccentric)\n• 3×12 lateral slideboard lunges\n• 20 min deep hip & lower-back mobility flow',
+          notes: 'Focus on knee tracking over second toe and balanced hip stability.'
+        },
+        'sun-07-dec': {
+          date: 'SUN • 07 DEC • 18:00',
+          disc: 'recovery',
+          title: 'Active Recovery & Mobility',
+          warmup: '10 min easy walk or light Zone 1 spin.',
+          main: '• 20 min full-body foam rolling & myofascial release\n• 15 min gentle hip, calf & lower-back static stretching',
+          notes: 'Hydrate well and prepare gear for Monday session.'
+        }
+      };
+
+      var preset = sessions[sessionId];
+      var discKey = (qDisc && discStyles[qDisc]) ? qDisc : (preset ? preset.disc : 'inline');
+      var st = discStyles[discKey] || discStyles.inline;
+
+      var dateEl = document.getElementById('session-date');
+      var badgeEl = document.getElementById('session-badge');
+      var discEl = document.getElementById('session-discipline');
+      var titleEl = document.getElementById('session-title');
+
+      dateEl.textContent = qDate || (preset ? preset.date : 'MON • 01 DEC');
+      dateEl.className = 'font-mono text-label-md uppercase tabular-nums ' + st.dateClass;
+      badgeEl.className = 'inline-flex items-center px-gutter-sm py-0.5 rounded-full border ' + st.badgeClass;
+      discEl.textContent = st.label;
+      titleEl.textContent = qTitle || (preset ? preset.title : 'Training Session');
+
+      var warmupEl = document.getElementById('workout-warmup');
+      var mainEl = document.getElementById('workout-main');
+      var notesEl = document.getElementById('workout-notes');
+      var saveBtn = document.getElementById('save-workout-btn');
+      var saveStatus = document.getElementById('save-status');
+      var storageKey = 'rkic_workout_' + sessionId;
+
+      if (preset) {
+        warmupEl.value = preset.warmup;
+        mainEl.value = preset.main;
+        notesEl.value = preset.notes;
+      }
+
+      try {
+        var saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+        if (saved) {
+          warmupEl.value = saved.warmup || warmupEl.value;
+          mainEl.value = saved.main || mainEl.value;
+          notesEl.value = saved.notes || notesEl.value;
+        }
+      } catch (e) {}
+
+      var isAdmin = localStorage.getItem('rkic_role') !== 'athlete';
+      if (!isAdmin) {
+        warmupEl.readOnly = true;
+        mainEl.readOnly = true;
+        notesEl.readOnly = true;
+        if (saveBtn) saveBtn.hidden = true;
+      }
+
+      saveBtn.addEventListener('click', function () {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify({
+            warmup: warmupEl.value,
+            main: mainEl.value,
+            notes: notesEl.value
+          }));
+        } catch (e) {}
+        saveStatus.textContent = 'Workout saved';
+        setTimeout(function () { saveStatus.textContent = ''; }, 2500);
+      });
+
+      var toggleFormBtn = document.getElementById('toggle-video-form-btn');
+      var addVideoForm = document.getElementById('add-video-form');
+      var cancelVideoBtn = document.getElementById('cancel-video-btn');
+      var videoList = document.getElementById('video-list');
+      var videoTitleInput = document.getElementById('video-title-input');
+      var videoUrlInput = document.getElementById('video-url-input');
+      var videoFileInput = document.getElementById('video-file-input');
+
+      if (!isAdmin) {
+        if (toggleFormBtn) toggleFormBtn.hidden = true;
+        document.querySelectorAll('.remove-video-btn').forEach(function (b) { b.hidden = true; });
+      }
+
+      toggleFormBtn.addEventListener('click', function () {
+        addVideoForm.hidden = !addVideoForm.hidden;
+      });
+
+      cancelVideoBtn.addEventListener('click', function () {
+        addVideoForm.hidden = true;
+      });
+
+      videoList.addEventListener('click', function (e) {
+        var removeBtn = e.target.closest('.remove-video-btn');
+        if (removeBtn) {
+          var card = removeBtn.closest('.video-card');
+          if (card) card.remove();
+        }
+      });
+
+      addVideoForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var title = (videoTitleInput.value || '').trim() || 'Attached Training Video';
+        var url = (videoUrlInput.value || '').trim();
+        var file = videoFileInput.files && videoFileInput.files[0];
+        var subtitle = file ? file.name : (url || 'Coach reference clip');
+
+        var article = document.createElement('article');
+        article.className = 'video-card rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col';
+        article.innerHTML =
+          '<div class="relative w-full aspect-video bg-surface-container-lowest flex items-center justify-center">' +
+            (file
+              ? '<video controls class="w-full h-full object-cover" src="' + URL.createObjectURL(file) + '"></video>'
+              : '<div class="absolute inset-0 bg-gradient-to-br from-primary-container/30 via-surface-container-lowest to-surface-container-low"></div>' +
+                '<button type="button" class="play-video-btn relative z-10 w-14 h-14 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shadow-lg">' +
+                  '<span class="material-symbols-outlined text-display-lg-mobile" aria-hidden="true">play_arrow</span>' +
+                '</button>'
+            ) +
+          '</div>' +
+          '<div class="p-gutter-md flex items-center justify-between gap-gutter-sm">' +
+            '<div class="flex flex-col gap-0.5">' +
+              '<h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface"></h2>' +
+              '<p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant break-all"></p>' +
+            '</div>' +
+            '<button type="button" class="remove-video-btn p-gutter-xs rounded-sm text-on-surface-variant hover:text-error transition-colors" aria-label="Remove video">' +
+              '<span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete</span>' +
+            '</button>' +
+          '</div>';
+        article.querySelector('h2').textContent = title;
+        article.querySelector('p').textContent = subtitle;
+        videoList.appendChild(article);
+
+        videoTitleInput.value = '';
+        videoUrlInput.value = '';
+        videoFileInput.value = '';
+        addVideoForm.hidden = true;
+      });
+    })();
+  </script>
+
+
+</body></html>

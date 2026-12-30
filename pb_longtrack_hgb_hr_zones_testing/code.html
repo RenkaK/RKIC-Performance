@@ -1,0 +1,451 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PB-LongTrack, HGB, HR Zones &amp; Testing — RKIC Athletic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#AAC7FF',
+        'on-primary': '#002F65',
+        'primary-container': '#0264C8',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#95CCFF',
+        'on-secondary': '#003352',
+        'secondary-container': '#04A8FF',
+        'on-secondary-container': '#00233B',
+        'tertiary': '#FFB693',
+        'on-tertiary': '#562000',
+        'tertiary-container': '#AC4700',
+        'on-tertiary-container': '#FFDED0',
+        'discipline-green': '#00DC7D',
+        'on-discipline-green': '#002414',
+        'discipline-gold': '#FFB800',
+        'on-discipline-gold': '#291B00',
+        'discipline-red': '#FF4252',
+        'on-discipline-red': '#290005',
+        'discipline-red-text': '#FF858F',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#03122E',
+        'on-background': '#F1F5FF',
+        'surface': '#03122E',
+        'surface-dim': '#020C21',
+        'surface-bright': '#1B2A46',
+        'surface-container-lowest': '#000D28',
+        'surface-container-low': '#0B1B37',
+        'surface-container': '#101F3B',
+        'surface-container-high': '#1B2A46',
+        'surface-container-highest': '#263452',
+        'on-surface': '#F1F5FF',
+        'surface-variant': '#22304D',
+        'on-surface-variant': '#B8C6EB',
+        'outline': '#8C919E',
+        'outline-variant': '#22304D',
+        'inverse-surface': '#D8E2FF',
+        'inverse-on-surface': '#0B1B37',
+        'inverse-primary': '#005CBA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Red Hat Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '0.75px', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '24px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'carousel-slide': '240ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'carousel-slide': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'carousel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,700;0,800;1,700;1,800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased m-0 p-0">
+  <div class="w-[358px] flex flex-col gap-gutter-md">
+    <!-- Card 1: PB-LongTrack -->
+    <article class="w-full h-[300px] relative overflow-hidden rounded-lg bg-primary-container border border-secondary-container/70 text-on-primary-container p-gutter-lg flex flex-col justify-between">
+      <div class="pointer-events-none absolute top-0 right-6 flex gap-gutter-xs" aria-hidden="true">
+        <div class="w-10 h-16 bg-gradient-to-b from-secondary-container/55 to-secondary-container/5 -skew-x-[35deg]"></div>
+        <div class="w-3 h-16 bg-gradient-to-b from-secondary-container/40 to-transparent -skew-x-[35deg]"></div>
+      </div>
+      <div>
+        <header class="relative flex items-center justify-between pb-gutter-sm border-b border-on-primary-container/25">
+          <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg uppercase italic text-on-primary-container">PB-LongTrack</h3>
+          <span class="inline-flex items-center gap-1 rounded-full bg-surface-container-lowest/30 px-2.5 py-0.5 text-on-primary-container">
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">link</span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm uppercase">Web Sync</span>
+          </span>
+        </header>
+        <div class="relative pt-gutter-sm flex flex-col gap-2">
+          <div class="grid grid-cols-12 items-center rounded bg-surface-container-lowest/20 px-gutter-sm py-1.5">
+            <span data-design-text-token="body-md" class="col-span-4 font-body text-body-md text-on-primary-container">500m</span>
+            <span data-design-text-token="title-lg" class="col-span-4 font-headline text-title-lg text-on-primary-container tabular-nums">48.32</span>
+            <span data-design-text-token="label-sm" class="col-span-4 text-right font-mono text-label-sm text-on-primary-container tabular-nums">14.12.2026</span>
+          </div>
+          <div class="grid grid-cols-12 items-center rounded bg-surface-container-lowest/20 px-gutter-sm py-1.5">
+            <span data-design-text-token="body-md" class="col-span-4 font-body text-body-md text-on-primary-container">1000m</span>
+            <span data-design-text-token="title-lg" class="col-span-4 font-headline text-title-lg text-on-primary-container tabular-nums">1:41.05</span>
+            <span data-design-text-token="label-sm" class="col-span-4 text-right font-mono text-label-sm text-on-primary-container tabular-nums">14.12.2026</span>
+          </div>
+          <div class="grid grid-cols-12 items-center rounded bg-surface-container-lowest/20 px-gutter-sm py-1.5">
+            <span data-design-text-token="body-md" class="col-span-4 font-body text-body-md text-on-primary-container">1500m</span>
+            <span data-design-text-token="title-lg" class="col-span-4 font-headline text-title-lg text-on-primary-container tabular-nums">2:38.90</span>
+            <span data-design-text-token="label-sm" class="col-span-4 text-right font-mono text-label-sm text-on-primary-container tabular-nums">29.11.2026</span>
+          </div>
+          <div class="grid grid-cols-12 items-center rounded bg-surface-container-lowest/20 px-gutter-sm py-1.5">
+            <span data-design-text-token="body-md" class="col-span-4 font-body text-body-md text-on-primary-container">3000m</span>
+            <span data-design-text-token="title-lg" class="col-span-4 font-headline text-title-lg text-on-primary-container tabular-nums">5:24.15</span>
+            <span data-design-text-token="label-sm" class="col-span-4 text-right font-mono text-label-sm text-on-primary-container tabular-nums">15.11.2026</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 2: HR Zones -->
+    <article class="w-full h-[300px] relative overflow-hidden rounded-lg bg-primary-container border border-secondary-container/70 text-on-primary-container p-gutter-lg flex flex-col">
+      <div class="pointer-events-none absolute top-0 right-6 flex gap-gutter-xs" aria-hidden="true">
+        <div class="w-10 h-16 bg-gradient-to-b from-secondary-container/55 to-secondary-container/5 -skew-x-[35deg]"></div>
+        <div class="w-3 h-16 bg-gradient-to-b from-secondary-container/40 to-transparent -skew-x-[35deg]"></div>
+      </div>
+      <header class="relative flex items-center pb-gutter-sm border-b border-on-primary-container/25">
+        <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg uppercase italic text-on-primary-container">HR Zones</h3>
+      </header>
+      <div class="relative pt-gutter-sm flex flex-col gap-1.5">
+        <div class="flex items-center justify-between rounded bg-surface-container-lowest/25 px-gutter-sm py-1">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary-container">Z1</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary-container tabular-nums">112 – 131 bpm</span>
+        </div>
+        <div class="flex items-center justify-between rounded bg-surface-container-lowest/25 px-gutter-sm py-1">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary-container">Z2</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary-container tabular-nums">132 – 150 bpm</span>
+        </div>
+        <div class="flex items-center justify-between rounded bg-surface-container-lowest/25 px-gutter-sm py-1">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary-container">Z3</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary-container tabular-nums">151 – 169 bpm</span>
+        </div>
+        <div class="flex items-center justify-between rounded bg-surface-container-lowest/25 px-gutter-sm py-1">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary-container">Z4</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary-container tabular-nums">170 – 184 bpm</span>
+        </div>
+        <div class="flex items-center justify-between rounded bg-surface-container-lowest/25 px-gutter-sm py-1">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary-container">Z5</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary-container tabular-nums">185+ bpm</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 3: HGB-History (Area + Line Chart with Value Labels) -->
+    <article class="w-full h-[300px] relative overflow-hidden rounded-lg bg-primary-container border border-secondary-container/70 text-on-primary-container p-gutter-lg flex flex-col justify-between">
+      <div class="pointer-events-none absolute top-0 right-6 flex gap-gutter-xs" aria-hidden="true">
+        <div class="w-10 h-16 bg-gradient-to-b from-secondary-container/55 to-secondary-container/5 -skew-x-[35deg]"></div>
+        <div class="w-3 h-16 bg-gradient-to-b from-secondary-container/40 to-transparent -skew-x-[35deg]"></div>
+      </div>
+      <header class="relative flex items-center justify-between pb-gutter-xs border-b border-on-primary-container/25">
+        <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg uppercase italic text-on-primary-container">HGB-History</h3>
+        <span data-design-text-token="label-md" class="font-mono text-label-md text-on-primary-container bg-surface-container-lowest/35 px-2.5 py-0.5 rounded-full tabular-nums">+7 g/L ↑</span>
+      </header>
+      <div class="relative rounded-md bg-surface-container-lowest/25 px-gutter-sm pt-gutter-sm pb-gutter-xs" aria-label="Hemoglobin trend chart">
+        <svg viewBox="0 0 296 146" class="w-full h-[146px] overflow-visible" fill="none">
+          <defs>
+            <linearGradient id="hgbAreaGradPreview" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#00DC7D" stop-opacity="0.45"></stop>
+              <stop offset="100%" stop-color="#00DC7D" stop-opacity="0.02"></stop>
+            </linearGradient>
+          </defs>
+          <!-- Reference gridlines -->
+          <line x1="34" y1="22" x2="284" y2="22" stroke="currentColor" stroke-opacity="0.18" stroke-dasharray="3 3" stroke-width="1"></line>
+          <line x1="34" y1="62" x2="284" y2="62" stroke="currentColor" stroke-opacity="0.18" stroke-dasharray="3 3" stroke-width="1"></line>
+          <line x1="34" y1="102" x2="284" y2="102" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"></line>
+          <text x="0" y="26" fill="currentColor" fill-opacity="0.75" font-size="10" font-family="Spline Sans Mono, monospace">145</text>
+          <text x="0" y="66" fill="currentColor" fill-opacity="0.75" font-size="10" font-family="Spline Sans Mono, monospace">138</text>
+          <text x="0" y="106" fill="currentColor" fill-opacity="0.75" font-size="10" font-family="Spline Sans Mono, monospace">130</text>
+          <!-- Area & Line -->
+          <polygon points="64,82 162,62 260,34 260,102 64,102" fill="url(#hgbAreaGradPreview)"></polygon>
+          <polyline points="64,82 162,62 260,34" stroke="#00DC7D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          <!-- Data points + Value labels -->
+          <circle cx="64" cy="82" r="5" fill="#00DC7D" stroke="#03122E" stroke-width="2"></circle>
+          <text x="64" y="70" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Spline Sans Mono, monospace">135</text>
+          <circle cx="162" cy="62" r="5" fill="#00DC7D" stroke="#03122E" stroke-width="2"></circle>
+          <text x="162" y="50" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Spline Sans Mono, monospace">138</text>
+          <circle cx="260" cy="34" r="6" fill="#00DC7D" stroke="#FFFFFF" stroke-width="2"></circle>
+          <text x="260" y="20" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700" font-family="Spline Sans Mono, monospace">142 g/L</text>
+          <!-- Date axis -->
+          <text x="64" y="126" text-anchor="middle" fill="currentColor" fill-opacity="0.85" font-size="10" font-family="Spline Sans Mono, monospace">18.08.26</text>
+          <text x="162" y="126" text-anchor="middle" fill="currentColor" fill-opacity="0.85" font-size="10" font-family="Spline Sans Mono, monospace">14.10.26</text>
+          <text x="260" y="126" text-anchor="middle" fill="currentColor" fill-opacity="0.85" font-size="10" font-family="Spline Sans Mono, monospace">12.12.26</text>
+        </svg>
+      </div>
+      <div class="relative flex items-center justify-between text-on-primary-container">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Latest: 12.12.2026</span>
+        <span data-design-text-token="label-md" class="font-mono text-label-md tabular-nums">142 g/L (Optimal)</span>
+      </div>
+    </article>
+
+    <!-- Card 4: Testing — Inline (Interactive Discipline Tabs) -->
+    <article class="w-full h-[300px] relative overflow-hidden rounded-lg bg-primary-container border border-secondary-container/70 text-on-primary-container p-gutter-md flex flex-col justify-between">
+      <div class="pointer-events-none absolute top-0 right-6 flex gap-gutter-xs" aria-hidden="true">
+        <div class="w-10 h-16 bg-gradient-to-b from-secondary-container/55 to-secondary-container/5 -skew-x-[35deg]"></div>
+        <div class="w-3 h-16 bg-gradient-to-b from-secondary-container/40 to-transparent -skew-x-[35deg]"></div>
+      </div>
+      <div>
+        <header class="relative flex items-center justify-between gap-2 pb-1.5 border-b border-on-primary-container/25">
+          <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase italic text-on-primary-container whitespace-nowrap">Testing — Inline</h3>
+          <button id="preview-inline-history-btn" type="button" data-design-text-token="label-sm" class="font-mono text-label-sm text-on-primary-container bg-surface-container-lowest/30 hover:bg-surface-container-lowest/50 px-2 py-0.5 rounded-full uppercase whitespace-nowrap shrink-0 transition-colors">History (6)</button>
+        </header>
+        <div id="preview-inline-tabs" class="relative flex items-center gap-1 pt-2 overflow-x-auto no-scrollbar">
+          <button type="button" data-disc="100m" class="px-2 py-0.5 rounded-full font-mono text-label-sm uppercase bg-on-primary-container text-primary-container shrink-0">100m</button>
+          <button type="button" data-disc="300m" class="px-2 py-0.5 rounded-full font-mono text-label-sm uppercase bg-surface-container-lowest/25 text-on-primary-container shrink-0">300m</button>
+          <button type="button" data-disc="500m" class="px-2 py-0.5 rounded-full font-mono text-label-sm uppercase bg-surface-container-lowest/25 text-on-primary-container shrink-0">500m</button>
+          <button type="button" data-disc="1000m" class="px-2 py-0.5 rounded-full font-mono text-label-sm uppercase bg-surface-container-lowest/25 text-on-primary-container shrink-0">1000m</button>
+        </div>
+        <div id="preview-inline-rows" class="relative pt-2 flex flex-col gap-1">
+          <div class="grid grid-cols-12 items-center rounded bg-surface-container-lowest/20 px-gutter-sm py-1">
+            <span data-design-text-token="label-sm" class="col-span-5 font-mono text-label-sm text-on-primary-container tabular-nums">22.12.2026</span>
+            <span data-design-text-token="body-md" class="col-span-4 font-body text-body-md text-on-primary-container">100m</span>
+            <span data-design-text-token="title-lg" class="col-span-3 text-right font-headline text-title-lg text-on-primary-container tabular-nums">11.42</span>
+          </div>
+          <div class="grid grid-cols-12 items-center rounded bg-surface-container-lowest/15 px-gutter-sm py-1">
+            <span data-design-text-token="label-sm" class="col-span-5 font-mono text-label-sm text-on-primary-container tabular-nums">12.12.2026</span>
+            <span data-design-text-token="body-md" class="col-span-4 font-body text-body-md text-on-primary-container">100m</span>
+            <span data-design-text-token="title-lg" class="col-span-3 text-right font-headline text-title-lg text-on-primary-container tabular-nums">11.68</span>
+          </div>
+        </div>
+      </div>
+      <div class="relative flex items-center gap-gutter-sm rounded bg-surface-container-lowest/30 px-gutter-sm py-1.5">
+        <div class="relative w-14 h-14 shrink-0 flex items-center justify-center">
+          <svg viewBox="0 0 64 64" class="w-14 h-14 -rotate-90" aria-hidden="true">
+            <circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-opacity="0.2" stroke-width="7"></circle>
+            <circle id="preview-inline-ring" cx="32" cy="32" r="24" fill="none" stroke="#00DC7D" stroke-width="7" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="118"></circle>
+          </svg>
+          <span id="preview-inline-pct" data-design-text-token="label-sm" class="absolute font-mono text-label-sm text-on-primary-container tabular-nums">+2.2%</span>
+        </div>
+        <div class="flex flex-col">
+          <span id="preview-inline-title" data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary-container">Improving (+2.2%)</span>
+          <span id="preview-inline-sub" data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container">100m: 12.12 → 22.12 (-0.26)</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 5: Testing — Gym (Interactive Discipline Tabs) -->
+    <article class="w-full h-[300px] relative overflow-hidden rounded-lg bg-primary-container border border-secondary-container/70 text-on-primary-container p-gutter-md flex flex-col justify-between">
+      <div class="pointer-events-none absolute top-0 right-6 flex gap-gutter-xs" aria-hidden="true">
+        <div class="w-10 h-16 bg-gradient-to-b from-secondary-container/55 to-secondary-container/5 -skew-x-[35deg]"></div>
+        <div class="w-3 h-16 bg-gradient-to-b from-secondary-container/40 to-transparent -skew-x-[35deg]"></div>
+      </div>
+      <div>
+        <header class="relative flex items-center justify-between pb-1.5 border-b border-on-primary-container/25">
+          <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg uppercase italic text-on-primary-container">Testing — Gym</h3>
+          <button id="preview-gym-history-btn" type="button" data-design-text-token="label-sm" class="font-mono text-label-sm text-on-primary-container bg-surface-container-lowest/30 hover:bg-surface-container-lowest/50 px-2 py-0.5 rounded-full uppercase transition-colors">History (6)</button>
+        </header>
+        <div id="preview-gym-tabs" class="relative flex items-center gap-1 pt-2 overflow-x-auto no-scrollbar">
+          <button type="button" data-disc="Vert. Jump" class="px-2 py-0.5 rounded-full font-mono text-label-sm uppercase bg-on-primary-container text-primary-container shrink-0">Vert. Jump</button>
+          <button type="button" data-disc="Broad Jump" class="px-2 py-0.5 rounded-full font-mono text-label-sm uppercase bg-surface-container-lowest/25 text-on-primary-container shrink-0">Broad Jump</button>
+          <button type="button" data-disc="Squat 1RM" class="px-2 py-0.5 rounded-full font-mono text-label-sm uppercase bg-surface-container-lowest/25 text-on-primary-container shrink-0">Squat</button>
+          <button type="button" data-disc="Plank" class="px-2 py-0.5 rounded-full font-mono text-label-sm uppercase bg-surface-container-lowest/25 text-on-primary-container shrink-0">Plank</button>
+        </div>
+        <div id="preview-gym-rows" class="relative pt-2 flex flex-col gap-1">
+          <div class="grid grid-cols-12 items-center rounded bg-surface-container-lowest/20 px-gutter-sm py-1">
+            <span data-design-text-token="label-sm" class="col-span-5 font-mono text-label-sm text-on-primary-container tabular-nums">12.12.2026</span>
+            <span data-design-text-token="body-md" class="col-span-4 font-body text-body-md text-on-primary-container truncate">Vert. Jump</span>
+            <span data-design-text-token="title-lg" class="col-span-3 text-right font-headline text-title-lg text-on-primary-container tabular-nums">46 cm</span>
+          </div>
+          <div class="grid grid-cols-12 items-center rounded bg-surface-container-lowest/15 px-gutter-sm py-1">
+            <span data-design-text-token="label-sm" class="col-span-5 font-mono text-label-sm text-on-primary-container tabular-nums">14.10.2026</span>
+            <span data-design-text-token="body-md" class="col-span-4 font-body text-body-md text-on-primary-container truncate">Vert. Jump</span>
+            <span data-design-text-token="title-lg" class="col-span-3 text-right font-headline text-title-lg text-on-primary-container tabular-nums">43 cm</span>
+          </div>
+        </div>
+      </div>
+      <div class="relative flex items-center gap-gutter-sm rounded bg-surface-container-lowest/30 px-gutter-sm py-1.5">
+        <div class="relative w-14 h-14 shrink-0 flex items-center justify-center">
+          <svg viewBox="0 0 64 64" class="w-14 h-14 -rotate-90" aria-hidden="true">
+            <circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-opacity="0.2" stroke-width="7"></circle>
+            <circle id="preview-gym-ring" cx="32" cy="32" r="24" fill="none" stroke="#00DC7D" stroke-width="7" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="108"></circle>
+          </svg>
+          <span id="preview-gym-pct" data-design-text-token="label-sm" class="absolute font-mono text-label-sm text-on-primary-container tabular-nums">+7.0%</span>
+        </div>
+        <div class="flex flex-col">
+          <span id="preview-gym-title" data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary-container">Improving (+7.0%)</span>
+          <span id="preview-gym-sub" data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container">Vert. Jump: 14.10 → 12.12 (+3 cm)</span>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    (function () {
+      const data = {
+        inline: {
+          '100m': { rows: [['22.12.2026', '100m', '11.42'], ['12.12.2026', '100m', '11.68']], pct: 2.2, sub: '100m: 12.12 → 22.12 (-0.26)' },
+          '300m': { rows: [['22.12.2026', '300m', '31.08'], ['12.12.2026', '300m', '31.85']], pct: 2.4, sub: '300m: 12.12 → 22.12 (-0.77)' },
+          '500m': { rows: [['22.12.2026', '500m', '46.92'], ['12.12.2026', '500m', '47.40']], pct: 1.0, sub: '500m: 12.12 → 22.12 (-0.48)' },
+          '1000m': { rows: [['22.12.2026', '1000m', '1:36.4'], ['12.12.2026', '1000m', '1:38.2']], pct: 1.8, sub: '1000m: 12.12 → 22.12 (-1.8 s)' }
+        },
+        gym: {
+          'Vert. Jump': { rows: [['12.12.2026', 'Vert. Jump', '46 cm'], ['14.10.2026', 'Vert. Jump', '43 cm']], pct: 7.0, sub: 'Vert. Jump: 14.10 → 12.12 (+3 cm)' },
+          'Broad Jump': { rows: [['12.12.2026', 'Broad Jump', '242 cm'], ['14.10.2026', 'Broad Jump', '235 cm']], pct: 3.0, sub: 'Broad Jump: 14.10 → 12.12 (+7 cm)' },
+          'Squat 1RM': { rows: [['12.12.2026', 'Squat 1RM', '95 kg'], ['14.10.2026', 'Squat 1RM', '90 kg']], pct: 5.6, sub: 'Squat 1RM: 14.10 → 12.12 (+5 kg)' },
+          'Plank': { rows: [['12.12.2026', 'Plank', '3:15'], ['14.10.2026', 'Plank', '2:50']], pct: 14.7, sub: 'Plank: 14.10 → 12.12 (+25 s)' }
+        }
+      };
+
+      function wireTabs(group, prefix) {
+        const tabs = document.getElementById('preview-' + prefix + '-tabs');
+        const rowsEl = document.getElementById('preview-' + prefix + '-rows');
+        const pctEl = document.getElementById('preview-' + prefix + '-pct');
+        const titleEl = document.getElementById('preview-' + prefix + '-title');
+        const subEl = document.getElementById('preview-' + prefix + '-sub');
+        const ringEl = document.getElementById('preview-' + prefix + '-ring');
+        if (!tabs || !rowsEl) return;
+
+        tabs.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const disc = btn.getAttribute('data-disc');
+            const entry = group[disc];
+            if (!entry) return;
+            tabs.querySelectorAll('button').forEach((b) => {
+              const active = b === btn;
+              b.className = 'px-2 py-0.5 rounded-full font-mono text-label-sm uppercase shrink-0 ' + (active ? 'bg-on-primary-container text-primary-container' : 'bg-surface-container-lowest/25 text-on-primary-container');
+            });
+            rowsEl.innerHTML = '';
+            entry.rows.forEach((r, idx) => {
+              const div = document.createElement('div');
+              div.className = 'grid grid-cols-12 items-center rounded ' + (idx === 0 ? 'bg-surface-container-lowest/20' : 'bg-surface-container-lowest/15') + ' px-gutter-sm py-1';
+              div.innerHTML =
+                '<span data-design-text-token="label-sm" class="col-span-5 font-mono text-label-sm text-on-primary-container tabular-nums"></span>' +
+                '<span data-design-text-token="body-md" class="col-span-4 font-body text-body-md text-on-primary-container truncate"></span>' +
+                '<span data-design-text-token="title-lg" class="col-span-3 text-right font-headline text-title-lg text-on-primary-container tabular-nums"></span>';
+              const s = div.querySelectorAll('span');
+              s[0].textContent = r[0]; s[1].textContent = r[1]; s[2].textContent = r[2];
+              rowsEl.appendChild(div);
+            });
+            const sign = entry.pct >= 0 ? '+' : '';
+            const pctStr = sign + entry.pct.toFixed(1) + '%';
+            if (pctEl) pctEl.textContent = pctStr;
+            if (titleEl) titleEl.textContent = (entry.pct >= 0 ? 'Improving (' : 'Declining (') + pctStr + ')';
+            if (subEl) subEl.textContent = entry.sub;
+            if (ringEl) {
+              const clamped = Math.min(100, Math.max(8, Math.abs(entry.pct) * 4));
+              ringEl.setAttribute('stroke-dashoffset', String(150.8 - (150.8 * clamped) / 100));
+            }
+          });
+        });
+      }
+
+      wireTabs(data.inline, 'inline');
+      wireTabs(data.gym, 'gym');
+
+      const modal = document.createElement('div');
+      modal.id = 'preview-history-modal';
+      modal.className = 'hidden fixed inset-0 z-50 bg-surface-dim/80 flex items-center justify-center p-4';
+      modal.innerHTML =
+        '<div class="w-full max-w-[340px] rounded-lg bg-surface-container-high border border-secondary-container p-gutter-md flex flex-col gap-gutter-sm">' +
+          '<div class="flex items-center justify-between border-b border-outline-variant pb-1.5">' +
+            '<h4 id="preview-hist-title" class="font-headline text-title-lg uppercase italic text-on-surface">100m History</h4>' +
+            '<button id="preview-hist-close" type="button" class="text-secondary hover:text-on-surface font-mono text-label-sm uppercase">Close</button>' +
+          '</div>' +
+          '<div id="preview-hist-list" class="flex flex-col gap-1 max-h-56 overflow-y-auto"></div>' +
+        '</div>';
+      document.body.appendChild(modal);
+
+      const sampleHist = {
+        inline: [['22.12.2026', 'Latest', '11.42'], ['12.12.2026', 'Previous', '11.68'], ['28.11.2026', '#4', '11.79'], ['14.11.2026', '#3', '11.91'], ['25.10.2026', '#2', '12.04'], ['10.10.2026', '#1', '12.15']],
+        gym: [['12.12.2026', 'Latest', '46 cm'], ['14.10.2026', 'Previous', '43 cm'], ['20.09.2026', '#4', '42 cm'], ['01.09.2026', '#3', '41 cm'], ['15.08.2026', '#2', '40 cm'], ['01.08.2026', '#1', '39 cm']]
+      };
+
+      ['inline', 'gym'].forEach((prefix) => {
+        const btn = document.getElementById('preview-' + prefix + '-history-btn');
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+          const title = document.getElementById('preview-hist-title');
+          const list = document.getElementById('preview-hist-list');
+          if (title) title.textContent = (prefix === 'inline' ? 'Inline' : 'Gym') + ' History (6)';
+          if (list) {
+            list.innerHTML = '';
+            sampleHist[prefix].forEach((r) => {
+              const row = document.createElement('div');
+              row.className = 'flex items-center justify-between rounded bg-surface-container px-2.5 py-1.5';
+              row.innerHTML = '<span class="font-mono text-label-sm text-secondary"></span><span class="font-body text-label-sm text-on-surface-variant"></span><span class="font-headline text-title-lg text-on-surface tabular-nums"></span>';
+              const s = row.querySelectorAll('span');
+              s[0].textContent = r[0]; s[1].textContent = r[1]; s[2].textContent = r[2];
+              list.appendChild(row);
+            });
+          }
+          modal.classList.remove('hidden');
+        });
+      });
+      document.getElementById('preview-hist-close').addEventListener('click', () => { modal.classList.add('hidden'); });
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+    })();
+  </script>
+
+
+</body></html>

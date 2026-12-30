@@ -1,0 +1,390 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community — RKIC Athletic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#AAC7FF',
+        'on-primary': '#002F65',
+        'primary-container': '#0264C8',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#95CCFF',
+        'on-secondary': '#003352',
+        'secondary-container': '#04A8FF',
+        'on-secondary-container': '#00233B',
+        'tertiary': '#FFB693',
+        'on-tertiary': '#562000',
+        'tertiary-container': '#AC4700',
+        'on-tertiary-container': '#FFDED0',
+        'discipline-green': '#00DC7D',
+        'on-discipline-green': '#002414',
+        'discipline-gold': '#FFB800',
+        'on-discipline-gold': '#291B00',
+        'discipline-red': '#FF4252',
+        'on-discipline-red': '#290005',
+        'discipline-red-text': '#FF858F',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#03122E',
+        'on-background': '#F1F5FF',
+        'surface': '#03122E',
+        'surface-dim': '#020C21',
+        'surface-bright': '#1B2A46',
+        'surface-container-lowest': '#000D28',
+        'surface-container-low': '#0B1B37',
+        'surface-container': '#101F3B',
+        'surface-container-high': '#1B2A46',
+        'surface-container-highest': '#263452',
+        'on-surface': '#F1F5FF',
+        'surface-variant': '#22304D',
+        'on-surface-variant': '#B8C6EB',
+        'outline': '#8C919E',
+        'outline-variant': '#22304D',
+        'inverse-surface': '#D8E2FF',
+        'inverse-on-surface': '#0B1B37',
+        'inverse-primary': '#005CBA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Red Hat Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '0.75px', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '24px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'carousel-slide': '240ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'carousel-slide': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'carousel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,700;0,800;1,700;1,800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+  <div class="relative min-h-[884px] w-full max-w-md mx-auto flex flex-col justify-between px-page-margin py-gutter-md overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="relative flex flex-col gap-gutter-md">
+      <!-- Club Brand Logo -->
+      <section aria-label="Club Identity" class="flex flex-col items-center">
+        <img src="images/image_1.png" alt="RKIC — RK Inlinecenter Performance: Results, Knowledge, Innovation, Community" class="w-full mx-auto object-contain mix-blend-lighten">
+      </section>
+
+      <!-- Top Back Navigation -->
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <a href="../home/Home.html" class="inline-flex items-center gap-gutter-xs text-secondary font-body hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container rounded-sm">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+          <span data-design-text-token="body-lg" class="font-body text-body-lg">Back</span>
+        </a>
+
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-secondary">TEAM FEED</span>
+      </header>
+
+      <!-- Page Title -->
+      <section aria-label="Community Title" class="flex flex-col items-start gap-gutter-xs">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile uppercase italic text-on-surface tracking-wide">COMMUNITY</h1>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-secondary">RKIC CLUB FEED &amp; UPDATES</p>
+      </section>
+
+      <!-- Section Ribbon: NEW POST -->
+      <div class="relative flex items-center">
+        <div class="relative -ml-page-margin pl-page-margin pr-gutter-lg py-gutter-xs bg-gradient-to-r from-surface via-surface-container-low to-primary-container flex items-center">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md uppercase italic text-on-primary-container tracking-wide">NEW POST</span>
+          <span class="pointer-events-none absolute top-0 -right-3 bottom-0 w-6 bg-primary-container -skew-x-[30deg]" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- Post Composer -->
+      <form id="community-post-form" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex flex-col gap-1">
+          <label for="post-title-input" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Topic / Title</label>
+          <input id="post-title-input" type="text" required placeholder="e.g. Saturday Track Session" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-2 text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">
+        </div>
+
+        <textarea id="post-text-input" rows="2" required placeholder="Share an update with the team..." class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-2 text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0"></textarea>
+
+        <div class="flex items-center justify-end">
+          <button type="submit" class="inline-flex items-center gap-1 px-gutter-md py-1.5 rounded-md bg-primary-container text-on-primary-container font-label text-label-md uppercase tracking-wide hover:brightness-110 transition-all">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">send</span>
+            Post
+          </button>
+        </div>
+      </form>
+
+      <!-- Section Ribbon: CLUB FEED -->
+      <div class="relative flex items-center">
+        <div class="relative -ml-page-margin pl-page-margin pr-gutter-lg py-gutter-xs bg-gradient-to-r from-surface via-surface-container-low to-primary-container flex items-center">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md uppercase italic text-on-primary-container tracking-wide">CLUB FEED</span>
+          <span class="pointer-events-none absolute top-0 -right-3 bottom-0 w-6 bg-primary-container -skew-x-[30deg]" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- Feed Posts -->
+      <section id="community-feed" aria-label="Club Feed Posts" class="flex flex-col gap-gutter-sm"></section>
+    </div>
+
+    <!-- Club Footer -->
+    <footer class="relative flex flex-col items-center pt-gutter-lg">
+      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">RKIC ACADEMY • KOŠICE</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      localStorage.setItem('rkic_unread_community', '0');
+
+      var defaultPosts = [
+        {
+          id: 'demo_1',
+          author: 'Coach Lukáš',
+          isCoach: true,
+          time: '2h ago',
+          title: 'Saturday Track Gear Reminder',
+          body: "Great speed block this week! Remember to bring spare bearings and rain wheels for Saturday's track session.",
+          likes: 14,
+          liked: false
+        },
+        {
+          id: 'demo_2',
+          author: 'Jolka Test',
+          isCoach: false,
+          time: 'Yesterday',
+          title: 'Zone 2 Base Ride Done',
+          body: "Finished 42 km Zone 2 cadence ride — legs feel ready for tomorrow's 500m intervals.",
+          likes: 9,
+          liked: false
+        },
+        {
+          id: 'demo_3',
+          author: 'Marek Kováč',
+          isCoach: false,
+          time: '2d ago',
+          title: 'Evening Strength Block',
+          body: 'New PB on box jumps and single-leg squats during evening gym block.',
+          likes: 11,
+          liked: false
+        }
+      ];
+
+      function loadPosts() {
+        try {
+          var raw = localStorage.getItem('rkic_community_posts');
+          if (raw === null) {
+            localStorage.setItem('rkic_community_posts', JSON.stringify(defaultPosts));
+            return defaultPosts.slice();
+          }
+          var parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return defaultPosts.slice();
+        }
+      }
+
+      function savePosts(list) {
+        try { localStorage.setItem('rkic_community_posts', JSON.stringify(list)); } catch (e) {}
+      }
+
+      function loadAnnouncements() {
+        try {
+          var raw = localStorage.getItem('rkic_club_announcements');
+          var parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveAnnouncements(list) {
+        try { localStorage.setItem('rkic_club_announcements', JSON.stringify(list)); } catch (e) {}
+      }
+
+      var feed = document.getElementById('community-feed');
+
+      function createPostCard(item, sourceType) {
+        var isAdmin = localStorage.getItem('rkic_role') !== 'athlete';
+        var isCoach = !!item.isCoach || sourceType === 'announcement';
+        var canDelete = isAdmin || (!isCoach && item.author === 'Jolka Test');
+        var article = document.createElement('article');
+        article.className = isCoach
+          ? 'rounded-md bg-gradient-to-r from-primary-container/30 via-primary-container/10 to-surface-container border border-primary-container p-gutter-md flex flex-col gap-gutter-xs'
+          : 'rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs';
+
+        article.innerHTML =
+          '<div class="flex items-center justify-between gap-gutter-sm">' +
+            '<div class="flex items-center gap-gutter-xs">' +
+              '<span data-design-text-token="label-md" class="post-author font-body text-label-md text-secondary"></span>' +
+              (isCoach ? '<span data-design-text-token="label-sm" class="font-label text-label-sm uppercase px-1.5 py-0.5 rounded bg-primary-container text-on-primary-container">Coach</span>' : '') +
+            '</div>' +
+            '<div class="flex items-center gap-gutter-xs">' +
+              '<span data-design-text-token="label-sm" class="post-time font-mono text-label-sm text-secondary"></span>' +
+              (canDelete
+                ? '<button type="button" aria-label="Delete post" class="delete-post-btn inline-flex items-center justify-center w-6 h-6 rounded text-on-surface-variant hover:text-discipline-red-text transition-colors"><span class="material-symbols-outlined text-label-lg" aria-hidden="true">delete</span></button>'
+                : '') +
+            '</div>' +
+          '</div>' +
+          '<h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface"></h2>' +
+          '<p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant"></p>' +
+          '<div class="flex items-center justify-end pt-1">' +
+            '<button type="button" class="like-btn inline-flex items-center gap-1 hover:text-on-surface transition-colors ' + (item.liked ? 'text-secondary-container' : 'text-secondary') + '">' +
+              '<span class="material-symbols-outlined text-title-lg" aria-hidden="true">thumb_up</span>' +
+              '<span data-design-text-token="label-md" class="like-count font-mono text-label-md tabular-nums"></span>' +
+            '</button>' +
+          '</div>';
+
+        article.querySelector('.post-author').textContent = item.author || (isCoach ? 'Coach Lukáš' : 'Jolka Test');
+        article.querySelector('.post-time').textContent = item.time || 'Just now';
+        article.querySelector('h2').textContent = item.title || '';
+        article.querySelector('p').textContent = item.body || '';
+        article.querySelector('.like-count').textContent = String(Number(item.likes) || 0);
+
+        var likeBtn = article.querySelector('.like-btn');
+        likeBtn.addEventListener('click', function () {
+          item.liked = !item.liked;
+          item.likes = Math.max(0, (Number(item.likes) || 0) + (item.liked ? 1 : -1));
+          if (sourceType === 'announcement') {
+            var anns = loadAnnouncements();
+            var idx = anns.findIndex(function (a) { return a.id === item.id; });
+            if (idx !== -1) { anns[idx] = item; saveAnnouncements(anns); }
+          } else {
+            var posts = loadPosts();
+            var pidx = posts.findIndex(function (p) { return p.id === item.id; });
+            if (pidx !== -1) { posts[pidx] = item; savePosts(posts); }
+          }
+          renderFeed();
+        });
+
+        var delBtn = article.querySelector('.delete-post-btn');
+        if (delBtn) {
+          delBtn.addEventListener('click', function () {
+            if (sourceType === 'announcement') {
+              var anns = loadAnnouncements().filter(function (a) { return a.id !== item.id; });
+              saveAnnouncements(anns);
+            } else {
+              var posts = loadPosts().filter(function (p) { return p.id !== item.id; });
+              savePosts(posts);
+            }
+            renderFeed();
+          });
+        }
+
+        return article;
+      }
+
+      function renderFeed() {
+        if (!feed) return;
+        feed.innerHTML = '';
+        var anns = loadAnnouncements();
+        var posts = loadPosts();
+        anns.forEach(function (ann) {
+          feed.appendChild(createPostCard(ann, 'announcement'));
+        });
+        posts.forEach(function (post) {
+          feed.appendChild(createPostCard(post, 'post'));
+        });
+        if (anns.length === 0 && posts.length === 0) {
+          var empty = document.createElement('p');
+          empty.setAttribute('data-design-text-token', 'body-md');
+          empty.className = 'font-body text-body-md text-on-surface-variant text-center py-gutter-md';
+          empty.textContent = 'No posts yet. Write the first club update above.';
+          feed.appendChild(empty);
+        }
+      }
+
+      renderFeed();
+
+      var form = document.getElementById('community-post-form');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var title = (document.getElementById('post-title-input').value || '').trim();
+        var text = (document.getElementById('post-text-input').value || '').trim();
+        if (!title || !text) return;
+
+        var isAdmin = localStorage.getItem('rkic_role') !== 'athlete';
+        var posts = loadPosts();
+        posts.unshift({
+          id: 'post_' + Date.now(),
+          author: isAdmin ? 'Coach Lukáš' : 'Jolka Test',
+          isCoach: isAdmin,
+          time: 'Just now',
+          title: title,
+          body: text,
+          likes: 0,
+          liked: false
+        });
+        savePosts(posts);
+        renderFeed();
+        form.reset();
+      });
+    })();
+  </script>
+
+
+</body></html>

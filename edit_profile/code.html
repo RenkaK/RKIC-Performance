@@ -1,0 +1,514 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile — RKIC Athletic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#AAC7FF',
+        'on-primary': '#002F65',
+        'primary-container': '#0264C8',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#95CCFF',
+        'on-secondary': '#003352',
+        'secondary-container': '#04A8FF',
+        'on-secondary-container': '#00233B',
+        'tertiary': '#FFB693',
+        'on-tertiary': '#562000',
+        'tertiary-container': '#AC4700',
+        'on-tertiary-container': '#FFDED0',
+        'discipline-green': '#00DC7D',
+        'on-discipline-green': '#002414',
+        'discipline-gold': '#FFB800',
+        'on-discipline-gold': '#291B00',
+        'discipline-red': '#FF4252',
+        'on-discipline-red': '#290005',
+        'discipline-red-text': '#FF858F',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#03122E',
+        'on-background': '#F1F5FF',
+        'surface': '#03122E',
+        'surface-dim': '#020C21',
+        'surface-bright': '#1B2A46',
+        'surface-container-lowest': '#000D28',
+        'surface-container-low': '#0B1B37',
+        'surface-container': '#101F3B',
+        'surface-container-high': '#1B2A46',
+        'surface-container-highest': '#263452',
+        'on-surface': '#F1F5FF',
+        'surface-variant': '#22304D',
+        'on-surface-variant': '#B8C6EB',
+        'outline': '#8C919E',
+        'outline-variant': '#22304D',
+        'inverse-surface': '#D8E2FF',
+        'inverse-on-surface': '#0B1B37',
+        'inverse-primary': '#005CBA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Red Hat Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '0.75px', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '24px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'carousel-slide': '240ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'carousel-slide': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'carousel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,700;0,800;1,700;1,800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+  <div class="relative min-h-[884px] w-full max-w-md mx-auto flex flex-col justify-between px-page-margin py-gutter-lg overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Decorative background speed slashes -->
+    <div class="pointer-events-none absolute top-14 -right-6 flex flex-col gap-gutter-lg opacity-80" aria-hidden="true">
+      <div class="w-28 h-6 bg-secondary-container -skew-x-[35deg]"></div>
+      <div class="w-20 h-5 bg-secondary-container/70 -skew-x-[35deg] translate-x-4"></div>
+    </div>
+
+    <div class="relative flex flex-col gap-gutter-lg">
+      <!-- Top Back Navigation -->
+      <header class="flex items-center justify-between">
+        <a href="../athlete-profile/AthleteProfile.html" class="inline-flex items-center gap-gutter-xs text-secondary font-body hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container rounded-sm">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+          <span data-design-text-token="body-lg" class="font-body text-body-lg">Back</span>
+        </a>
+      </header>
+
+      <!-- Page Title & Editable Avatar -->
+      <section aria-label="Profile Photo and Title" class="flex items-center gap-gutter-md">
+        <!-- COMPONENT: avatar-editable -->
+        <button id="avatar-edit-btn" type="button" data-component-id="avatar-editable" data-component-type="avatar" data-component-variant="editable" aria-label="Change profile photo" class="relative shrink-0 w-20 h-20 rounded-full p-1 bg-surface-container-lowest ring-2 ring-secondary-container flex items-center justify-center transition-transform duration-state-change ease-state-change hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary">
+          <div class="w-full h-full rounded-full bg-on-primary-container overflow-hidden flex items-center justify-center text-on-primary font-headline text-headline-md uppercase italic">
+            <img id="avatar-preview-img" alt="Profile photo" class="hidden w-full h-full object-cover">
+            <span id="avatar-initials" data-design-text-token="headline-md">JT</span>
+          </div>
+          <span id="avatar-edit-badge" class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center border-2 border-surface" aria-hidden="true">
+            <span class="material-symbols-outlined text-label-md">photo_camera</span>
+          </span>
+        </button>
+        <input id="avatar-file-input" type="file" accept="image/*" class="sr-only">
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 id="page-title" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile uppercase italic text-on-surface tracking-wide text-balance">EDIT PROFILE</h1>
+          <p id="page-subtitle" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Update athlete bio and telemetry</p>
+        </div>
+      </section>
+
+      <!-- Admin-Only Athlete Details Section -->
+      <div id="athlete-details-section" class="flex flex-col gap-gutter-lg">
+        <!-- Section Ribbon: ATHLETE DETAILS -->
+        <div class="relative flex items-center -ml-page-margin">
+          <div class="relative inline-flex items-center gap-gutter-sm bg-gradient-to-r from-surface via-primary-container/75 to-primary-container text-on-primary-container pl-page-margin pr-gutter-xl py-gutter-xs overflow-hidden">
+            <span class="material-symbols-outlined text-title-lg text-on-primary-container" aria-hidden="true">person</span>
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg uppercase italic text-on-primary-container pr-gutter-md">ATHLETE DETAILS</h2>
+            <div class="pointer-events-none absolute -right-4 top-0 bottom-0 w-8 bg-surface -skew-x-[30deg]" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Edit Form -->
+        <form id="edit-profile-form" class="flex flex-col gap-gutter-md" novalidate>
+          <!-- Full Name & Birth Year -->
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <div class="col-span-2 flex flex-col gap-gutter-xs">
+              <label for="athlete-name" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Full Name</label>
+              <input id="athlete-name" type="text" value="JOLKA TEST" class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-secondary-container focus:ring-1 focus:ring-secondary-container">
+            </div>
+            <div class="col-span-1 flex flex-col gap-gutter-xs">
+              <label for="birth-year" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Birth Year</label>
+              <input id="birth-year" type="number" value="2012" class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-secondary-container focus:ring-1 focus:ring-secondary-container">
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="athlete-email" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-label-md text-secondary" aria-hidden="true">mail</span>
+              <span>Account Email</span>
+            </label>
+            <input id="athlete-email" type="email" placeholder="athlete@rkic.sk" class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-1 focus:ring-secondary-container">
+          </div>
+
+        <!-- Biometrics Grid -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="height-cm" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-label-md text-secondary" aria-hidden="true">straighten</span>
+              <span>Height (cm)</span>
+            </label>
+            <input id="height-cm" type="number" placeholder="164" class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline tabular-nums focus:border-secondary-container focus:ring-1 focus:ring-secondary-container disabled:opacity-65 disabled:cursor-not-allowed">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="weight-kg" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-label-md text-secondary" aria-hidden="true">monitor_weight</span>
+              <span>Weight (kg)</span>
+            </label>
+            <input id="weight-kg" type="number" placeholder="52" class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline tabular-nums focus:border-secondary-container focus:ring-1 focus:ring-secondary-container disabled:opacity-65 disabled:cursor-not-allowed">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="max-hr" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-label-md text-secondary" aria-hidden="true">favorite</span>
+              <span>Max HR (bpm)</span>
+            </label>
+            <input id="max-hr" type="number" placeholder="198" class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline tabular-nums focus:border-secondary-container focus:ring-1 focus:ring-secondary-container disabled:opacity-65 disabled:cursor-not-allowed">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="min-hr" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-label-md text-secondary" aria-hidden="true">favorite_border</span>
+              <span>Min HR (bpm)</span>
+            </label>
+            <input id="min-hr" type="number" placeholder="54" class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline tabular-nums focus:border-secondary-container focus:ring-1 focus:ring-secondary-container disabled:opacity-65 disabled:cursor-not-allowed">
+          </div>
+        </div>
+
+        <!-- HR Zones (Z1 - Z5) -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-label-md text-secondary" aria-hidden="true">ecg_heart</span>
+            <span>HR Zones (Z1–Z5)</span>
+          </span>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs rounded bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs">
+              <label for="zone-z1" data-design-text-token="label-md" class="font-label text-label-md text-secondary shrink-0">Z1</label>
+              <input id="zone-z1" type="text" placeholder="112–131 bpm" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-outline tabular-nums focus:ring-0 disabled:opacity-65 disabled:cursor-not-allowed">
+            </div>
+            <div class="flex items-center gap-gutter-xs rounded bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs">
+              <label for="zone-z2" data-design-text-token="label-md" class="font-label text-label-md text-secondary shrink-0">Z2</label>
+              <input id="zone-z2" type="text" placeholder="132–150 bpm" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-outline tabular-nums focus:ring-0 disabled:opacity-65 disabled:cursor-not-allowed">
+            </div>
+            <div class="flex items-center gap-gutter-xs rounded bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs">
+              <label for="zone-z3" data-design-text-token="label-md" class="font-label text-label-md text-secondary shrink-0">Z3</label>
+              <input id="zone-z3" type="text" placeholder="151–169 bpm" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-outline tabular-nums focus:ring-0 disabled:opacity-65 disabled:cursor-not-allowed">
+            </div>
+            <div class="flex items-center gap-gutter-xs rounded bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs">
+              <label for="zone-z4" data-design-text-token="label-md" class="font-label text-label-md text-secondary shrink-0">Z4</label>
+              <input id="zone-z4" type="text" placeholder="170–184 bpm" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-outline tabular-nums focus:ring-0 disabled:opacity-65 disabled:cursor-not-allowed">
+            </div>
+            <div class="col-span-2 flex items-center gap-gutter-xs rounded bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs">
+              <label for="zone-z5" data-design-text-token="label-md" class="font-label text-label-md text-secondary shrink-0">Z5</label>
+              <input id="zone-z5" type="text" placeholder="185+ bpm" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-outline tabular-nums focus:ring-0 disabled:opacity-65 disabled:cursor-not-allowed">
+            </div>
+          </div>
+        </div>
+
+        <!-- Inline Profile ID -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="inline-id" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-label-md text-secondary" aria-hidden="true">roller_skating</span>
+            <span>Inline Profile ID</span>
+          </label>
+          <input id="inline-id" type="text" placeholder="Not assigned yet (e.g. RKIC-2026-042)" class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-1 focus:ring-secondary-container disabled:opacity-65 disabled:cursor-not-allowed">
+        </div>
+
+        <!-- Long Track Profile Link -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="longtrack-url" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-label-md text-secondary" aria-hidden="true">link</span>
+            <span>Long Track Profile Link (URL)</span>
+          </label>
+          <input id="longtrack-url" type="url" placeholder="https://speedskatingresults.com/index.php?p=17&amp;s=..." class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-1 focus:ring-secondary-container">
+        </div>
+
+        <!-- Save Status Banner (hidden by default) -->
+        <div id="save-feedback" hidden role="status" class="rounded bg-surface-container-high border border-secondary-container px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-on-surface">
+          <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Profile changes saved.</span>
+        </div>
+
+        <!-- Admin Actions -->
+        <div id="admin-save-actions" class="flex flex-col items-center gap-gutter-sm pt-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-primary-container border border-secondary-container/80 text-on-primary-container font-headline uppercase italic transition-all duration-state-change ease-state-change hover:brightness-110 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg">SAVE CHANGES</span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check</span>
+          </button>
+
+          <!-- COMPONENT: button-tertiary -->
+          <a id="cancel-link" href="../athlete-profile/AthleteProfile.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-secondary font-label uppercase hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">CANCEL</span>
+          </a>
+        </div>
+      </form>
+      </div>
+
+      <!-- Password & Security Section (self-service for athletes & personal account) -->
+      <section id="password-section" aria-label="Password and Security" class="flex flex-col gap-gutter-md pt-gutter-sm">
+        <div class="relative flex items-center -ml-page-margin">
+          <div class="relative inline-flex items-center gap-gutter-sm bg-gradient-to-r from-surface via-primary-container/75 to-primary-container text-on-primary-container pl-page-margin pr-gutter-xl py-gutter-xs overflow-hidden">
+            <span class="material-symbols-outlined text-title-lg text-on-primary-container" aria-hidden="true">lock</span>
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg uppercase italic text-on-primary-container pr-gutter-md">PASSWORD &amp; SECURITY</h2>
+            <div class="pointer-events-none absolute -right-4 top-0 bottom-0 w-8 bg-surface -skew-x-[30deg]" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <form id="password-form" class="flex flex-col gap-gutter-md" novalidate>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="current-password" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Current Password</label>
+            <input id="current-password" type="password" autocomplete="current-password" placeholder="Enter current password" class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-1 focus:ring-secondary-container">
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="new-password" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">New Password</label>
+              <input id="new-password" type="password" autocomplete="new-password" placeholder="Min. 6 chars" class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-1 focus:ring-secondary-container">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="confirm-password" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Confirm Password</label>
+              <input id="confirm-password" type="password" autocomplete="new-password" placeholder="Repeat password" class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-1 focus:ring-secondary-container">
+            </div>
+          </div>
+
+          <div id="password-feedback" hidden role="status" class="rounded bg-surface-container-high border border-secondary-container px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-on-surface">
+            <span id="password-feedback-icon" class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">check_circle</span>
+            <span id="password-feedback-text" data-design-text-token="body-md" class="font-body text-body-md">Password updated.</span>
+          </div>
+
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-primary-container border border-secondary-container/80 text-on-primary-container font-headline uppercase italic transition-all duration-state-change ease-state-change hover:brightness-110 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg">UPDATE PASSWORD</span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">key</span>
+          </button>
+        </form>
+      </section>
+    </div>
+
+    <!-- Club Footer -->
+    <footer class="relative flex flex-col items-center pt-gutter-lg">
+      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">RKIC ACADEMY • KOŠICE</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var athleteParam = params.get('athlete');
+      var isAdmin = localStorage.getItem('rkic_role') !== 'athlete';
+      var canEditBio = isAdmin || Boolean(athleteParam);
+
+      var form = document.getElementById('edit-profile-form');
+      var feedback = document.getElementById('save-feedback');
+      var athleteDetailsSection = document.getElementById('athlete-details-section');
+      var passwordSection = document.getElementById('password-section');
+      var avatarEditBtn = document.getElementById('avatar-edit-btn');
+      var avatarFileInput = document.getElementById('avatar-file-input');
+      var avatarPreviewImg = document.getElementById('avatar-preview-img');
+      var avatarInitials = document.getElementById('avatar-initials');
+      var pageTitle = document.getElementById('page-title');
+      var pageSubtitle = document.getElementById('page-subtitle');
+      var cancelLink = document.getElementById('cancel-link');
+      var backLink = document.querySelector('header a');
+
+      var targetAthlete = athleteParam || 'Jolka Test';
+
+      function getInitials(name) {
+        var parts = String(name || 'JT').trim().split(/\s+/);
+        return parts.slice(0, 2).map(function (p) { return p.charAt(0).toUpperCase(); }).join('') || 'JT';
+      }
+
+      function loadProfiles() {
+        try {
+          var raw = localStorage.getItem('rkic_athlete_profiles');
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function applyAvatar(src) {
+        if (src && avatarPreviewImg) {
+          avatarPreviewImg.src = src;
+          avatarPreviewImg.classList.remove('hidden');
+          if (avatarInitials) avatarInitials.classList.add('hidden');
+        }
+      }
+
+      var savedAvatar = localStorage.getItem('rkic_athlete_avatar_' + targetAthlete);
+      if (savedAvatar) applyAvatar(savedAvatar);
+
+      if (avatarEditBtn && avatarFileInput) {
+        avatarEditBtn.addEventListener('click', function () {
+          avatarFileInput.click();
+        });
+        avatarFileInput.addEventListener('change', function () {
+          var file = avatarFileInput.files && avatarFileInput.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            var dataUrl = ev.target && ev.target.result;
+            if (typeof dataUrl === 'string') {
+              applyAvatar(dataUrl);
+              try { localStorage.setItem('rkic_athlete_avatar_' + targetAthlete, dataUrl); } catch (e) {}
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      var profiles = loadProfiles();
+      var saved = profiles[targetAthlete] || {};
+      document.getElementById('athlete-name').value = saved.name || targetAthlete.toUpperCase();
+      if (saved.birthYear) document.getElementById('birth-year').value = saved.birthYear;
+      if (saved.email) document.getElementById('athlete-email').value = saved.email;
+      if (saved.height) document.getElementById('height-cm').value = saved.height;
+      if (saved.weight) document.getElementById('weight-kg').value = saved.weight;
+      if (saved.maxHr) document.getElementById('max-hr').value = saved.maxHr;
+      if (saved.minHr) document.getElementById('min-hr').value = saved.minHr;
+      if (saved.z1) document.getElementById('zone-z1').value = saved.z1;
+      if (saved.z2) document.getElementById('zone-z2').value = saved.z2;
+      if (saved.z3) document.getElementById('zone-z3').value = saved.z3;
+      if (saved.z4) document.getElementById('zone-z4').value = saved.z4;
+      if (saved.z5) document.getElementById('zone-z5').value = saved.z5;
+      if (saved.inlineId) document.getElementById('inline-id').value = saved.inlineId;
+      if (saved.longTrackUrl) document.getElementById('longtrack-url').value = saved.longTrackUrl;
+      avatarInitials.textContent = getInitials(saved.name || targetAthlete);
+
+      if (athleteParam) {
+        pageTitle.textContent = 'ATHLETE PROFILE';
+        pageSubtitle.textContent = 'Admin editing: ' + athleteParam;
+        if (backLink) backLink.href = '../admin-panel/AdminPanel.html';
+        if (cancelLink) cancelLink.href = '../admin-panel/AdminPanel.html';
+        passwordSection.hidden = true;
+      }
+
+      if (!canEditBio) {
+        if (athleteDetailsSection) athleteDetailsSection.hidden = true;
+        pageTitle.textContent = 'ACCOUNT SETTINGS';
+        pageSubtitle.textContent = 'Change your profile photo or password';
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (!canEditBio) return;
+        var all = loadProfiles();
+        all[targetAthlete] = Object.assign({}, all[targetAthlete] || {}, {
+          name: document.getElementById('athlete-name').value.trim() || targetAthlete.toUpperCase(),
+          birthYear: document.getElementById('birth-year').value,
+          email: document.getElementById('athlete-email').value.trim(),
+          height: document.getElementById('height-cm').value,
+          weight: document.getElementById('weight-kg').value,
+          maxHr: document.getElementById('max-hr').value,
+          minHr: document.getElementById('min-hr').value,
+          z1: document.getElementById('zone-z1').value.trim(),
+          z2: document.getElementById('zone-z2').value.trim(),
+          z3: document.getElementById('zone-z3').value.trim(),
+          z4: document.getElementById('zone-z4').value.trim(),
+          z5: document.getElementById('zone-z5').value.trim(),
+          inlineId: document.getElementById('inline-id').value.trim(),
+          longTrackUrl: document.getElementById('longtrack-url').value.trim()
+        });
+        localStorage.setItem('rkic_athlete_profiles', JSON.stringify(all));
+        avatarInitials.textContent = getInitials(all[targetAthlete].name);
+        feedback.hidden = false;
+      });
+
+      var passwordForm = document.getElementById('password-form');
+      var pwFeedback = document.getElementById('password-feedback');
+      var pwFeedbackIcon = document.getElementById('password-feedback-icon');
+      var pwFeedbackText = document.getElementById('password-feedback-text');
+
+      passwordForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var next = document.getElementById('new-password').value;
+        var confirm = document.getElementById('confirm-password').value;
+        pwFeedback.hidden = false;
+        if (!next || next.length < 6) {
+          pwFeedback.className = 'rounded bg-surface-container-high border border-discipline-red px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-discipline-red-text';
+          pwFeedbackIcon.textContent = 'error';
+          pwFeedbackIcon.className = 'material-symbols-outlined text-title-lg text-discipline-red-text';
+          pwFeedbackText.textContent = 'Password must be at least 6 characters.';
+          return;
+        }
+        if (next !== confirm) {
+          pwFeedback.className = 'rounded bg-surface-container-high border border-discipline-red px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-discipline-red-text';
+          pwFeedbackIcon.textContent = 'error';
+          pwFeedbackIcon.className = 'material-symbols-outlined text-title-lg text-discipline-red-text';
+          pwFeedbackText.textContent = 'Passwords do not match.';
+          return;
+        }
+        localStorage.setItem('rkic_password_updated', new Date().toISOString());
+        pwFeedback.className = 'rounded bg-surface-container-high border border-secondary-container px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-on-surface';
+        pwFeedbackIcon.textContent = 'check_circle';
+        pwFeedbackIcon.className = 'material-symbols-outlined text-title-lg text-secondary';
+        pwFeedbackText.textContent = 'Password updated.';
+        passwordForm.reset();
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messages — RKIC Athletic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#AAC7FF',
+        'on-primary': '#002F65',
+        'primary-container': '#0264C8',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#95CCFF',
+        'on-secondary': '#003352',
+        'secondary-container': '#04A8FF',
+        'on-secondary-container': '#00233B',
+        'tertiary': '#FFB693',
+        'on-tertiary': '#562000',
+        'tertiary-container': '#AC4700',
+        'on-tertiary-container': '#FFDED0',
+        'discipline-green': '#00DC7D',
+        'on-discipline-green': '#002414',
+        'discipline-gold': '#FFB800',
+        'on-discipline-gold': '#291B00',
+        'discipline-red': '#FF4252',
+        'on-discipline-red': '#290005',
+        'discipline-red-text': '#FF858F',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#03122E',
+        'on-background': '#F1F5FF',
+        'surface': '#03122E',
+        'surface-dim': '#020C21',
+        'surface-bright': '#1B2A46',
+        'surface-container-lowest': '#000D28',
+        'surface-container-low': '#0B1B37',
+        'surface-container': '#101F3B',
+        'surface-container-high': '#1B2A46',
+        'surface-container-highest': '#263452',
+        'on-surface': '#F1F5FF',
+        'surface-variant': '#22304D',
+        'on-surface-variant': '#B8C6EB',
+        'outline': '#8C919E',
+        'outline-variant': '#22304D',
+        'inverse-surface': '#D8E2FF',
+        'inverse-on-surface': '#0B1B37',
+        'inverse-primary': '#005CBA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Red Hat Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '0.75px', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '24px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'carousel-slide': '240ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'carousel-slide': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'carousel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,700;0,800;1,700;1,800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+  <div class="relative min-h-[884px] w-full max-w-md mx-auto flex flex-col justify-between px-page-margin py-gutter-md overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="relative flex flex-col gap-gutter-md">
+      <!-- Club Brand Logo -->
+      <section aria-label="Club Identity" class="flex flex-col items-center">
+        <img src="images/image_1.png" alt="RKIC — RK Inlinecenter Performance: Results, Knowledge, Innovation, Community" class="w-full mx-auto object-contain mix-blend-lighten">
+      </section>
+
+      <!-- Top Back Navigation -->
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <a href="../home/Home.html" class="inline-flex items-center gap-gutter-xs text-secondary font-body hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container rounded-sm">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+          <span data-design-text-token="body-lg" class="font-body text-body-lg">Back</span>
+        </a>
+
+        <span id="header-unread-label" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-secondary">3 UNREAD</span>
+      </header>
+
+      <!-- Page Title -->
+      <section aria-label="Messages Title" class="flex flex-col items-start gap-gutter-xs">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile uppercase italic text-on-surface tracking-wide">MESSAGES</h1>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-secondary">COACH &amp; TEAM CHAT</p>
+      </section>
+
+      <!-- Section Ribbon: CONVERSATIONS -->
+      <div class="relative flex items-center justify-between gap-gutter-sm">
+        <div class="relative -ml-page-margin pl-page-margin pr-gutter-lg py-gutter-xs bg-gradient-to-r from-surface via-surface-container-low to-primary-container flex items-center">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md uppercase italic text-on-primary-container tracking-wide">CONVERSATIONS</span>
+          <span class="pointer-events-none absolute top-0 -right-3 bottom-0 w-6 bg-primary-container -skew-x-[30deg]" aria-hidden="true"></span>
+        </div>
+
+        <button id="open-new-msg-btn" type="button" class="inline-flex items-center gap-1 px-gutter-sm py-1.5 rounded-md bg-primary-container text-on-primary-container font-label text-label-sm uppercase tracking-wide hover:brightness-110 transition-all">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">edit_square</span>
+          New Message
+        </button>
+      </div>
+
+      <!-- Recipient Picker Panel -->
+      <form id="new-message-panel" hidden class="rounded-md bg-surface-container border border-primary-container/60 p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface uppercase">Select Recipient</span>
+          <button id="cancel-new-msg-btn" type="button" class="text-on-surface-variant hover:text-on-surface" aria-label="Close recipient picker">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <select id="recipient-select" class="flex-1 rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-2 font-body text-body-md text-on-surface focus:border-secondary-container focus:ring-0">
+            <option value="Coach Lukáš">Coach Lukáš (Coach)</option>
+            <option value="Marek Kováč">Marek Kováč (Junior • Inline)</option>
+            <option value="Simona Kováčová">Simona Kováčová (Youth • Inline)</option>
+            <option value="Senior Inline Group">Senior Inline Group</option>
+          </select>
+
+          <button type="submit" class="inline-flex items-center gap-1 px-gutter-md py-2 rounded-md bg-primary-container text-on-primary-container font-label text-label-md uppercase tracking-wide hover:brightness-110 transition-all">Open</button>
+        </div>
+      </form>
+
+      <!-- Thread List -->
+      <section id="thread-list" aria-label="Message Threads" class="flex flex-col gap-gutter-xs">
+        <button type="button" data-thread="coach" class="thread-btn w-full text-left rounded-md bg-surface-container-high border border-secondary-container p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors">
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Coach Lukáš</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Great Polar Flow zone split today!</span>
+          </div>
+          <span data-design-text-token="label-sm" class="thread-unread inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums">2</span>
+        </button>
+
+        <button type="button" data-thread="senior" class="thread-btn w-full text-left rounded-md bg-surface-container border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors">
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Senior Inline Group</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Who is joining the 09:00 track warm-up?</span>
+          </div>
+          <span data-design-text-token="label-sm" class="thread-unread inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums">1</span>
+        </button>
+      </section>
+
+      <!-- Section Ribbon: ACTIVE CHAT -->
+      <div class="relative flex items-center">
+        <div class="relative -ml-page-margin pl-page-margin pr-gutter-lg py-gutter-xs bg-gradient-to-r from-surface via-surface-container-low to-primary-container flex items-center">
+          <span id="active-chat-title" data-design-text-token="headline-md" class="font-headline text-headline-md uppercase italic text-on-primary-container tracking-wide">COACH LUKÁŠ</span>
+          <span class="pointer-events-none absolute top-0 -right-3 bottom-0 w-6 bg-primary-container -skew-x-[30deg]" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- Chat Messages & Reply Input -->
+      <section aria-label="Active Conversation" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <div id="chat-messages" class="flex flex-col gap-gutter-sm">
+          <div class="self-start max-w-[85%] rounded-md bg-surface-container-high px-gutter-md py-gutter-sm flex flex-col gap-0.5">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Great Polar Flow zone split today! Keep Z4 intervals controlled on Thursday.</p>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-secondary">10:14</span>
+          </div>
+
+          <div class="self-end max-w-[85%] rounded-md bg-primary-container px-gutter-md py-gutter-sm flex flex-col gap-0.5">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary-container">Thanks coach! I uploaded today&#39;s session link already.</p>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-primary-container self-end">10:18</span>
+          </div>
+        </div>
+
+        <form id="chat-reply-form" class="flex items-center gap-gutter-xs pt-gutter-xs border-t border-outline-variant">
+          <input id="chat-reply-input" type="text" required placeholder="Write a message..." class="flex-1 rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-2 text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">
+          <button type="submit" aria-label="Send message" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary-container text-on-primary-container hover:brightness-110 transition-all">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">send</span>
+          </button>
+        </form>
+      </section>
+    </div>
+
+    <!-- Club Footer -->
+    <footer class="relative flex flex-col items-center pt-gutter-lg">
+      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">RKIC ACADEMY • KOŠICE</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var isAdmin = localStorage.getItem('rkic_role') !== 'athlete';
+      var defaultThreads = {
+        coach: {
+          title: 'COACH LUKÁŠ',
+          messages: [
+            { from: 'in', text: "Great Polar Flow zone split today! Keep Z4 intervals controlled on Thursday.", time: '10:14' },
+            { from: 'out', text: "Thanks coach! I uploaded today's session link already.", time: '10:18' }
+          ]
+        },
+        senior: {
+          title: 'SENIOR INLINE GROUP',
+          messages: [
+            { from: 'in', text: 'Who is joining the 09:00 track warm-up on Saturday?', time: '09:02' },
+            { from: 'out', text: 'I am in, bringing extra cones for cornering.', time: '09:15' }
+          ]
+        }
+      };
+      var threads = defaultThreads;
+      try {
+        var rawThreads = localStorage.getItem('rkic_message_threads');
+        if (rawThreads) {
+          var parsedThreads = JSON.parse(rawThreads);
+          if (parsedThreads && typeof parsedThreads === 'object') threads = parsedThreads;
+        }
+      } catch (e) {}
+
+      function saveThreads() {
+        try { localStorage.setItem('rkic_message_threads', JSON.stringify(threads)); } catch (e) {}
+      }
+
+      var activeKey = 'coach';
+      var unreadMap = { coach: 2, senior: 1 };
+      try {
+        var rawUnreads = localStorage.getItem('rkic_thread_unreads');
+        if (rawUnreads) {
+          var parsedUnreads = JSON.parse(rawUnreads);
+          if (parsedUnreads && typeof parsedUnreads === 'object') unreadMap = parsedUnreads;
+        }
+      } catch (e) {}
+
+      var headerUnreadLabel = document.getElementById('header-unread-label');
+      var chatContainer = document.getElementById('chat-messages');
+      var chatTitle = document.getElementById('active-chat-title');
+      var threadList = document.getElementById('thread-list');
+
+      function syncUnreadUI() {
+        var total = 0;
+        document.querySelectorAll('.thread-btn').forEach(function (btn) {
+          var k = btn.getAttribute('data-thread');
+          var count = Number(unreadMap[k] || 0);
+          total += count;
+          var badge = btn.querySelector('.thread-unread');
+          if (badge) {
+            badge.textContent = count;
+            badge.hidden = count <= 0;
+          }
+        });
+        if (headerUnreadLabel) {
+          headerUnreadLabel.textContent = total + ' UNREAD';
+          headerUnreadLabel.hidden = total <= 0;
+        }
+        try {
+          localStorage.setItem('rkic_thread_unreads', JSON.stringify(unreadMap));
+          localStorage.setItem('rkic_unread_messages', String(total));
+        } catch (e) {}
+      }
+
+      function renderChat() {
+        var t = threads[activeKey];
+        if (!t) return;
+        chatTitle.textContent = t.title;
+        chatContainer.innerHTML = '';
+        if (t.messages.length === 0) {
+          var empty = document.createElement('p');
+          empty.setAttribute('data-design-text-token', 'body-md');
+          empty.className = 'font-body text-body-md text-on-surface-variant text-center py-gutter-sm';
+          empty.textContent = 'No messages in this conversation.';
+          chatContainer.appendChild(empty);
+          return;
+        }
+        t.messages.forEach(function (m, idx) {
+          var div = document.createElement('div');
+          div.className = m.from === 'out'
+            ? 'self-end max-w-[85%] rounded-md bg-primary-container px-gutter-md py-gutter-sm flex flex-col gap-0.5'
+            : 'self-start max-w-[85%] rounded-md bg-surface-container-high px-gutter-md py-gutter-sm flex flex-col gap-0.5';
+          var p = document.createElement('p');
+          p.setAttribute('data-design-text-token', 'body-md');
+          p.className = m.from === 'out' ? 'font-body text-body-md text-on-primary-container' : 'font-body text-body-md text-on-surface';
+          p.textContent = m.text;
+          var meta = document.createElement('div');
+          meta.className = 'flex items-center justify-between gap-2';
+          var span = document.createElement('span');
+          span.setAttribute('data-design-text-token', 'label-sm');
+          span.className = m.from === 'out' ? 'font-mono text-label-sm text-on-primary-container' : 'font-mono text-label-sm text-secondary';
+          span.textContent = m.time;
+          meta.appendChild(span);
+          if (isAdmin) {
+            var delMsgBtn = document.createElement('button');
+            delMsgBtn.type = 'button';
+            delMsgBtn.setAttribute('aria-label', 'Delete message');
+            delMsgBtn.className = 'inline-flex items-center justify-center text-on-surface-variant hover:text-discipline-red-text transition-colors';
+            delMsgBtn.innerHTML = '<span class="material-symbols-outlined text-label-md" aria-hidden="true">delete</span>';
+            delMsgBtn.addEventListener('click', function () {
+              t.messages.splice(idx, 1);
+              saveThreads();
+              renderChat();
+            });
+            meta.appendChild(delMsgBtn);
+          }
+          div.appendChild(p);
+          div.appendChild(meta);
+          chatContainer.appendChild(div);
+        });
+      }
+
+      function selectThread(key) {
+        activeKey = key;
+        unreadMap[key] = 0;
+        document.querySelectorAll('.thread-btn').forEach(function (b) {
+          var isMatch = b.getAttribute('data-thread') === key;
+          b.classList.toggle('bg-surface-container-high', isMatch);
+          b.classList.toggle('border-secondary-container', isMatch);
+          b.classList.toggle('bg-surface-container', !isMatch);
+          b.classList.toggle('border-outline-variant', !isMatch);
+        });
+        syncUnreadUI();
+        renderChat();
+      }
+
+      unreadMap[activeKey] = 0;
+      syncUnreadUI();
+      renderChat();
+
+      function wireThreadBtn(btn) {
+        btn.addEventListener('click', function () {
+          selectThread(btn.getAttribute('data-thread'));
+        });
+      }
+
+      document.querySelectorAll('.thread-btn').forEach(wireThreadBtn);
+
+      var openNewBtn = document.getElementById('open-new-msg-btn');
+      var cancelNewBtn = document.getElementById('cancel-new-msg-btn');
+      var newPanel = document.getElementById('new-message-panel');
+      var recipientSelect = document.getElementById('recipient-select');
+
+      openNewBtn.addEventListener('click', function () {
+        newPanel.hidden = !newPanel.hidden;
+      });
+      cancelNewBtn.addEventListener('click', function () {
+        newPanel.hidden = true;
+      });
+
+      newPanel.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = recipientSelect.value;
+        var key = name === 'Coach Lukáš' ? 'coach' : (name === 'Senior Inline Group' ? 'senior' : name.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+        if (!threads[key]) {
+          threads[key] = { title: name.toUpperCase(), messages: [] };
+          saveThreads();
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('data-thread', key);
+          btn.className = 'thread-btn w-full text-left rounded-md bg-surface-container border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors';
+          btn.innerHTML =
+            '<div class="flex flex-col gap-0.5">' +
+              '<span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface"></span>' +
+              '<span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">New conversation</span>' +
+            '</div>';
+          btn.querySelector('span[data-design-text-token="title-lg"]').textContent = name;
+          wireThreadBtn(btn);
+          threadList.prepend(btn);
+        }
+        newPanel.hidden = true;
+        selectThread(key);
+        document.getElementById('chat-reply-input').focus();
+      });
+
+      var replyForm = document.getElementById('chat-reply-form');
+      var replyInput = document.getElementById('chat-reply-input');
+      replyForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var text = (replyInput.value || '').trim();
+        if (!text) return;
+        threads[activeKey].messages.push({ from: 'out', text: text, time: 'Now' });
+        saveThreads();
+        replyInput.value = '';
+        renderChat();
+      });
+    })();
+  </script>
+
+
+</body></html>

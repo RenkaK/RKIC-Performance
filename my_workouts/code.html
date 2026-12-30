@@ -1,0 +1,576 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Workouts — RKIC Athletic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#AAC7FF',
+        'on-primary': '#002F65',
+        'primary-container': '#0264C8',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#95CCFF',
+        'on-secondary': '#003352',
+        'secondary-container': '#04A8FF',
+        'on-secondary-container': '#00233B',
+        'tertiary': '#FFB693',
+        'on-tertiary': '#562000',
+        'tertiary-container': '#AC4700',
+        'on-tertiary-container': '#FFDED0',
+        'discipline-green': '#00DC7D',
+        'on-discipline-green': '#002414',
+        'discipline-gold': '#FFB800',
+        'on-discipline-gold': '#291B00',
+        'discipline-red': '#FF4252',
+        'on-discipline-red': '#290005',
+        'discipline-red-text': '#FF858F',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#03122E',
+        'on-background': '#F1F5FF',
+        'surface': '#03122E',
+        'surface-dim': '#020C21',
+        'surface-bright': '#1B2A46',
+        'surface-container-lowest': '#000D28',
+        'surface-container-low': '#0B1B37',
+        'surface-container': '#101F3B',
+        'surface-container-high': '#1B2A46',
+        'surface-container-highest': '#263452',
+        'on-surface': '#F1F5FF',
+        'surface-variant': '#22304D',
+        'on-surface-variant': '#B8C6EB',
+        'outline': '#8C919E',
+        'outline-variant': '#22304D',
+        'inverse-surface': '#D8E2FF',
+        'inverse-on-surface': '#0B1B37',
+        'inverse-primary': '#005CBA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Red Hat Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '0.75px', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '24px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'carousel-slide': '240ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'carousel-slide': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'carousel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,700;0,800;1,700;1,800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+  <div class="relative min-h-[884px] w-full max-w-md mx-auto flex flex-col justify-between px-page-margin py-gutter-md overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="relative flex flex-col gap-gutter-md">
+      <!-- Club Brand Logo -->
+      <section aria-label="Club Identity" class="flex flex-col items-center">
+        <img src="images/image_1.png" alt="RKIC — RK Inlinecenter Performance: Results, Knowledge, Innovation, Community" class="w-full mx-auto object-contain mix-blend-lighten">
+      </section>
+
+      <!-- Top Back Navigation & Polar Flow Sync Badge -->
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <a id="back-nav-link" href="../home/Home.html" class="inline-flex items-center gap-gutter-xs text-secondary font-body hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container rounded-sm">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+          <span data-design-text-token="body-lg" class="font-body text-body-lg">Back</span>
+        </a>
+
+        <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-surface-container border border-secondary-container/60">
+          <span class="w-2 h-2 rounded-full bg-discipline-green" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-secondary">Polar Flow</span>
+        </span>
+      </header>
+
+      <!-- Page Title -->
+      <section aria-label="My Workouts Title" class="flex flex-col items-start gap-gutter-xs">
+        <h1 id="workouts-page-title" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile uppercase italic text-on-surface tracking-wide">MY WORKOUTS</h1>
+        <p id="workouts-page-subtitle" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-secondary">POLAR FLOW LOGS &amp; HR ZONES</p>
+      </section>
+
+      <!-- Monthly Plan Completion Donut Card -->
+      <section aria-label="Monthly Plan Progress" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex items-center gap-gutter-md">
+        <div class="relative w-16 h-16 shrink-0 flex items-center justify-center text-primary">
+          <svg viewBox="0 0 64 64" class="w-16 h-16 -rotate-90" aria-hidden="true">
+            <circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-opacity="0.16" stroke-width="7"></circle>
+            <circle id="mw-plan-ring" cx="32" cy="32" r="24" fill="none" stroke="#00DC7D" stroke-width="7" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="40.7"></circle>
+          </svg>
+          <span id="mw-plan-pct" data-design-text-token="label-md" class="absolute font-mono text-label-md text-on-surface tabular-nums">73%</span>
+        </div>
+        <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg uppercase italic text-on-surface min-w-0 truncate">Monthly Plan</h2>
+            <span id="mw-plan-ratio" data-design-text-token="label-sm" class="font-mono text-label-sm text-primary bg-surface-container-high border border-outline-variant px-2 py-0.5 rounded-full tabular-nums whitespace-nowrap shrink-0">19 / 26</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-gutter-md gap-y-1 text-on-surface-variant">
+            <span class="inline-flex items-center gap-1.5 font-label text-label-sm">
+              <span class="w-2 h-2 rounded-full bg-discipline-green" aria-hidden="true"></span>
+              <span id="mw-plan-done">19 completed</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-sm">
+              <span class="w-2 h-2 rounded-full bg-outline" aria-hidden="true"></span>
+              <span id="mw-plan-left">7 remaining</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section Ribbon: ZONE BREAKDOWN -->
+      <div class="relative flex items-center">
+        <div class="relative -ml-page-margin pl-page-margin pr-gutter-lg py-gutter-xs bg-gradient-to-r from-surface via-surface-container-low to-primary-container flex items-center">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md uppercase italic text-on-primary-container tracking-wide">ZONE BREAKDOWN</span>
+          <span class="pointer-events-none absolute top-0 -right-3 bottom-0 w-6 bg-primary-container -skew-x-[30deg]" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- Weekly / Monthly Toggle + Discipline Filter + HR Zones -->
+      <section aria-label="Heart Rate Zone Breakdown" class="flex flex-col gap-gutter-md">
+        <!-- Period Toggle & Total Time -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="inline-flex rounded-full bg-surface-container border border-outline-variant p-0.5 shrink-0" role="group" aria-label="Time period">
+            <button type="button" data-period="daily" class="period-btn px-2 py-1 rounded-full text-on-surface-variant font-label text-label-sm uppercase tracking-wide transition-colors">Daily</button>
+            <button type="button" data-period="weekly" class="period-btn px-2 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm uppercase tracking-wide transition-colors">Weekly</button>
+            <button type="button" data-period="monthly" class="period-btn px-2 py-1 rounded-full text-on-surface-variant font-label text-label-sm uppercase tracking-wide transition-colors">Monthly</button>
+          </div>
+
+          <div class="flex items-baseline gap-1.5 min-w-0 shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Total</span>
+            <span id="zone-total-time" data-design-text-token="label-lg" class="font-mono text-label-lg tabular-nums text-on-surface whitespace-nowrap">08h 45m</span>
+          </div>
+        </div>
+
+        <!-- Daily Sessions Context Strip (visible only when Daily is selected) -->
+        <div id="daily-sessions-strip" class="hidden rounded-md bg-surface-container border border-outline-variant p-gutter-sm flex-col gap-1.5" hidden>
+          <div class="flex items-center justify-between gap-2">
+            <span id="daily-date-label" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-secondary">TODAY • WED 30 DEC</span>
+            <span id="daily-count-label" data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant">2 workouts</span>
+          </div>
+          <div id="daily-sessions-list" class="flex flex-col gap-1"></div>
+        </div>
+
+        <!-- Single-Row Discipline Filter Pills -->
+        <div class="flex items-center justify-between gap-gutter-xs" role="group" aria-label="Filter by discipline">
+          <button type="button" data-filter="inline" class="filter-pill inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-secondary-container/20 border border-secondary-container text-secondary font-label text-label-sm uppercase tracking-wide transition-colors">
+            <span class="w-2 h-2 rounded-full bg-secondary-container" aria-hidden="true"></span>
+            Inline
+          </button>
+          <button type="button" data-filter="bike" class="filter-pill inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-discipline-green/20 border border-discipline-green text-discipline-green font-label text-label-sm uppercase tracking-wide transition-colors">
+            <span class="w-2 h-2 rounded-full bg-discipline-green" aria-hidden="true"></span>
+            Bike
+          </button>
+          <button type="button" data-filter="gym" class="filter-pill inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-discipline-red/20 border border-discipline-red text-discipline-red-text font-label text-label-sm uppercase tracking-wide transition-colors">
+            <span class="w-2 h-2 rounded-full bg-discipline-red" aria-hidden="true"></span>
+            Gym
+          </button>
+          <button type="button" data-filter="recovery" class="filter-pill inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-discipline-gold/20 border border-discipline-gold text-discipline-gold font-label text-label-sm uppercase tracking-wide transition-colors">
+            <span class="w-2 h-2 rounded-full bg-discipline-gold" aria-hidden="true"></span>
+            Recovery
+          </button>
+        </div>
+
+        <!-- 5 Heart Rate Zones Progress Bars (Single-Color) -->
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Z5 -->
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Z5 • Max (90–100%)</span>
+              <span id="z5-val" data-design-text-token="label-md" class="font-mono text-label-md tabular-nums text-on-surface">00h 42m • 8%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-surface-container-highest overflow-hidden">
+              <div id="z5-bar" class="h-2.5 rounded-full bg-secondary-container transition-all duration-carousel-slide" style="width: 8%"></div>
+            </div>
+          </div>
+
+          <!-- Z4 -->
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Z4 • Threshold (80–90%)</span>
+              <span id="z4-val" data-design-text-token="label-md" class="font-mono text-label-md tabular-nums text-on-surface">01h 55m • 22%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-surface-container-highest overflow-hidden">
+              <div id="z4-bar" class="h-2.5 rounded-full bg-secondary-container transition-all duration-carousel-slide" style="width: 22%"></div>
+            </div>
+          </div>
+
+          <!-- Z3 -->
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Z3 • Tempo (70–80%)</span>
+              <span id="z3-val" data-design-text-token="label-md" class="font-mono text-label-md tabular-nums text-on-surface">02h 38m • 30%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-surface-container-highest overflow-hidden">
+              <div id="z3-bar" class="h-2.5 rounded-full bg-secondary-container transition-all duration-carousel-slide" style="width: 30%"></div>
+            </div>
+          </div>
+
+          <!-- Z2 -->
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Z2 • Aerobic (60–70%)</span>
+              <span id="z2-val" data-design-text-token="label-md" class="font-mono text-label-md tabular-nums text-on-surface">02h 27m • 28%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-surface-container-highest overflow-hidden">
+              <div id="z2-bar" class="h-2.5 rounded-full bg-secondary-container transition-all duration-carousel-slide" style="width: 28%"></div>
+            </div>
+          </div>
+
+          <!-- Z1 -->
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Z1 • Warm-Up (50–60%)</span>
+              <span id="z1-val" data-design-text-token="label-md" class="font-mono text-label-md tabular-nums text-on-surface">01h 03m • 12%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-surface-container-highest overflow-hidden">
+              <div id="z1-bar" class="h-2.5 rounded-full bg-secondary-container transition-all duration-carousel-slide" style="width: 12%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section Ribbon: IMPORT WORKOUT -->
+      <div class="relative flex items-center">
+        <div class="relative -ml-page-margin pl-page-margin pr-gutter-lg py-gutter-xs bg-gradient-to-r from-surface via-surface-container-low to-primary-container flex items-center">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md uppercase italic text-on-primary-container tracking-wide">IMPORT WORKOUT</span>
+          <span class="pointer-events-none absolute top-0 -right-3 bottom-0 w-6 bg-primary-container -skew-x-[30deg]" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- Polar Flow Link Upload Form -->
+      <form id="polar-import-form" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="polar-url-input" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-secondary">Polar Flow Session Link</label>
+          <input id="polar-url-input" type="url" placeholder="https://flow.polar.com/training/analysis/..." class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <label for="polar-discipline-select" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-secondary">Discipline</label>
+            <select id="polar-discipline-select" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface focus:border-secondary-container focus:ring-0">
+              <option value="inline">Inline</option>
+              <option value="bike">Bike</option>
+              <option value="gym">Gym</option>
+              <option value="recovery">Recovery</option>
+            </select>
+          </div>
+
+          <div class="flex items-end pt-5">
+            <button type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-lg uppercase tracking-wide hover:bg-secondary-container hover:text-on-secondary-container transition-colors">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_link</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Import</span>
+            </button>
+          </div>
+        </div>
+        <span id="import-status" data-design-text-token="label-md" class="font-label text-label-md text-discipline-green" aria-live="polite"></span>
+      </form>
+    </div>
+
+    <!-- Club Footer -->
+    <footer class="relative flex flex-col items-center pt-gutter-lg">
+      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">RKIC ACADEMY • KOŠICE</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var athleteName = params.get('athlete');
+      if (athleteName) {
+        var backLink = document.getElementById('back-nav-link');
+        var pageTitle = document.getElementById('workouts-page-title');
+        var pageSubtitle = document.getElementById('workouts-page-subtitle');
+        if (backLink) backLink.href = '../admin-panel/AdminPanel.html';
+        if (pageTitle) pageTitle.textContent = athleteName.toUpperCase();
+        if (pageSubtitle) pageSubtitle.textContent = 'ATHLETE WORKOUTS • POLAR FLOW HR ZONES';
+      }
+
+      var currentPeriod = 'weekly';
+      var activeFilter = null;
+
+      var zoneStats = {
+        daily: {
+          all: { total: '02h 10m', z5: ['00h 13m • 10%', 10], z4: ['00h 31m • 24%', 24], z3: ['00h 40m • 31%', 31], z2: ['00h 30m • 23%', 23], z1: ['00h 16m • 12%', 12] },
+          inline: { total: '01h 15m', z5: ['00h 10m • 13%', 13], z4: ['00h 24m • 32%', 32], z3: ['00h 23m • 31%', 31], z2: ['00h 12m • 16%', 16], z1: ['00h 06m • 8%', 8] },
+          bike: { total: '00h 00m', z5: ['00h 00m • 0%', 0], z4: ['00h 00m • 0%', 0], z3: ['00h 00m • 0%', 0], z2: ['00h 00m • 0%', 0], z1: ['00h 00m • 0%', 0] },
+          gym: { total: '00h 55m', z5: ['00h 03m • 5%', 5], z4: ['00h 07m • 13%', 13], z3: ['00h 17m • 31%', 31], z2: ['00h 18m • 33%', 33], z1: ['00h 10m • 18%', 18] },
+          recovery: { total: '00h 00m', z5: ['00h 00m • 0%', 0], z4: ['00h 00m • 0%', 0], z3: ['00h 00m • 0%', 0], z2: ['00h 00m • 0%', 0], z1: ['00h 00m • 0%', 0] }
+        },
+        weekly: {
+          all: { total: '08h 45m', z5: ['00h 42m • 8%', 8], z4: ['01h 55m • 22%', 22], z3: ['02h 38m • 30%', 30], z2: ['02h 27m • 28%', 28], z1: ['01h 03m • 12%', 12] },
+          inline: { total: '04h 10m', z5: ['00h 30m • 12%', 12], z4: ['01h 15m • 30%', 30], z3: ['01h 20m • 32%', 32], z2: ['00h 45m • 18%', 18], z1: ['00h 20m • 8%', 8] },
+          bike: { total: '02h 40m', z5: ['00h 08m • 5%', 5], z4: ['00h 32m • 20%', 20], z3: ['00h 56m • 35%', 35], z2: ['00h 51m • 32%', 32], z1: ['00h 13m • 8%', 8] },
+          gym: { total: '01h 10m', z5: ['00h 04m • 6%', 6], z4: ['00h 08m • 11%', 11], z3: ['00h 18m • 26%', 26], z2: ['00h 25m • 36%', 36], z1: ['00h 15m • 21%', 21] },
+          recovery: { total: '00h 45m', z5: ['00h 00m • 0%', 0], z4: ['00h 00m • 0%', 0], z3: ['00h 04m • 9%', 9], z2: ['00h 26m • 58%', 58], z1: ['00h 15m • 33%', 33] }
+        },
+        monthly: {
+          all: { total: '34h 20m', z5: ['03h 05m • 9%', 9], z4: ['08h 15m • 24%', 24], z3: ['10h 18m • 30%', 30], z2: ['08h 56m • 26%', 26], z1: ['03h 46m • 11%', 11] },
+          inline: { total: '16h 15m', z5: ['02h 07m • 13%', 13], z4: ['05h 02m • 31%', 31], z3: ['04h 52m • 30%', 30], z2: ['03h 05m • 19%', 19], z1: ['01h 09m • 7%', 7] },
+          bike: { total: '10h 40m', z5: ['00h 45m • 7%', 7], z4: ['02h 34m • 24%', 24], z3: ['03h 50m • 36%', 36], z2: ['02h 59m • 28%', 28], z1: ['00h 32m • 5%', 5] },
+          gym: { total: '04h 55m', z5: ['00h 13m • 4%', 4], z4: ['00h 39m • 13%', 13], z3: ['01h 20m • 27%', 27], z2: ['01h 37m • 33%', 33], z1: ['01h 06m • 23%', 23] },
+          recovery: { total: '02h 30m', z5: ['00h 00m • 0%', 0], z4: ['00h 00m • 0%', 0], z3: ['00h 16m • 11%', 11], z2: ['01h 15m • 50%', 50], z1: ['00h 59m • 39%', 39] }
+        }
+      };
+
+      var dailySessions = [
+        { time: '07:30', disc: 'inline', label: 'Inline', title: 'Technical & Starts', duration: '01h 15m', dot: 'bg-secondary-container', text: 'text-secondary' },
+        { time: '17:00', disc: 'gym', label: 'Gym', title: 'Explosive Power & Core', duration: '00h 55m', dot: 'bg-discipline-red', text: 'text-discipline-red-text' }
+      ];
+
+      function formatTodayLabel() {
+        var now = new Date();
+        var days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+        var months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+        var dd = now.getDate() < 10 ? '0' + now.getDate() : String(now.getDate());
+        return 'TODAY • ' + days[now.getDay()] + ' ' + dd + ' ' + months[now.getMonth()];
+      }
+
+      function renderDailyStrip() {
+        var strip = document.getElementById('daily-sessions-strip');
+        var list = document.getElementById('daily-sessions-list');
+        var dateLabel = document.getElementById('daily-date-label');
+        var countLabel = document.getElementById('daily-count-label');
+        if (!strip || !list) return;
+
+        var isDaily = currentPeriod === 'daily';
+        strip.hidden = !isDaily;
+        strip.classList.toggle('hidden', !isDaily);
+        strip.classList.toggle('flex', isDaily);
+        if (!isDaily) return;
+
+        if (dateLabel) dateLabel.textContent = formatTodayLabel();
+        var visible = activeFilter
+          ? dailySessions.filter(function (s) { return s.disc === activeFilter; })
+          : dailySessions;
+
+        if (countLabel) {
+          countLabel.textContent = visible.length === 1 ? '1 workout' : visible.length + ' workouts';
+        }
+
+        if (visible.length === 0) {
+          list.innerHTML = '<div class="text-label-sm font-label text-on-surface-variant py-0.5">No ' + (activeFilter ? activeFilter.toUpperCase() : '') + ' workout logged today</div>';
+          return;
+        }
+
+        list.innerHTML = visible.map(function (s) {
+          return '<div class="flex items-center justify-between gap-2 text-label-sm py-0.5">' +
+            '<div class="flex items-center gap-1.5 min-w-0">' +
+              '<span class="w-2 h-2 rounded-full shrink-0 ' + s.dot + '" aria-hidden="true"></span>' +
+              '<span class="font-mono text-on-surface-variant shrink-0">' + s.time + '</span>' +
+              '<span class="font-label uppercase ' + s.text + ' shrink-0">' + s.label + '</span>' +
+              '<span class="font-body text-on-surface truncate">• ' + s.title + '</span>' +
+            '</div>' +
+            '<span class="font-mono text-on-surface-variant tabular-nums shrink-0">' + s.duration + '</span>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderZones() {
+        var key = activeFilter || 'all';
+        var data = zoneStats[currentPeriod][key];
+        document.getElementById('zone-total-time').textContent = data.total;
+        ['z5', 'z4', 'z3', 'z2', 'z1'].forEach(function (z) {
+          document.getElementById(z + '-val').textContent = data[z][0];
+          document.getElementById(z + '-bar').style.width = data[z][1] + '%';
+        });
+        renderDailyStrip();
+      }
+
+      var periodBtns = document.querySelectorAll('.period-btn');
+      periodBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentPeriod = btn.getAttribute('data-period');
+          activeFilter = null;
+          pills.forEach(function (p) {
+            var f = p.getAttribute('data-filter');
+            p.classList.remove.apply(p.classList, activeMap[f]);
+            p.classList.add.apply(p.classList, inactiveMap[f]);
+          });
+          periodBtns.forEach(function (b) {
+            b.classList.remove('bg-primary-container', 'text-on-primary-container');
+            b.classList.add('text-on-surface-variant');
+          });
+          btn.classList.remove('text-on-surface-variant');
+          btn.classList.add('bg-primary-container', 'text-on-primary-container');
+          renderZones();
+        });
+      });
+
+      var pills = document.querySelectorAll('.filter-pill');
+      var activeMap = {
+        inline: ['bg-secondary-container', 'text-on-secondary-container'],
+        bike: ['bg-discipline-green', 'text-on-discipline-green'],
+        gym: ['bg-discipline-red', 'text-on-discipline-red'],
+        recovery: ['bg-discipline-gold', 'text-on-discipline-gold']
+      };
+      var inactiveMap = {
+        inline: ['bg-secondary-container/20', 'text-secondary'],
+        bike: ['bg-discipline-green/20', 'text-discipline-green'],
+        gym: ['bg-discipline-red/20', 'text-discipline-red-text'],
+        recovery: ['bg-discipline-gold/20', 'text-discipline-gold']
+      };
+
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          var filter = pill.getAttribute('data-filter');
+          activeFilter = activeFilter === filter ? null : filter;
+          pills.forEach(function (p) {
+            var f = p.getAttribute('data-filter');
+            p.classList.remove.apply(p.classList, activeMap[f]);
+            p.classList.add.apply(p.classList, inactiveMap[f]);
+          });
+          if (activeFilter) {
+            pill.classList.remove.apply(pill.classList, inactiveMap[activeFilter]);
+            pill.classList.add.apply(pill.classList, activeMap[activeFilter]);
+          }
+          renderZones();
+        });
+      });
+
+      var importForm = document.getElementById('polar-import-form');
+      var urlInput = document.getElementById('polar-url-input');
+      var importStatus = document.getElementById('import-status');
+
+      function renderMonthlyPlanDonut() {
+        var targetName = athleteName || 'Jolka Test';
+        var mp = { planned: 26, completed: 19 };
+        try {
+          var rawPlan = localStorage.getItem('rkic_monthly_plan');
+          if (rawPlan) {
+            var allPlans = JSON.parse(rawPlan);
+            if (allPlans[targetName]) mp = allPlans[targetName];
+          }
+        } catch (e) {}
+        var planned = Math.max(1, Number(mp.planned) || 26);
+        var done = Math.max(0, Number(mp.completed) || 0);
+        var left = Math.max(0, planned - done);
+        var pct = Math.min(100, Math.round((done / planned) * 100));
+        var ringEl = document.getElementById('mw-plan-ring');
+        var pctEl = document.getElementById('mw-plan-pct');
+        var ratioEl = document.getElementById('mw-plan-ratio');
+        var doneEl = document.getElementById('mw-plan-done');
+        var leftEl = document.getElementById('mw-plan-left');
+        if (ringEl) ringEl.setAttribute('stroke-dashoffset', String(150.8 - (150.8 * pct) / 100));
+        if (pctEl) pctEl.textContent = pct + '%';
+        if (ratioEl) ratioEl.textContent = done + ' / ' + planned;
+        if (doneEl) doneEl.textContent = done + ' completed';
+        if (leftEl) leftEl.textContent = left + ' remaining';
+      }
+      renderMonthlyPlanDonut();
+
+      importForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var targetName = athleteName || 'Jolka Test';
+        var now = new Date();
+        var dd = now.getDate() < 10 ? '0' + now.getDate() : String(now.getDate());
+        var mm = (now.getMonth() + 1) < 10 ? '0' + (now.getMonth() + 1) : String(now.getMonth() + 1);
+        var formattedDate = dd + '.' + mm + '.' + now.getFullYear();
+        var rawUrl = (urlInput && urlInput.value ? urlInput.value.trim() : '');
+        var workoutTitle = 'Polar Flow Workout';
+        if (rawUrl && rawUrl.indexOf('http') === -1 && rawUrl.length <= 40) {
+          workoutTitle = rawUrl;
+        }
+        try {
+          var rawPlan = localStorage.getItem('rkic_monthly_plan');
+          var allPlans = rawPlan ? JSON.parse(rawPlan) : {};
+          var mp = allPlans[targetName] || {
+            planned: 26,
+            completed: 19,
+            totalTime: '13h 33m',
+            zones: [18, 38, 24, 14, 6],
+            workouts: [
+              { date: '29.12.2026', title: 'Track Intervals 6x500m', zone: 'Z4', done: true },
+              { date: '28.12.2026', title: 'Aerobic Skate 45 min', zone: 'Z2', done: true },
+              { date: '27.12.2026', title: 'Strength & Plyo', zone: 'Z3', done: true },
+              { date: '26.12.2026', title: 'Recovery Spin', zone: 'Z1', done: false }
+            ]
+          };
+          if (!Array.isArray(mp.workouts)) mp.workouts = [];
+          mp.workouts.unshift({
+            date: formattedDate,
+            title: workoutTitle,
+            zone: 'Z3',
+            done: true,
+            uploaded: true
+          });
+          mp.completed = (Number(mp.completed) || 0) + 1;
+          allPlans[targetName] = mp;
+          localStorage.setItem('rkic_monthly_plan', JSON.stringify(allPlans));
+        } catch (err) {}
+        renderMonthlyPlanDonut();
+        urlInput.value = '';
+        importStatus.textContent = 'Workout imported from Polar Flow';
+        setTimeout(function () { importStatus.textContent = ''; }, 2500);
+      });
+    })();
+  </script>
+
+
+</body></html>
