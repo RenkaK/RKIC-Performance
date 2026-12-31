@@ -188,7 +188,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
             <div class="col-span-1 flex flex-col gap-gutter-xs">
               <label for="birth-year" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Birth Year</label>
-              <input id="birth-year" type="number" value="2012" class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-secondary-container focus:ring-1 focus:ring-secondary-container">
+              <input id="birth-year" type="number" value placeholder="2010" class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-secondary-container focus:ring-1 focus:ring-secondary-container">
             </div>
           </div>
 
@@ -349,7 +349,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Club Footer -->
     <footer class="relative flex flex-col items-center pt-gutter-lg">
-      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">RKIC ACADEMY • KOŠICE</p>
+      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">RKIC ACADEMY • KOŠICE • 2027</p>
     </footer>
   </div>
 
@@ -373,11 +373,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var cancelLink = document.getElementById('cancel-link');
       var backLink = document.querySelector('header a');
 
-      var targetAthlete = athleteParam || 'Jolka Test';
+      var targetAthlete = athleteParam || localStorage.getItem('rkic_user_name') || '';
 
       function getInitials(name) {
-        var parts = String(name || 'JT').trim().split(/\s+/);
-        return parts.slice(0, 2).map(function (p) { return p.charAt(0).toUpperCase(); }).join('') || 'JT';
+        var parts = String(name || 'RK').trim().split(/\s+/);
+        return parts.slice(0, 2).map(function (p) { return p.charAt(0).toUpperCase(); }).join('') || 'RK';
       }
 
       function loadProfiles() {

@@ -146,18 +146,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </a>
 
         <div class="flex items-center gap-gutter-sm">
-          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-secondary">DECEMBER 2026</span>
-          <button id="role-toggle-btn" type="button" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm uppercase tracking-wide transition-colors" title="Switch between Admin and Athlete view">
-            <span class="material-symbols-outlined text-label-md" aria-hidden="true">admin_panel_settings</span>
-            <span id="role-toggle-label">Admin</span>
-          </button>
+          <span id="tp-month-label" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-secondary">DECEMBER 2026</span>
         </div>
       </header>
 
       <!-- Page Title -->
       <section aria-label="Training Plans Title" class="flex flex-col items-start gap-gutter-xs">
         <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile uppercase italic text-on-surface tracking-wide">TRAINING PLANS</h1>
-        <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-secondary">MESO-CYCLE 04 • PEAK SPEED</p>
       </section>
 
       <!-- Section Ribbon: MONTHLY PLAN -->
@@ -173,19 +168,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex items-center gap-gutter-md">
           <!-- Donut Ring Chart -->
           <div class="relative shrink-0 w-32 h-32 flex items-center justify-center">
-            <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120" role="img" aria-label="26 monthly sessions: 10 Inline, 7 Bike, 5 Gym, 4 Recovery">
+            <svg id="tp-donut-svg" class="w-full h-full -rotate-90" viewBox="0 0 120 120" role="img" aria-label="0 monthly sessions">
               <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="12" class="text-surface-container-highest"></circle>
-              <!-- Inline (Blue): 10/26 (39%) -->
-              <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-dasharray="99 289" stroke-dashoffset="0" class="text-secondary-container"></circle>
-              <!-- Bike (Green): 7/26 (27%) -->
-              <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-dasharray="69 289" stroke-dashoffset="-107" class="text-discipline-green"></circle>
-              <!-- Gym (Red): 5/26 (19%) -->
-              <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-dasharray="49 289" stroke-dashoffset="-184" class="text-discipline-red"></circle>
-              <!-- Recovery (Gold): 4/26 (15%) -->
-              <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-dasharray="40 289" stroke-dashoffset="-241" class="text-discipline-gold"></circle>
+              <circle id="tp-ring-inline" cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 289" stroke-dashoffset="0" class="text-secondary-container"></circle>
+              <circle id="tp-ring-bike" cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 289" stroke-dashoffset="0" class="text-discipline-green"></circle>
+              <circle id="tp-ring-gym" cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 289" stroke-dashoffset="0" class="text-discipline-red"></circle>
+              <circle id="tp-ring-recovery" cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 289" stroke-dashoffset="0" class="text-discipline-gold"></circle>
             </svg>
             <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span data-design-text-token="headline-lg" class="font-display text-headline-lg tabular-nums text-on-surface leading-none">26</span>
+              <span id="tp-total-sessions" data-design-text-token="headline-lg" class="font-display text-headline-lg tabular-nums text-on-surface leading-none">0</span>
               <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary tracking-wide">Sessions</span>
             </div>
           </div>
@@ -197,7 +188,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="w-2.5 h-2.5 rounded-full bg-secondary-container" aria-hidden="true"></span>
                 <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Inline</span>
               </div>
-              <span data-design-text-token="label-md" class="font-mono text-label-md tabular-nums text-secondary">10 • 39%</span>
+              <span id="tp-stat-inline" data-design-text-token="label-md" class="font-mono text-label-md tabular-nums text-secondary">0 • 0%</span>
             </div>
 
             <div class="flex items-center justify-between py-0.5 border-b border-outline-variant/60">
@@ -205,7 +196,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="w-2.5 h-2.5 rounded-full bg-discipline-green" aria-hidden="true"></span>
                 <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Bike</span>
               </div>
-              <span data-design-text-token="label-md" class="font-mono text-label-md tabular-nums text-discipline-green">7 • 27%</span>
+              <span id="tp-stat-bike" data-design-text-token="label-md" class="font-mono text-label-md tabular-nums text-discipline-green">0 • 0%</span>
             </div>
 
             <div class="flex items-center justify-between py-0.5 border-b border-outline-variant/60">
@@ -213,7 +204,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="w-2.5 h-2.5 rounded-full bg-discipline-red" aria-hidden="true"></span>
                 <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Gym</span>
               </div>
-              <span data-design-text-token="label-md" class="font-mono text-label-md tabular-nums text-discipline-red-text">5 • 19%</span>
+              <span id="tp-stat-gym" data-design-text-token="label-md" class="font-mono text-label-md tabular-nums text-discipline-red-text">0 • 0%</span>
             </div>
 
             <div class="flex items-center justify-between py-0.5">
@@ -221,7 +212,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="w-2.5 h-2.5 rounded-full bg-discipline-gold" aria-hidden="true"></span>
                 <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Recovery</span>
               </div>
-              <span data-design-text-token="label-md" class="font-mono text-label-md tabular-nums text-discipline-gold">4 • 15%</span>
+              <span id="tp-stat-recovery" data-design-text-token="label-md" class="font-mono text-label-md tabular-nums text-discipline-gold">0 • 0%</span>
             </div>
           </div>
         </div>
@@ -348,112 +339,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </form>
 
       <!-- Daily Cards (Dark surface with subtle left discipline accent) -->
-      <section id="daily-sessions-list" aria-label="Daily Training Cards" class="flex flex-col gap-gutter-sm">
-        <!-- Day 1: Inline -->
-        <article data-discipline="inline" class="session-card rounded-md bg-surface-container border border-outline-variant border-l-4 border-l-secondary-container p-gutter-md flex flex-col gap-gutter-xs">
-          <div class="flex items-center justify-between gap-gutter-sm">
-            <span data-design-text-token="label-md" class="font-mono text-label-md uppercase tabular-nums text-on-surface-variant">MON • 01 DEC • 16:30</span>
-            <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-secondary-container/15 border border-secondary-container/40 text-secondary">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Inline</span>
-            </span>
-          </div>
-          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Technical Cornering &amp; Starts</h2>
-          <div class="flex items-center gap-1 text-on-surface-variant pt-0.5">
-            <span class="material-symbols-outlined text-label-md text-secondary" aria-hidden="true">location_on</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">RKIC Arena, Košice</span>
-          </div>
-        </article>
-
-        <!-- Day 2: Bike -->
-        <article data-discipline="bike" class="session-card rounded-md bg-surface-container border border-outline-variant border-l-4 border-l-discipline-green p-gutter-md flex flex-col gap-gutter-xs">
-          <div class="flex items-center justify-between gap-gutter-sm">
-            <span data-design-text-token="label-md" class="font-mono text-label-md uppercase tabular-nums text-on-surface-variant">TUE • 02 DEC • 07:00</span>
-            <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-discipline-green/15 border border-discipline-green/40 text-discipline-green">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Bike</span>
-            </span>
-          </div>
-          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Aerobic Base Cadence Ride</h2>
-          <div class="flex items-center gap-1 text-on-surface-variant pt-0.5">
-            <span class="material-symbols-outlined text-label-md text-discipline-green" aria-hidden="true">location_on</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Morning • Čermeľ Valley</span>
-          </div>
-        </article>
-
-        <!-- Day 3: Gym -->
-        <article data-discipline="gym" class="session-card rounded-md bg-surface-container border border-outline-variant border-l-4 border-l-discipline-red p-gutter-md flex flex-col gap-gutter-xs">
-          <div class="flex items-center justify-between gap-gutter-sm">
-            <span data-design-text-token="label-md" class="font-mono text-label-md uppercase tabular-nums text-on-surface-variant">WED • 03 DEC • 17:30</span>
-            <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-discipline-red/15 border border-discipline-red/40 text-discipline-red-text">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Gym</span>
-            </span>
-          </div>
-          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Explosive Power &amp; Core</h2>
-          <div class="flex items-center gap-1 text-on-surface-variant pt-0.5">
-            <span class="material-symbols-outlined text-label-md text-discipline-red-text" aria-hidden="true">location_on</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Individual • Home</span>
-          </div>
-        </article>
-
-        <!-- Day 4: Inline -->
-        <article data-discipline="inline" class="session-card rounded-md bg-surface-container border border-outline-variant border-l-4 border-l-secondary-container p-gutter-md flex flex-col gap-gutter-xs">
-          <div class="flex items-center justify-between gap-gutter-sm">
-            <span data-design-text-token="label-md" class="font-mono text-label-md uppercase tabular-nums text-on-surface-variant">THU • 04 DEC • 16:30</span>
-            <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-secondary-container/15 border border-secondary-container/40 text-secondary">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Inline</span>
-            </span>
-          </div>
-          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">500m &amp; 1000m Tempo Intervals</h2>
-          <div class="flex items-center gap-1 text-on-surface-variant pt-0.5">
-            <span class="material-symbols-outlined text-label-md text-secondary" aria-hidden="true">location_on</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">RKIC Arena, Košice</span>
-          </div>
-        </article>
-
-        <!-- Day 5: Bike -->
-        <article data-discipline="bike" class="session-card rounded-md bg-surface-container border border-outline-variant border-l-4 border-l-discipline-green p-gutter-md flex flex-col gap-gutter-xs">
-          <div class="flex items-center justify-between gap-gutter-sm">
-            <span data-design-text-token="label-md" class="font-mono text-label-md uppercase tabular-nums text-on-surface-variant">FRI • 05 DEC • 15:30</span>
-            <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-discipline-green/15 border border-discipline-green/40 text-discipline-green">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Bike</span>
-            </span>
-          </div>
-          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Threshold Climb Intervals</h2>
-          <div class="flex items-center gap-1 text-on-surface-variant pt-0.5">
-            <span class="material-symbols-outlined text-label-md text-discipline-green" aria-hidden="true">location_on</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Košice Road Loop</span>
-          </div>
-        </article>
-
-        <!-- Day 6: Gym -->
-        <article data-discipline="gym" class="session-card rounded-md bg-surface-container border border-outline-variant border-l-4 border-l-discipline-red p-gutter-md flex flex-col gap-gutter-xs">
-          <div class="flex items-center justify-between gap-gutter-sm">
-            <span data-design-text-token="label-md" class="font-mono text-label-md uppercase tabular-nums text-on-surface-variant">SAT • 06 DEC • 09:30</span>
-            <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-discipline-red/15 border border-discipline-red/40 text-discipline-red-text">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Gym</span>
-            </span>
-          </div>
-          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Single-Leg Stability &amp; Mobility</h2>
-          <div class="flex items-center gap-1 text-on-surface-variant pt-0.5">
-            <span class="material-symbols-outlined text-label-md text-discipline-red-text" aria-hidden="true">location_on</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">RKIC Gym, Košice</span>
-          </div>
-        </article>
-
-        <!-- Day 7: Recovery -->
-        <article data-discipline="recovery" class="session-card rounded-md bg-surface-container border border-outline-variant border-l-4 border-l-discipline-gold p-gutter-md flex flex-col gap-gutter-xs">
-          <div class="flex items-center justify-between gap-gutter-sm">
-            <span data-design-text-token="label-md" class="font-mono text-label-md uppercase tabular-nums text-on-surface-variant">SUN • 07 DEC • 18:00</span>
-            <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-discipline-gold/15 border border-discipline-gold/40 text-discipline-gold">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Recovery</span>
-            </span>
-          </div>
-          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Active Recovery &amp; Mobility</h2>
-          <div class="flex items-center gap-1 text-on-surface-variant pt-0.5">
-            <span class="material-symbols-outlined text-label-md text-discipline-gold" aria-hidden="true">location_on</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Individual • Home</span>
-          </div>
-        </article>
-      </section>
+      <section id="daily-sessions-list" aria-label="Daily Training Cards" class="flex flex-col gap-gutter-sm"></section>
 
       <!-- Section Ribbon: INDIVIDUAL TRAINING -->
       <div class="relative flex items-center">
@@ -468,14 +354,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0">
             <span class="material-symbols-outlined text-title-lg text-secondary shrink-0" aria-hidden="true">person</span>
-            <span id="indiv-athlete-label" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface truncate">Jolka Test</span>
+            <span id="indiv-athlete-label" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface truncate">Athlete</span>
           </div>
           <select id="indiv-athlete-select" data-admin-only aria-label="Select athlete for individual training" class="rounded-sm bg-surface-container-low border border-outline-variant px-2 py-1 text-label-md font-label text-on-surface focus:border-secondary-container focus:ring-0">
-            <option value="Jolka Test">Jolka Test</option>
-            <option value="Marek Kováč">Marek Kováč</option>
-            <option value="Laura Horváthová">Laura Horváthová</option>
-            <option value="Tomáš Bielik">Tomáš Bielik</option>
-            <option value="Nina Szabóová">Nina Szabóová</option>
+            <option value>Select athlete...</option>
           </select>
         </div>
 
@@ -537,6 +419,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <input id="indiv-video-url" type="url" placeholder="Or paste video link (YouTube / MP4)..." aria-label="Video URL" class="w-full rounded-sm bg-surface-container border border-outline-variant px-2 py-1 text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">
           </div>
 
+          <!-- Assign to Multiple Athletes -->
+          <div id="indiv-multi-athletes-wrap" class="flex flex-col gap-1.5 rounded-sm bg-surface-container-low border border-outline-variant/80 p-2">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary flex items-center gap-1">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">group</span>
+                Save For Athletes
+              </span>
+              <button id="indiv-select-all-btn" type="button" class="px-2 py-0.5 rounded-sm bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-sm uppercase hover:text-on-surface transition-colors">All</button>
+            </div>
+            <div id="indiv-multi-athletes" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
           <div class="flex items-center justify-between gap-2 pt-1">
             <span id="indiv-save-status" data-design-text-token="label-sm" class="font-label text-label-sm text-discipline-green" aria-live="polite"></span>
             <button id="indiv-save-btn" type="button" class="inline-flex items-center gap-1 px-gutter-md py-1.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-md uppercase tracking-wide hover:brightness-110 transition-all">
@@ -550,7 +444,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Club Footer -->
     <footer class="relative flex flex-col items-center pt-gutter-lg">
-      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">RKIC ACADEMY • KOŠICE</p>
+      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">RKIC ACADEMY • KOŠICE • 2027</p>
     </footer>
   </div>
 
@@ -597,13 +491,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       function syncRoleUI() {
         localStorage.setItem('rkic_role', isAdmin ? 'admin' : 'athlete');
-        roleToggleLabel.textContent = isAdmin ? 'Admin' : 'Athlete';
+        if (roleToggleLabel) roleToggleLabel.textContent = isAdmin ? 'Admin' : 'Athlete';
         if (isAdmin) {
-          roleToggleBtn.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
-          roleToggleBtn.classList.add('bg-primary-container', 'text-on-primary-container');
+          if (roleToggleBtn) {
+            roleToggleBtn.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+            roleToggleBtn.classList.add('bg-primary-container', 'text-on-primary-container');
+          }
         } else {
-          roleToggleBtn.classList.remove('bg-primary-container', 'text-on-primary-container');
-          roleToggleBtn.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+          if (roleToggleBtn) {
+            roleToggleBtn.classList.remove('bg-primary-container', 'text-on-primary-container');
+            roleToggleBtn.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+          }
           addForm.hidden = true;
         }
         document.querySelectorAll('[data-admin-only]').forEach(function (el) {
@@ -697,10 +595,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         attachCardBehaviors(card, sessionSlugs[idx] || 'mon-01-dec');
       });
 
-      roleToggleBtn.addEventListener('click', function () {
-        isAdmin = !isAdmin;
-        syncRoleUI();
-      });
+      if (roleToggleBtn) {
+        roleToggleBtn.addEventListener('click', function () {
+          isAdmin = !isAdmin;
+          syncRoleUI();
+        });
+      }
 
       openAddBtn.addEventListener('click', function () {
         addForm.hidden = !addForm.hidden;
@@ -719,33 +619,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         var titleVal = (document.getElementById('new-session-title').value || '').trim();
         if (!dateVal || !titleVal) return;
 
-        var st = styleMap[discVal];
-        var slug = dateVal.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-        var article = document.createElement('article');
-        article.setAttribute('data-discipline', discVal);
-        article.className = 'session-card rounded-md bg-gradient-to-r ' + st.card + ' border p-gutter-md flex flex-col gap-gutter-xs';
-        article.innerHTML =
-          '<div class="flex items-center justify-between gap-gutter-sm">' +
-            '<span data-design-text-token="label-md" class="font-mono text-label-md uppercase tabular-nums ' + st.date + '"></span>' +
-            '<span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full border ' + st.badge + '">' +
-              '<span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">' + st.label + '</span>' +
-            '</span>' +
-          '</div>' +
-          '<h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface"></h2>' +
-          '<div class="flex items-center gap-1 text-on-surface-variant pt-0.5">' +
-            '<span class="material-symbols-outlined text-label-md ' + st.date + '" aria-hidden="true">location_on</span>' +
-            '<span data-design-text-token="label-sm" class="session-loc font-label text-label-sm text-on-surface-variant"></span>' +
-          '</div>';
-
-        article.querySelector('span[data-design-text-token="label-md"]').textContent = timeVal ? (dateVal + ' • ' + timeVal) : dateVal;
-        article.querySelector('h2').textContent = titleVal;
-        article.querySelector('.session-loc').textContent = locVal || 'RKIC Arena, Košice';
-
-        attachCardBehaviors(article, slug);
-        sessionsList.prepend(article);
+        var newSession = {
+          disc: discVal,
+          date: timeVal ? (dateVal + ' • ' + timeVal) : dateVal,
+          title: titleVal,
+          loc: locVal || 'RKIC Arena, Košice'
+        };
+        if (!Array.isArray(weekSessionsData[selectedWeekId])) {
+          weekSessionsData[selectedWeekId] = [];
+        }
+        weekSessionsData[selectedWeekId].unshift(newSession);
+        saveWeekSessions();
+        renderWeekSessions(selectedWeekId);
         addForm.reset();
         addForm.hidden = true;
-        applyFilter();
       });
 
       var monthWeeksEl = document.getElementById('month-weeks-overview');
@@ -760,10 +647,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         rest:     { cls: 'bg-surface-container-low border-outline-variant/40 text-on-surface-variant', tag: '—' }
       };
       var defaultMonthWeeks = [
-        { id: 'W1', focus: 'Base & Technique', active: true,  days: ['inline', 'bike', 'gym', 'inline', 'bike', 'gym', 'recovery'] },
-        { id: 'W2', focus: 'Speed Endurance',  active: false, days: ['inline', 'bike', 'gym', 'inline', 'recovery', 'inline', 'rest'] },
-        { id: 'W3', focus: 'Peak Intensity',   active: false, days: ['inline', 'gym', 'inline', 'bike', 'inline', 'gym', 'recovery'] },
-        { id: 'W4', focus: 'Taper & Race',     active: false, days: ['inline', 'bike', 'inline', 'recovery', 'rest', 'race', 'race'] }
+        { id: 'W1', focus: 'Week 1', active: true,  days: ['rest', 'rest', 'rest', 'rest', 'rest', 'rest', 'rest'] },
+        { id: 'W2', focus: 'Week 2', active: false, days: ['rest', 'rest', 'rest', 'rest', 'rest', 'rest', 'rest'] },
+        { id: 'W3', focus: 'Week 3', active: false, days: ['rest', 'rest', 'rest', 'rest', 'rest', 'rest', 'rest'] },
+        { id: 'W4', focus: 'Week 4', active: false, days: ['rest', 'rest', 'rest', 'rest', 'rest', 'rest', 'rest'] }
       ];
       var monthWeeks = defaultMonthWeeks;
       try {
@@ -771,14 +658,62 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (savedWeeks) monthWeeks = JSON.parse(savedWeeks);
       } catch (e) {}
 
+      function getWeekMonday(baseDate) {
+        var d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
+        var day = d.getDay();
+        var diff = day === 0 ? -6 : 1 - day;
+        d.setDate(d.getDate() + diff);
+        return d;
+      }
+
+      function getFirstMondayOfMonth(year, month) {
+        var d = new Date(year, month, 1);
+        var day = d.getDay();
+        var offset = day === 1 ? 0 : (day === 0 ? 1 : 8 - day);
+        d.setDate(1 + offset);
+        return d;
+      }
+
+      function getMonthCalendarState() {
+        var currentMonday = getWeekMonday(new Date());
+        var firstMonday = getFirstMondayOfMonth(currentMonday.getFullYear(), currentMonday.getMonth());
+        var diffDays = Math.round((currentMonday.getTime() - firstMonday.getTime()) / 86400000);
+        var activeIdx = Math.max(0, Math.min(3, Math.floor(diffDays / 7)));
+        return {
+          currentMonday: currentMonday,
+          firstMonday: firstMonday,
+          activeIdx: activeIdx
+        };
+      }
+
+      function fmtDM(d) {
+        var dd = d.getDate() < 10 ? '0' + d.getDate() : String(d.getDate());
+        var mm = (d.getMonth() + 1) < 10 ? '0' + (d.getMonth() + 1) : String(d.getMonth() + 1);
+        return dd + '.' + mm;
+      }
+
+      var monthLabelEl = document.getElementById('tp-month-label');
+      if (monthLabelEl) {
+        var calInit = getMonthCalendarState();
+        monthLabelEl.textContent = calInit.currentMonday.toLocaleString('en-US', { month: 'long', year: 'numeric' }).toUpperCase();
+      }
+
       function renderMonthOverview() {
         if (!monthWeeksEl) return;
         monthWeeksEl.innerHTML = '';
+        var calState = getMonthCalendarState();
+        var baseMonday = calState.firstMonday;
+        var activeIdx = calState.activeIdx;
+
         monthWeeks.forEach(function (wk, wIdx) {
+          var isWkActive = (wIdx === activeIdx);
           var count = wk.days.filter(function (d) { return d !== 'rest'; }).length;
+          var wkStart = new Date(baseMonday.getFullYear(), baseMonday.getMonth(), baseMonday.getDate() + wIdx * 7);
+          var wkEnd = new Date(wkStart.getFullYear(), wkStart.getMonth(), wkStart.getDate() + 6);
+
           var card = document.createElement('div');
           card.className = 'rounded-md border p-gutter-sm flex flex-col gap-2 ' +
-            (wk.active
+            (isWkActive
               ? 'bg-surface-container border-secondary-container/70'
               : 'bg-surface-container-low border-outline-variant');
 
@@ -790,11 +725,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           var wkBadge = document.createElement('span');
           wkBadge.className = 'px-2 py-0.5 rounded-full font-mono text-label-sm uppercase shrink-0 ' +
-            (wk.active ? 'bg-primary-container text-on-primary-container' : 'bg-surface-container-high text-on-surface-variant');
+            (isWkActive ? 'bg-primary-container text-on-primary-container' : 'bg-surface-container-high text-on-surface-variant');
           wkBadge.textContent = wk.id;
           left.appendChild(wkBadge);
 
-          if (wk.active) {
+          var rangeEl = document.createElement('span');
+          rangeEl.className = 'font-mono text-label-sm text-on-surface-variant tabular-nums shrink-0';
+          rangeEl.textContent = fmtDM(wkStart) + ' – ' + fmtDM(wkEnd);
+          left.appendChild(rangeEl);
+
+          if (isWkActive) {
             var activeTag = document.createElement('span');
             activeTag.className = 'font-mono text-label-sm uppercase text-discipline-green shrink-0';
             activeTag.textContent = '• Active';
@@ -814,13 +754,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           wk.days.forEach(function (disc, dIdx) {
             var info = discChipMap[disc] || discChipMap.rest;
+            var dayDate = new Date(wkStart.getFullYear(), wkStart.getMonth(), wkStart.getDate() + dIdx);
             var btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'rounded-sm border py-1 flex flex-col items-center justify-center leading-tight transition-transform ' +
               info.cls + (isAdmin ? ' cursor-pointer hover:brightness-110 active:scale-95' : ' cursor-default');
-            btn.setAttribute('aria-label', wk.id + ' ' + dayNames[dIdx] + ': ' + disc);
+            btn.setAttribute('aria-label', wk.id + ' ' + fmtDM(dayDate) + ': ' + disc);
             btn.innerHTML =
-              '<span class="font-mono text-label-sm text-on-surface">' + dayNames[dIdx] + '</span>' +
+              '<span class="font-mono text-label-sm text-on-surface tabular-nums">' + dayNames[dIdx] + ' <span class="text-on-surface-variant">' + dayDate.getDate() + '</span></span>' +
               '<span class="font-label text-label-sm uppercase">' + info.tag + '</span>';
 
             if (isAdmin) {
@@ -837,14 +778,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           card.appendChild(grid);
           monthWeeksEl.appendChild(card);
         });
+        if (typeof renderMonthlyPlanSummary === 'function') renderMonthlyPlanSummary();
       }
 
       var thisWeekTitleEl = document.getElementById('this-week-title');
       var weekSwitchBtns = document.querySelectorAll('.week-switch-btn');
 
       function getAutoActiveWeekId() {
-        var baseIdx = monthWeeks.findIndex(function (w) { return w.active; });
-        if (baseIdx < 0) baseIdx = 0;
+        var baseIdx = getMonthCalendarState().activeIdx;
         var now = new Date();
         // Sunday evening (20:00+) automatically rolls over to the next week so athletes see Monday's plan
         if (now.getDay() === 0 && now.getHours() >= 20) {
@@ -853,44 +794,73 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return monthWeeks[baseIdx].id;
       }
 
-      var weekSessionsData = {
-        W1: null, // Uses initial DOM cards as W1 default
-        W2: [
-          { disc: 'inline', date: 'MON • 08 DEC • 16:30', title: 'Speed Endurance 300m Repeats', loc: 'RKIC Arena, Košice' },
-          { disc: 'bike', date: 'TUE • 09 DEC • 07:00', title: 'Morning Zone 2 Cadence Ride', loc: 'Morning • Čermeľ Valley' },
-          { disc: 'gym', date: 'WED • 10 DEC • 17:30', title: 'Explosive Squat & Core Power', loc: 'RKIC Gym, Košice' },
-          { disc: 'inline', date: 'THU • 11 DEC • 16:30', title: 'Relay Exchanges & Drafting', loc: 'RKIC Arena, Košice' },
-          { disc: 'recovery', date: 'FRI • 12 DEC • 17:30', title: 'Mobility & Foam Rolling', loc: 'Individual • Home' },
-          { disc: 'inline', date: 'SAT • 13 DEC • 10:00', title: 'Pace Line 20km Simulation', loc: 'Košice Track Loop' }
-        ],
-        W3: [
-          { disc: 'inline', date: 'MON • 15 DEC • 16:30', title: 'Peak Lactate Tolerance 500m', loc: 'RKIC Arena, Košice' },
-          { disc: 'gym', date: 'TUE • 16 DEC • 17:30', title: 'Max Velocity Jumps & Plyo', loc: 'RKIC Gym, Košice' },
-          { disc: 'inline', date: 'WED • 17 DEC • 16:30', title: 'Sprint Starts & Corner Exit', loc: 'RKIC Arena, Košice' },
-          { disc: 'bike', date: 'THU • 18 DEC • 07:00', title: 'Active Aerobic Spin', loc: 'Morning • Home Trainer' },
-          { disc: 'inline', date: 'FRI • 19 DEC • 16:30', title: '1000m Race Pace Intervals', loc: 'RKIC Arena, Košice' },
-          { disc: 'gym', date: 'SAT • 20 DEC • 09:30', title: 'Core Stability & Mobility', loc: 'RKIC Gym, Košice' },
-          { disc: 'recovery', date: 'SUN • 21 DEC • 18:00', title: 'Recovery Walk & Stretching', loc: 'Individual • Home' }
-        ],
-        W4: [
-          { disc: 'inline', date: 'MON • 22 DEC • 16:30', title: 'Taper Openers & Crisp Starts', loc: 'RKIC Arena, Košice' },
-          { disc: 'bike', date: 'TUE • 23 DEC • 07:00', title: 'Easy Zone 1 Flush Ride', loc: 'Morning • Home Trainer' },
-          { disc: 'inline', date: 'WED • 24 DEC • 15:00', title: 'Pre-Race Gear & Pace Check', loc: 'RKIC Arena, Košice' },
-          { disc: 'recovery', date: 'THU • 25 DEC • 18:00', title: 'Light Mobility & Activation', loc: 'Individual • Home' },
-          { disc: 'race', date: 'SAT • 27 DEC • 09:00', title: 'Winter Cup — 500m & 1000m', loc: 'Košice Indoor Track' },
-          { disc: 'race', date: 'SUN • 28 DEC • 09:30', title: 'Winter Cup — Elimination & Relay', loc: 'Košice Indoor Track' }
-        ]
-      };
+      var weekSessionsData = { W1: [], W2: [], W3: [], W4: [] };
+      try {
+        var savedWeekSessions = localStorage.getItem('rkic_week_sessions');
+        if (savedWeekSessions) {
+          var parsedWeekSessions = JSON.parse(savedWeekSessions);
+          if (parsedWeekSessions && typeof parsedWeekSessions === 'object') {
+            weekSessionsData = Object.assign(weekSessionsData, parsedWeekSessions);
+          }
+        }
+      } catch (e) {}
+      function saveWeekSessions() {
+        try { localStorage.setItem('rkic_week_sessions', JSON.stringify(weekSessionsData)); } catch (e) {}
+      }
 
-      // Snapshot initial W1 DOM cards
-      weekSessionsData.W1 = Array.prototype.map.call(sessionsList.querySelectorAll('.session-card'), function (el) {
-        return {
-          disc: el.getAttribute('data-discipline') || 'inline',
-          date: (el.querySelector('span[data-design-text-token="label-md"]') || {}).textContent || '',
-          title: (el.querySelector('h2') || {}).textContent || '',
-          loc: (el.querySelector('span[data-design-text-token="label-sm"]:not(.font-label.uppercase)') || el.querySelector('.flex.items-center.gap-1 span:last-child') || {}).textContent || ''
-        };
-      });
+      function renderMonthlyPlanSummary() {
+        var counts = { inline: 0, bike: 0, gym: 0, recovery: 0, race: 0 };
+        var sessionTotal = 0;
+        ['W1', 'W2', 'W3', 'W4'].forEach(function (wId) {
+          var list = weekSessionsData[wId] || [];
+          list.forEach(function (s) {
+            if (s && counts.hasOwnProperty(s.disc)) {
+              counts[s.disc] += 1;
+              sessionTotal += 1;
+            }
+          });
+        });
+        if (sessionTotal === 0) {
+          monthWeeks.forEach(function (wk) {
+            (wk.days || []).forEach(function (d) {
+              if (d !== 'rest' && counts.hasOwnProperty(d)) {
+                counts[d] += 1;
+                sessionTotal += 1;
+              }
+            });
+          });
+        }
+
+        var totalEl = document.getElementById('tp-total-sessions');
+        if (totalEl) totalEl.textContent = String(sessionTotal);
+
+        var CIRC = 289;
+        var offset = 0;
+        var ringOrder = [
+          { key: 'inline', ringId: 'tp-ring-inline', statId: 'tp-stat-inline' },
+          { key: 'bike', ringId: 'tp-ring-bike', statId: 'tp-stat-bike' },
+          { key: 'gym', ringId: 'tp-ring-gym', statId: 'tp-stat-gym' },
+          { key: 'recovery', ringId: 'tp-ring-recovery', statId: 'tp-stat-recovery' }
+        ];
+        ringOrder.forEach(function (cfg) {
+          var c = counts[cfg.key] || 0;
+          var pct = sessionTotal > 0 ? Math.round((c / sessionTotal) * 100) : 0;
+          var statEl = document.getElementById(cfg.statId);
+          if (statEl) statEl.textContent = c + ' • ' + pct + '%';
+
+          var ringEl = document.getElementById(cfg.ringId);
+          if (ringEl) {
+            var segLen = sessionTotal > 0 ? Math.max(c > 0 ? 6 : 0, Math.round((c / sessionTotal) * CIRC) - 4) : 0;
+            ringEl.setAttribute('stroke-dasharray', segLen + ' ' + CIRC);
+            ringEl.setAttribute('stroke-dashoffset', String(-offset));
+            if (segLen > 0) offset += segLen + 4;
+          }
+        });
+        var svgEl = document.getElementById('tp-donut-svg');
+        if (svgEl) {
+          svgEl.setAttribute('aria-label', sessionTotal + ' monthly sessions: ' + counts.inline + ' Inline, ' + counts.bike + ' Bike, ' + counts.gym + ' Gym, ' + counts.recovery + ' Recovery');
+        }
+      }
 
       var selectedWeekId = getAutoActiveWeekId();
 
@@ -908,8 +878,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (thisWeekTitleEl) thisWeekTitleEl.textContent = 'THIS WEEK • ' + weekId;
         syncWeekSwitchButtons();
 
-        var items = weekSessionsData[weekId] || weekSessionsData.W1 || [];
+        var items = weekSessionsData[weekId] || [];
         sessionsList.innerHTML = '';
+        if (items.length === 0) {
+          var emptyBox = document.createElement('div');
+          emptyBox.className = 'rounded-md bg-surface-container border border-outline-variant p-gutter-md text-center font-body text-body-md text-on-surface-variant';
+          emptyBox.textContent = 'No training sessions added for ' + weekId + ' yet.';
+          sessionsList.appendChild(emptyBox);
+          renderMonthlyPlanSummary();
+          return;
+        }
         items.forEach(function (item) {
           var st = styleMap[item.disc] || styleMap.inline;
           var slug = item.date.split('•').slice(0, 2).join(' ').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -935,6 +913,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           sessionsList.appendChild(article);
         });
         applyFilter();
+        renderMonthlyPlanSummary();
       }
 
       weekSwitchBtns.forEach(function (btn) {
@@ -945,10 +924,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
 
       renderWeekSessions(selectedWeekId);
+      renderMonthlyPlanSummary();
 
-      roleToggleBtn.addEventListener('click', function () {
-        renderMonthOverview();
-      });
+      if (roleToggleBtn) {
+        roleToggleBtn.addEventListener('click', function () {
+          renderMonthOverview();
+        });
+      }
 
       var indivAthleteSelect = document.getElementById('indiv-athlete-select');
       var indivAthleteLabel = document.getElementById('indiv-athlete-label');
@@ -971,54 +953,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var selectedIndivTrack = 'gymnasium';
       var selectedIndivDay = 'MON';
 
-      var defaultIndivPlans = {
-        'Jolka Test': {
-          gymnasium: {
-            MON: { time: '07:30 School', text: 'Morning core + ankle stability & balance drills', videoTitle: 'Core & Ankle Stability Demo.mp4', videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
-            WED: { time: '07:30 School', text: 'Track starts, low-walk technique & plyometrics', videoTitle: '', videoUrl: '' },
-            FRI: { time: '07:30 School', text: 'Hip mobility, flexibility & coordination', videoTitle: 'Hip Mobility Routine', videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4' }
-          },
-          individual: {
-            TUE: { time: '18:00 Home', text: '20 min foam rolling & upper body band work', videoTitle: '', videoUrl: '' },
-            SUN: { time: '18:00 Home', text: 'Easy 30 min recovery spin (Zone 1)', videoTitle: '', videoUrl: '' }
-          }
-        },
-        'Marek Kováč': {
-          gymnasium: {
-            TUE: { time: '07:30 School', text: '25 min plyometric jumps + explosive starts', videoTitle: 'Plyo Jump Technique', videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4' },
-            THU: { time: '07:30 School', text: 'Strength endurance circuit & core', videoTitle: '', videoUrl: '' }
-          },
-          individual: {
-            SAT: { time: '10:00 Home', text: '20 min stretching & foam rolling', videoTitle: '', videoUrl: '' }
-          }
-        },
-        'Laura Horváthová': {
-          gymnasium: {
-            MON: { time: '07:30 School', text: 'Single-leg balance + glute activation', videoTitle: '', videoUrl: '' },
-            THU: { time: '07:30 School', text: 'Slideboard rhythm & posture drills', videoTitle: '', videoUrl: '' }
-          },
-          individual: {
-            SUN: { time: '11:00 Home', text: '30 min easy Zone 1 walk/spin', videoTitle: '', videoUrl: '' }
-          }
-        },
-        'Tomáš Bielik': {
-          gymnasium: {
-            WED: { time: '07:30 School', text: 'Upper body & core circuit', videoTitle: '', videoUrl: '' }
-          },
-          individual: {
-            SAT: { time: '16:00 Home', text: '15 min hip flexor mobility', videoTitle: '', videoUrl: '' }
-          }
-        },
-        'Nina Szabóová': {
-          gymnasium: {
-            TUE: { time: '07:30 School', text: 'Ankle stability + slideboard drills', videoTitle: '', videoUrl: '' }
-          },
-          individual: {
-            FRI: { time: '17:30 Home', text: '20 min core & stretching', videoTitle: '', videoUrl: '' },
-            SUN: { time: '18:00 Home', text: 'Rest & mobility', videoTitle: '', videoUrl: '' }
-          }
-        }
-      };
+      var defaultIndivPlans = {};
 
       var indivPlans = JSON.parse(JSON.stringify(defaultIndivPlans));
       try {
@@ -1050,7 +985,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function syncIndivEditor() {
-        var who = indivAthleteSelect ? indivAthleteSelect.value : 'Jolka Test';
+        var who = (indivAthleteSelect && indivAthleteSelect.value) || localStorage.getItem('rkic_user_name') || '';
         var athleteMap = getTrackMap(who, selectedIndivTrack);
         var entry = athleteMap[selectedIndivDay] || { time: '', text: '', videoTitle: '', videoUrl: '' };
         if (indivEditingDayBadge) indivEditingDayBadge.textContent = selectedIndivDay;
@@ -1062,9 +997,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function renderIndividualPlan() {
-        var who = indivAthleteSelect ? indivAthleteSelect.value : 'Jolka Test';
+        var who = (indivAthleteSelect && indivAthleteSelect.value) || localStorage.getItem('rkic_user_name') || '';
         var athleteMap = getTrackMap(who, selectedIndivTrack);
-        if (indivAthleteLabel) indivAthleteLabel.textContent = who;
+        if (indivAthleteLabel) indivAthleteLabel.textContent = who || 'Athlete';
         syncIndivTrackTabs();
 
         if (indivDayStrip) {
@@ -1162,8 +1097,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   watchBtn.textContent = playerWrap.hidden ? 'Watch' : 'Hide';
                   if (!playerWrap.hidden && playerWrap.innerHTML === '') {
                     var url = item.videoUrl || '';
-                    if (url.match(/\.(mp4|webm|mov)(\?.*)?$/i) || url.indexOf('blob:') === 0) {
-                      playerWrap.innerHTML = '<video controls playsinline class="w-full max-h-48 bg-surface-container-lowest"><source src="' + url + '"></video>';
+                    var ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i);
+                    var vmMatch = url.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
+                    var igMatch = url.match(/instagram\.com\/(?:reel|p|tv)\/([A-Za-z0-9_-]+)/i);
+                    if (ytMatch) {
+                      playerWrap.innerHTML = '<iframe class="w-full aspect-video" src="https://www.youtube.com/embed/' + ytMatch[1] + '?playsinline=1" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+                    } else if (vmMatch) {
+                      playerWrap.innerHTML = '<iframe class="w-full aspect-video" src="https://player.vimeo.com/video/' + vmMatch[1] + '" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+                    } else if (igMatch) {
+                      playerWrap.innerHTML = '<iframe class="w-full h-96 bg-surface-container-lowest" src="https://www.instagram.com/p/' + igMatch[1] + '/embed/" frameborder="0" scrolling="no" allowtransparency="true" allowfullscreen></iframe>';
+                    } else if (url.indexOf('data:video/') === 0 || url.indexOf('blob:') === 0 || /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(url)) {
+                      playerWrap.innerHTML = '<video controls playsinline class="w-full max-h-48 bg-surface-container-lowest" src="' + url + '"></video>';
                     } else if (url) {
                       playerWrap.innerHTML = '<div class="p-2 flex items-center justify-between gap-2"><span class="font-body text-body-md text-on-surface-variant truncate">' + url + '</span><a href="' + url + '" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm uppercase shrink-0">Open</a></div>';
                     } else {
@@ -1196,8 +1140,103 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           syncIndivEditor();
         });
       }
+      var indivMultiEl = document.getElementById('indiv-multi-athletes');
+      var indivSelectAllBtn = document.getElementById('indiv-select-all-btn');
+      var indivTargetAthletes = [];
+
+      function getAllIndivAthleteNames() {
+        var names = [];
+        try {
+          var rawRoster = localStorage.getItem('rkic_athletes_roster');
+          if (rawRoster) {
+            var roster = JSON.parse(rawRoster);
+            if (Array.isArray(roster)) {
+              roster.forEach(function (a) {
+                if (a && a.name && a.status !== 'pending' && names.indexOf(a.name) === -1) {
+                  names.push(a.name);
+                }
+              });
+            }
+          }
+        } catch (e) {}
+        if (names.length === 0 && indivAthleteSelect) {
+          Array.prototype.forEach.call(indivAthleteSelect.options, function (opt) {
+            if (opt.value && names.indexOf(opt.value) === -1) names.push(opt.value);
+          });
+        }
+        return names;
+      }
+
+      function syncAthleteSelectOptions() {
+        if (!indivAthleteSelect) return;
+        var names = getAllIndivAthleteNames();
+        var currentVal = indivAthleteSelect.value;
+        indivAthleteSelect.innerHTML = '';
+        names.forEach(function (n) {
+          var opt = document.createElement('option');
+          opt.value = n;
+          opt.textContent = n;
+          indivAthleteSelect.appendChild(opt);
+        });
+        if (names.indexOf(currentVal) !== -1) {
+          indivAthleteSelect.value = currentVal;
+        } else if (names.length > 0) {
+          indivAthleteSelect.value = names[0];
+        }
+        if (indivTargetAthletes.length === 0 && indivAthleteSelect.value) {
+          indivTargetAthletes = [indivAthleteSelect.value];
+        }
+      }
+
+      function renderIndivMultiChips() {
+        if (!indivMultiEl) return;
+        var names = getAllIndivAthleteNames();
+        indivMultiEl.innerHTML = '';
+        names.forEach(function (name) {
+          var selected = indivTargetAthletes.indexOf(name) !== -1;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'px-2 py-1 rounded-full border font-label text-label-sm transition-colors inline-flex items-center gap-1 ' +
+            (selected
+              ? 'bg-primary-container border-primary-container text-on-primary-container'
+              : 'bg-surface-container border-outline-variant text-on-surface-variant hover:text-on-surface');
+          btn.innerHTML = (selected ? '<span class="material-symbols-outlined text-label-sm" aria-hidden="true">check</span>' : '') +
+            '<span></span>';
+          btn.querySelector('span:last-child').textContent = name;
+          btn.addEventListener('click', function () {
+            var idx = indivTargetAthletes.indexOf(name);
+            if (idx === -1) {
+              indivTargetAthletes.push(name);
+            } else if (indivTargetAthletes.length > 1) {
+              indivTargetAthletes.splice(idx, 1);
+            }
+            renderIndivMultiChips();
+          });
+          indivMultiEl.appendChild(btn);
+        });
+      }
+
+      if (indivSelectAllBtn) {
+        indivSelectAllBtn.addEventListener('click', function () {
+          var names = getAllIndivAthleteNames();
+          if (indivTargetAthletes.length === names.length) {
+            indivTargetAthletes = indivAthleteSelect && indivAthleteSelect.value ? [indivAthleteSelect.value] : (names[0] ? [names[0]] : []);
+          } else {
+            indivTargetAthletes = names.slice();
+          }
+          renderIndivMultiChips();
+        });
+      }
+
+      syncAthleteSelectOptions();
+      renderIndivMultiChips();
+
       if (indivAthleteSelect) {
         indivAthleteSelect.addEventListener('change', function () {
+          if (indivAthleteSelect.value && indivTargetAthletes.indexOf(indivAthleteSelect.value) === -1) {
+            indivTargetAthletes = [indivAthleteSelect.value];
+            renderIndivMultiChips();
+          }
           renderIndividualPlan();
           syncIndivEditor();
         });
@@ -1213,37 +1252,52 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         indivVideoFile.addEventListener('change', function () {
           var file = indivVideoFile.files && indivVideoFile.files[0];
           if (!file) return;
+          if (file.size > 4 * 1024 * 1024) {
+            alert('Video súbor je príliš veľký na priame uloženie (max 4 MB). Nahraj ho na YouTube (Nezaradené) alebo Google Drive a vlož odkaz.');
+            indivVideoFile.value = '';
+            return;
+          }
           if (indivVideoTitle && !indivVideoTitle.value.trim()) {
             indivVideoTitle.value = file.name;
           }
-          if (indivVideoUrl) {
-            indivVideoUrl.value = URL.createObjectURL(file);
-          }
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            if (indivVideoUrl) {
+              indivVideoUrl.value = ev.target.result;
+            }
+          };
+          reader.readAsDataURL(file);
         });
       }
       if (indivSaveBtn) {
         indivSaveBtn.addEventListener('click', function () {
-          var who = indivAthleteSelect ? indivAthleteSelect.value : 'Jolka Test';
-          var trackMap = getTrackMap(who, selectedIndivTrack);
+          var targets = indivTargetAthletes.length
+            ? indivTargetAthletes.slice()
+            : [indivAthleteSelect && indivAthleteSelect.value ? indivAthleteSelect.value : (localStorage.getItem('rkic_user_name') || '')].filter(Boolean);
           var textVal = (indivPlanInput.value || '').trim();
           var timeVal = (indivTimeInput.value || '').trim();
           var vTitle = (indivVideoTitle.value || '').trim();
           var vUrl = (indivVideoUrl.value || '').trim();
 
-          if (!textVal) {
-            delete trackMap[selectedIndivDay];
-          } else {
-            trackMap[selectedIndivDay] = {
-              time: timeVal,
-              text: textVal,
-              videoTitle: vTitle,
-              videoUrl: vUrl
-            };
-          }
+          targets.forEach(function (who) {
+            var trackMap = getTrackMap(who, selectedIndivTrack);
+            if (!textVal) {
+              delete trackMap[selectedIndivDay];
+            } else {
+              trackMap[selectedIndivDay] = {
+                time: timeVal,
+                text: textVal,
+                videoTitle: vTitle,
+                videoUrl: vUrl
+              };
+            }
+          });
           try { localStorage.setItem('rkic_individual_days_v3', JSON.stringify(indivPlans)); } catch (e) {}
           renderIndividualPlan();
           if (indivSaveStatus) {
-            indivSaveStatus.textContent = 'Saved ' + selectedIndivDay + ' for ' + who;
+            indivSaveStatus.textContent = targets.length === 1
+              ? ('Saved ' + selectedIndivDay + ' for ' + targets[0])
+              : ('Saved ' + selectedIndivDay + ' for ' + targets.length + ' athletes');
             setTimeout(function () { indivSaveStatus.textContent = ''; }, 2500);
           }
         });

@@ -204,47 +204,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Attached Videos & Add Video Controls -->
       <section aria-label="Training Videos" class="flex flex-col gap-gutter-sm">
-        <div id="video-list" class="flex flex-col gap-gutter-sm">
-          <!-- Video 1 -->
-          <article class="video-card rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
-            <div class="relative w-full aspect-video bg-surface-container-lowest flex items-center justify-center">
-              <div class="absolute inset-0 bg-gradient-to-br from-primary-container/30 via-surface-container-lowest to-surface-container-low"></div>
-              <button type="button" class="play-video-btn relative z-10 w-14 h-14 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shadow-lg hover:scale-105 transition-transform" aria-label="Play Track Start Explosion — Drill Demo">
-                <span class="material-symbols-outlined text-display-lg-mobile" aria-hidden="true">play_arrow</span>
-              </button>
-              <span data-design-text-token="label-sm" class="absolute bottom-2 right-2 px-gutter-xs py-0.5 rounded-sm bg-surface-dim/90 font-mono text-label-sm tabular-nums text-on-surface">02:14</span>
-            </div>
-            <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
-              <div class="flex flex-col gap-0.5">
-                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Track Start Explosion — Drill Demo</h2>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">First 3 strides &amp; shin angle breakdown</p>
-              </div>
-              <button type="button" class="remove-video-btn p-gutter-xs rounded-sm text-on-surface-variant hover:text-error transition-colors" aria-label="Remove video">
-                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete</span>
-              </button>
-            </div>
-          </article>
-
-          <!-- Video 2 -->
-          <article class="video-card rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
-            <div class="relative w-full aspect-video bg-surface-container-lowest flex items-center justify-center">
-              <div class="absolute inset-0 bg-gradient-to-br from-secondary-container/25 via-surface-container-lowest to-surface-container-low"></div>
-              <button type="button" class="play-video-btn relative z-10 w-14 h-14 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shadow-lg hover:scale-105 transition-transform" aria-label="Play Left-Turn Crossover Technique">
-                <span class="material-symbols-outlined text-display-lg-mobile" aria-hidden="true">play_arrow</span>
-              </button>
-              <span data-design-text-token="label-sm" class="absolute bottom-2 right-2 px-gutter-xs py-0.5 rounded-sm bg-surface-dim/90 font-mono text-label-sm tabular-nums text-on-surface">01:48</span>
-            </div>
-            <div class="p-gutter-md flex items-center justify-between gap-gutter-sm">
-              <div class="flex flex-col gap-0.5">
-                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Left-Turn Crossover Technique</h2>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Apex entry &amp; hip lean slow-motion</p>
-              </div>
-              <button type="button" class="remove-video-btn p-gutter-xs rounded-sm text-on-surface-variant hover:text-error transition-colors" aria-label="Remove video">
-                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete</span>
-              </button>
-            </div>
-          </article>
-        </div>
+        <div id="video-list" class="flex flex-col gap-gutter-sm"></div>
 
         <!-- Add Video Trigger -->
         <button id="toggle-video-form-btn" type="button" class="w-full py-gutter-sm px-gutter-md rounded-md border border-dashed border-secondary-container bg-secondary-container/10 text-secondary font-label text-label-lg uppercase tracking-wide inline-flex items-center justify-center gap-gutter-xs hover:bg-secondary-container/20 transition-colors">
@@ -279,7 +239,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Club Footer -->
     <footer class="relative flex flex-col items-center pt-gutter-lg">
-      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">RKIC ACADEMY • KOŠICE</p>
+      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">RKIC ACADEMY • KOŠICE • 2027</p>
     </footer>
   </div>
 
@@ -422,11 +382,110 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var videoTitleInput = document.getElementById('video-title-input');
       var videoUrlInput = document.getElementById('video-url-input');
       var videoFileInput = document.getElementById('video-file-input');
+      var videosStorageKey = 'rkic_workout_videos_' + sessionId;
+      var attachedVideos = [];
+
+      try {
+        var rawVids = localStorage.getItem(videosStorageKey);
+        if (rawVids) {
+          var parsedVids = JSON.parse(rawVids);
+          if (Array.isArray(parsedVids)) attachedVideos = parsedVids;
+        }
+      } catch (e) {}
+
+      function saveAttachedVideos() {
+        try { localStorage.setItem(videosStorageKey, JSON.stringify(attachedVideos)); } catch (e) {}
+      }
+
+      function extractYouTubeId(url) {
+        if (!url) return '';
+        var m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i);
+        return m ? m[1] : '';
+      }
+
+      function extractVimeoId(url) {
+        if (!url) return '';
+        var m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
+        return m ? m[1] : '';
+      }
+
+      function extractInstagramId(url) {
+        if (!url) return '';
+        var m = url.match(/instagram\.com\/(?:reel|p|tv)\/([A-Za-z0-9_-]+)/i);
+        return m ? m[1] : '';
+      }
+
+      function buildPlayerHtml(url) {
+        var ytId = extractYouTubeId(url);
+        if (ytId) {
+          return '<iframe class="w-full h-full" src="https://www.youtube.com/embed/' + ytId + '?autoplay=1&playsinline=1" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+        }
+        var vmId = extractVimeoId(url);
+        if (vmId) {
+          return '<iframe class="w-full h-full" src="https://player.vimeo.com/video/' + vmId + '?autoplay=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+        }
+        var igId = extractInstagramId(url);
+        if (igId) {
+          return '<iframe class="w-full h-full bg-surface-container-lowest" src="https://www.instagram.com/p/' + igId + '/embed/" frameborder="0" scrolling="no" allowtransparency="true" allowfullscreen></iframe>';
+        }
+        if (url && (url.indexOf('data:video/') === 0 || url.indexOf('blob:') === 0 || /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(url))) {
+          return '<video controls playsinline autoplay class="w-full h-full object-contain bg-surface-container-lowest" src="' + url + '"></video>';
+        }
+        if (url) {
+          return '<div class="p-gutter-md flex flex-col items-center justify-center gap-2 text-center">' +
+            '<span class="font-body text-body-md text-on-surface-variant break-all">' + url + '</span>' +
+            '<a href="' + url + '" target="_blank" rel="noopener noreferrer" class="px-gutter-md py-gutter-xs rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-md uppercase">Open Video</a>' +
+          '</div>';
+        }
+        return '<span class="font-body text-body-md text-on-surface-variant">No video source provided.</span>';
+      }
+
+      function renderAttachedVideos() {
+        if (!videoList) return;
+        videoList.innerHTML = '';
+        if (attachedVideos.length === 0) {
+          var emptyMsg = document.createElement('p');
+          emptyMsg.className = 'font-body text-body-md text-on-surface-variant py-2 text-center';
+          emptyMsg.textContent = 'No training videos attached yet.';
+          videoList.appendChild(emptyMsg);
+          return;
+        }
+        attachedVideos.forEach(function (vid, idx) {
+          var article = document.createElement('article');
+          article.className = 'video-card rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col';
+          var isDirectFile = vid.url && (vid.url.indexOf('data:video/') === 0 || vid.url.indexOf('blob:') === 0 || /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(vid.url));
+          article.innerHTML =
+            '<div class="video-stage relative w-full aspect-video bg-surface-container-lowest flex items-center justify-center">' +
+              (isDirectFile
+                ? '<video controls playsinline preload="metadata" class="w-full h-full object-contain bg-surface-container-lowest" src="' + vid.url + '"></video>'
+                : '<div class="absolute inset-0 bg-gradient-to-br from-primary-container/30 via-surface-container-lowest to-surface-container-low"></div>' +
+                  '<button type="button" data-vid-idx="' + idx + '" class="play-video-btn relative z-10 w-14 h-14 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shadow-lg hover:scale-105 transition-transform" aria-label="Play video">' +
+                    '<span class="material-symbols-outlined text-display-lg-mobile" aria-hidden="true">play_arrow</span>' +
+                  '</button>'
+              ) +
+            '</div>' +
+            '<div class="p-gutter-md flex items-center justify-between gap-gutter-sm">' +
+              '<div class="flex flex-col gap-0.5 min-w-0">' +
+                '<h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface truncate"></h2>' +
+                '<p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant break-all"></p>' +
+              '</div>' +
+              (isAdmin
+                ? '<button type="button" data-remove-idx="' + idx + '" class="remove-video-btn p-gutter-xs rounded-sm text-on-surface-variant hover:text-error transition-colors shrink-0" aria-label="Remove video">' +
+                    '<span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete</span>' +
+                  '</button>'
+                : '') +
+            '</div>';
+          article.querySelector('h2').textContent = vid.title || 'Attached Training Video';
+          article.querySelector('p').textContent = vid.subtitle || 'Coach reference clip';
+          videoList.appendChild(article);
+        });
+      }
 
       if (!isAdmin) {
         if (toggleFormBtn) toggleFormBtn.hidden = true;
-        document.querySelectorAll('.remove-video-btn').forEach(function (b) { b.hidden = true; });
       }
+
+      renderAttachedVideos();
 
       toggleFormBtn.addEventListener('click', function () {
         addVideoForm.hidden = !addVideoForm.hidden;
@@ -437,10 +496,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
 
       videoList.addEventListener('click', function (e) {
+        var playBtn = e.target.closest('.play-video-btn');
+        if (playBtn) {
+          var pIdx = Number(playBtn.getAttribute('data-vid-idx'));
+          var item = attachedVideos[pIdx];
+          var stage = playBtn.closest('.video-stage');
+          if (stage && item) {
+            stage.innerHTML = buildPlayerHtml(item.url || '');
+          }
+          return;
+        }
         var removeBtn = e.target.closest('.remove-video-btn');
         if (removeBtn) {
-          var card = removeBtn.closest('.video-card');
-          if (card) card.remove();
+          var rIdx = Number(removeBtn.getAttribute('data-remove-idx'));
+          if (!isNaN(rIdx)) {
+            attachedVideos.splice(rIdx, 1);
+            saveAttachedVideos();
+            renderAttachedVideos();
+          }
         }
       });
 
@@ -449,37 +522,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         var title = (videoTitleInput.value || '').trim() || 'Attached Training Video';
         var url = (videoUrlInput.value || '').trim();
         var file = videoFileInput.files && videoFileInput.files[0];
-        var subtitle = file ? file.name : (url || 'Coach reference clip');
 
-        var article = document.createElement('article');
-        article.className = 'video-card rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col';
-        article.innerHTML =
-          '<div class="relative w-full aspect-video bg-surface-container-lowest flex items-center justify-center">' +
-            (file
-              ? '<video controls class="w-full h-full object-cover" src="' + URL.createObjectURL(file) + '"></video>'
-              : '<div class="absolute inset-0 bg-gradient-to-br from-primary-container/30 via-surface-container-lowest to-surface-container-low"></div>' +
-                '<button type="button" class="play-video-btn relative z-10 w-14 h-14 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shadow-lg">' +
-                  '<span class="material-symbols-outlined text-display-lg-mobile" aria-hidden="true">play_arrow</span>' +
-                '</button>'
-            ) +
-          '</div>' +
-          '<div class="p-gutter-md flex items-center justify-between gap-gutter-sm">' +
-            '<div class="flex flex-col gap-0.5">' +
-              '<h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface"></h2>' +
-              '<p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant break-all"></p>' +
-            '</div>' +
-            '<button type="button" class="remove-video-btn p-gutter-xs rounded-sm text-on-surface-variant hover:text-error transition-colors" aria-label="Remove video">' +
-              '<span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete</span>' +
-            '</button>' +
-          '</div>';
-        article.querySelector('h2').textContent = title;
-        article.querySelector('p').textContent = subtitle;
-        videoList.appendChild(article);
+        function finalizeAdd(finalUrl, subtitleText) {
+          attachedVideos.unshift({
+            title: title,
+            url: finalUrl,
+            subtitle: subtitleText
+          });
+          saveAttachedVideos();
+          renderAttachedVideos();
+          videoTitleInput.value = '';
+          videoUrlInput.value = '';
+          videoFileInput.value = '';
+          addVideoForm.hidden = true;
+        }
 
-        videoTitleInput.value = '';
-        videoUrlInput.value = '';
-        videoFileInput.value = '';
-        addVideoForm.hidden = true;
+        if (file) {
+          if (file.size > 4 * 1024 * 1024) {
+            alert('Video súbor je príliš veľký na priame uloženie (max 4 MB). Nahraj ho na YouTube (Nezaradené) alebo Google Drive a vlož odkaz.');
+            return;
+          }
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            finalizeAdd(ev.target.result, file.name);
+          };
+          reader.readAsDataURL(file);
+        } else if (url) {
+          finalizeAdd(url, url);
+        }
       });
     })();
   </script>

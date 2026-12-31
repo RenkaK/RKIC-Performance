@@ -256,56 +256,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </form>
 
         <!-- Athlete Roster List -->
-        <section id="athletes-list" aria-label="Club Athletes" class="flex flex-col gap-gutter-sm">
-          <button type="button" data-athlete="Jolka Test" data-meta="Senior • Inline" class="athlete-row w-full text-left rounded-md bg-surface-container border border-outline-variant hover:border-secondary-container p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors">
-            <div class="flex flex-col gap-0.5">
-              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Jolka Test</h2>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Senior • Inline</p>
-            </div>
-            <div class="flex items-center gap-gutter-xs">
-              <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-secondary-container/20 border border-secondary-container text-secondary">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Athlete</span>
-              </span>
-              <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">chevron_right</span>
-            </div>
-          </button>
-
-          <button type="button" data-athlete="Marek Kováč" data-meta="Junior • Inline" class="athlete-row w-full text-left rounded-md bg-surface-container border border-outline-variant hover:border-secondary-container p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors">
-            <div class="flex flex-col gap-0.5">
-              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Marek Kováč</h2>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Junior • Inline</p>
-            </div>
-            <div class="flex items-center gap-gutter-xs">
-              <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-secondary-container/20 border border-secondary-container text-secondary">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Athlete</span>
-              </span>
-              <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">chevron_right</span>
-            </div>
-          </button>
-
-          <button type="button" data-athlete="Lukáš Novák" data-meta="Senior • Bike" class="athlete-row w-full text-left rounded-md bg-surface-container border border-outline-variant hover:border-secondary-container p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors">
-            <div class="flex flex-col gap-0.5">
-              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Lukáš Novák</h2>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Senior • Bike</p>
-            </div>
-            <div class="flex items-center gap-gutter-xs">
-              <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Admin</span>
-              </span>
-              <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">chevron_right</span>
-            </div>
-          </button>
-        </section>
+        <section id="athletes-list" aria-label="Club Athletes" class="flex flex-col gap-gutter-sm"></section>
 
         <!-- Selected Athlete Management Panel -->
         <section id="athlete-detail-panel" hidden aria-label="Selected Athlete Management" class="rounded-md bg-surface-container-high border border-secondary-container p-gutter-md flex flex-col gap-gutter-sm">
           <div class="flex items-start justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-xs">
             <div class="flex flex-col gap-0.5">
-              <h3 id="selected-athlete-name" data-design-text-token="headline-md" class="font-headline text-headline-md uppercase italic text-on-surface">Jolka Test</h3>
-              <p id="selected-athlete-meta" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Senior • Inline</p>
+              <h3 id="selected-athlete-name" data-design-text-token="headline-md" class="font-headline text-headline-md uppercase italic text-on-surface">Athlete</h3>
+              <p id="selected-athlete-meta" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Category • Discipline</p>
             </div>
             <div class="flex items-center gap-gutter-xs">
-              <a id="selected-athlete-workouts-link" href="../my-workouts/MyWorkouts.html?athlete=Jolka%20Test" class="inline-flex items-center gap-1 px-gutter-sm py-1.5 rounded-md bg-primary-container text-on-primary-container font-label text-label-sm uppercase tracking-wide hover:brightness-110 transition-all">
+              <a id="selected-athlete-workouts-link" href="../my-workouts/MyWorkouts.html" class="inline-flex items-center gap-1 px-gutter-sm py-1.5 rounded-md bg-primary-container text-on-primary-container font-label text-label-sm uppercase tracking-wide hover:brightness-110 transition-all">
                 <span>Workouts</span>
                 <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
               </a>
@@ -327,12 +288,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-sm flex items-center justify-between gap-gutter-sm">
               <div class="flex flex-col">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Monthly Plan</span>
-                <span id="admin-plan-summary" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tabular-nums">19 / 26 Done (73%)</span>
+                <span id="admin-plan-summary" data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tabular-nums">0 / 0 Done (0%)</span>
               </div>
               <div class="flex items-center gap-1.5">
                 <label for="admin-plan-target" class="font-label text-label-sm uppercase text-on-surface-variant">Target</label>
-                <input id="admin-plan-target" type="number" min="1" max="60" value="26" class="w-16 rounded-sm bg-surface-container border border-outline-variant px-2 py-1 text-center font-mono text-body-md text-on-surface tabular-nums focus:border-secondary-container focus:ring-0">
+                <input id="admin-plan-target" type="number" min="0" max="120" value="0" class="w-16 rounded-sm bg-surface-container border border-outline-variant px-2 py-1 text-center font-mono text-body-md text-on-surface tabular-nums focus:border-secondary-container focus:ring-0">
               </div>
+            </div>
+
+            <!-- Mental Readiness & Recovery Summary -->
+            <div id="admin-mental-card" class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-sm flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary flex items-center gap-1">
+                  <span class="material-symbols-outlined text-label-md" aria-hidden="true">psychology</span>
+                  Mental Readiness
+                </span>
+                <span id="admin-mental-badge" class="px-2 py-0.5 rounded-full font-label text-label-sm uppercase bg-surface-container text-on-surface-variant">No data</span>
+              </div>
+              <div class="flex items-baseline justify-between gap-2">
+                <span id="admin-mental-score" class="font-headline text-title-lg text-on-surface tabular-nums">— / 5</span>
+                <span id="admin-mental-trend" class="font-mono text-label-sm text-on-surface-variant"></span>
+              </div>
+              <p id="admin-mental-summary" class="font-body text-body-md text-on-surface-variant leading-snug">Waiting for post-workout feeling check-ins from athlete.</p>
             </div>
 
             <div class="flex flex-col gap-1">
@@ -362,8 +339,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </form>
           </div>
 
+          <!-- Pending Approval Banner -->
+          <div id="pending-approval-banner" hidden class="rounded-md bg-discipline-gold/15 border border-discipline-gold px-gutter-sm py-2 flex items-center gap-gutter-xs text-discipline-gold">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">pending_actions</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">Pending Approval — Fill in the athlete&#39;s details below and save to confirm their account.</span>
+          </div>
+
           <!-- Tab 1: Profile, Biometrics, HR Zones & Long Track ID -->
           <form id="admin-profile-form" class="flex flex-col gap-gutter-sm">
+            <div class="grid grid-cols-2 gap-gutter-xs">
+              <div class="flex flex-col gap-1">
+                <label for="prof-group" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Category</label>
+                <select id="prof-group" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-2 py-1.5 text-body-md text-on-surface focus:border-secondary-container focus:ring-0">
+                  <option value="Senior • Inline">Senior • Inline</option>
+                  <option value="Junior • Inline">Junior • Inline</option>
+                  <option value="Youth • Inline">Youth • Inline</option>
+                  <option value="Senior • Bike">Senior • Bike</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="prof-role" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Role</label>
+                <select id="prof-role" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-2 py-1.5 text-body-md text-on-surface focus:border-secondary-container focus:ring-0">
+                  <option value="Athlete">Athlete</option>
+                  <option value="Admin">Admin</option>
+                </select>
+              </div>
+            </div>
+
             <div class="grid grid-cols-3 gap-gutter-xs">
               <div class="flex flex-col gap-1">
                 <label for="prof-birth-year" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Birth Year</label>
@@ -410,7 +412,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span id="admin-profile-status" data-design-text-token="label-sm" class="font-label text-label-sm text-discipline-green uppercase tracking-wide" aria-live="polite"></span>
               <button type="submit" class="inline-flex items-center gap-1 px-gutter-md py-2 rounded-md bg-primary-container text-on-primary-container font-label text-label-md uppercase tracking-wide hover:brightness-110 transition-all">
                 <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check</span>
-                Save Profile &amp; HR
+                <span id="admin-profile-submit-label">Save Profile &amp; HR</span>
               </button>
             </div>
           </form>
@@ -435,7 +437,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
 
             <div class="grid grid-cols-2 gap-gutter-sm">
-              <div class="flex flex-col gap-1">
+              <div id="test-discipline-wrap" class="flex flex-col gap-1">
                 <label for="test-discipline-select" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Discipline</label>
                 <select id="test-discipline-select" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-2 text-body-md text-on-surface focus:border-secondary-container focus:ring-0">
                   <option value="100m">100m</option>
@@ -445,8 +447,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <option value="__custom__">+ Custom discipline...</option>
                 </select>
               </div>
+              <div id="pb-place-wrap" hidden class="flex flex-col gap-1">
+                <label for="pb-place-input" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Place</label>
+                <input id="pb-place-input" type="text" placeholder="Košice" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-2 text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">
+              </div>
               <div class="flex flex-col gap-1">
-                <label for="test-value-input" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Value</label>
+                <label id="test-value-label" for="test-value-input" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Value</label>
                 <div class="flex items-center gap-gutter-xs">
                   <input id="test-value-input" type="text" required placeholder="11.42" class="w-full min-w-0 rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-2 text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">
                   <button type="submit" class="inline-flex items-center gap-1 px-gutter-sm py-2 rounded-md bg-primary-container text-on-primary-container font-label text-label-md uppercase tracking-wide hover:brightness-110 transition-all shrink-0">
@@ -500,7 +506,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Club Footer -->
     <footer class="relative flex flex-col items-center pt-gutter-lg">
-      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">RKIC ACADEMY • KOŠICE</p>
+      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">RKIC ACADEMY • KOŠICE • 2027</p>
     </footer>
   </div>
 
@@ -535,7 +541,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var profileStatus = document.getElementById('admin-profile-status');
       var planForm = document.getElementById('admin-plan-form');
       var planStatus = document.getElementById('admin-plan-status');
-      var currentAthlete = 'Jolka Test';
+      var currentAthlete = '';
 
       function setActiveTab(tab) {
         if (profileForm) profileForm.classList.toggle('hidden', tab !== 'profile');
@@ -554,12 +560,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (tabBtnTesting) tabBtnTesting.addEventListener('click', function () { setActiveTab('testing'); });
       if (tabBtnPlan) tabBtnPlan.addEventListener('click', function () { setActiveTab('plan'); loadAthletePlan(currentAthlete); });
 
-      var defaultWorkouts = [
-        { date: '29.12.2026', title: 'Track Intervals 6x500m', zone: 'Z4', done: true },
-        { date: '28.12.2026', title: 'Aerobic Skate 45 min', zone: 'Z2', done: true },
-        { date: '27.12.2026', title: 'Strength & Plyo', zone: 'Z3', done: true },
-        { date: '26.12.2026', title: 'Recovery Spin', zone: 'Z1', done: false }
-      ];
+      var defaultWorkouts = [];
 
       function getPlansMap() {
         try {
@@ -583,42 +584,138 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         el.textContent = completed + ' / ' + planned + ' Done (' + pct + '%)';
       }
 
+      function countPlannedTrainings(name) {
+        var total = 0;
+        try {
+          var rawWs = localStorage.getItem('rkic_week_sessions');
+          if (rawWs) {
+            var ws = JSON.parse(rawWs);
+            ['W1', 'W2', 'W3', 'W4'].forEach(function (w) {
+              if (Array.isArray(ws[w])) total += ws[w].length;
+            });
+          }
+        } catch (e) {}
+        try {
+          var rawIndiv = localStorage.getItem('rkic_individual_days_v3');
+          if (rawIndiv) {
+            var indiv = JSON.parse(rawIndiv);
+            var ath = indiv[name];
+            if (ath) {
+              ['gymnasium', 'individual'].forEach(function (track) {
+                var tMap = ath[track];
+                if (tMap && typeof tMap === 'object') {
+                  Object.keys(tMap).forEach(function (d) {
+                    if (tMap[d] && tMap[d].text && String(tMap[d].text).trim()) total += 1;
+                  });
+                }
+              });
+            }
+          }
+        } catch (e) {}
+        return total;
+      }
+
       function loadAthletePlan(name) {
         var existing = getPlansMap()[name] || {
-          planned: 26,
-          completed: 19,
-          totalTime: '13h 33m',
-          zones: [18, 38, 24, 14, 6],
-          workouts: defaultWorkouts.map(function (w) { return Object.assign({}, w); })
+          planned: 0,
+          completed: 0,
+          totalTime: '00h 00m',
+          zones: [0, 0, 0, 0, 0],
+          workouts: []
         };
+        var livePlanned = countPlannedTrainings(name);
         var targetInput = document.getElementById('admin-plan-target');
         var timeInput = document.getElementById('admin-plan-time');
-        if (targetInput) targetInput.value = existing.planned || 26;
-        if (timeInput) timeInput.value = existing.totalTime || '13h 33m';
-        (existing.zones || [18, 38, 24, 14, 6]).forEach(function (v, idx) {
+        if (targetInput) targetInput.value = livePlanned;
+        if (timeInput) timeInput.value = existing.totalTime || '00h 00m';
+        (existing.zones || [0, 0, 0, 0, 0]).forEach(function (v, idx) {
           var zi = document.getElementById('plan-z' + (idx + 1));
           if (zi) zi.value = v;
         });
-        updatePlanSummary(existing.completed || 0, existing.planned || 26);
+        updatePlanSummary(existing.completed || 0, livePlanned);
 
         var list = document.getElementById('admin-attendance-list');
         if (!list) return;
         list.innerHTML = '';
-        (existing.workouts || defaultWorkouts).forEach(function (w) {
+        var workoutsList = existing.workouts || [];
+        var feelingEntries = workoutsList.filter(function (w) { return typeof w.feeling === 'number' && w.feeling >= 1 && w.feeling <= 5; }).slice(0, 14);
+        var mBadge = document.getElementById('admin-mental-badge');
+        var mScore = document.getElementById('admin-mental-score');
+        var mTrend = document.getElementById('admin-mental-trend');
+        var mSummary = document.getElementById('admin-mental-summary');
+        if (feelingEntries.length === 0) {
+          if (mBadge) {
+            mBadge.textContent = 'No data';
+            mBadge.className = 'px-2 py-0.5 rounded-full font-label text-label-sm uppercase bg-surface-container text-on-surface-variant';
+          }
+          if (mScore) mScore.textContent = '— / 5';
+          if (mTrend) mTrend.textContent = '';
+          if (mSummary) mSummary.textContent = 'Waiting for post-workout feeling check-ins from athlete.';
+        } else {
+          var avgFeel = feelingEntries.reduce(function (acc, w) { return acc + w.feeling; }, 0) / feelingEntries.length;
+          var avgRounded = Math.round(avgFeel * 10) / 10;
+          if (mScore) mScore.textContent = avgRounded.toFixed(1) + ' / 5';
+
+          var trendLabel = feelingEntries.length + ' check-in' + (feelingEntries.length === 1 ? '' : 's');
+          if (feelingEntries.length >= 4) {
+            var recentAvg = (feelingEntries[0].feeling + feelingEntries[1].feeling) / 2;
+            var olderSlice = feelingEntries.slice(2);
+            var olderAvg = olderSlice.reduce(function (acc, w) { return acc + w.feeling; }, 0) / olderSlice.length;
+            if (recentAvg - olderAvg >= 0.6) trendLabel += ' • Improving';
+            else if (olderAvg - recentAvg >= 0.6) trendLabel += ' • Dropping';
+            else trendLabel += ' • Stable';
+          }
+          if (mTrend) mTrend.textContent = trendLabel;
+
+          var statusTxt = 'Steady Load';
+          var statusCls = 'bg-secondary-container/20 text-secondary';
+          var summaryTxt = 'Energy and focus are balanced across recent sessions.';
+          if (avgFeel >= 4.0) {
+            statusTxt = 'Optimal / Fresh';
+            statusCls = 'bg-discipline-green/20 text-discipline-green';
+            summaryTxt = 'Athlete feels fresh and handles current training load well.';
+          } else if (avgFeel < 2.2) {
+            statusTxt = 'Overload Risk';
+            statusCls = 'bg-discipline-red/20 text-discipline-red-text';
+            summaryTxt = 'Low post-workout scores — consider extra recovery or lighter intensity.';
+          } else if (avgFeel < 3.0) {
+            statusTxt = 'Fatigue Building';
+            statusCls = 'bg-discipline-gold/20 text-discipline-gold';
+            summaryTxt = 'Signs of accumulated fatigue — monitor sleep and recovery closely.';
+          }
+          var latestNote = feelingEntries[0] && feelingEntries[0].feelingNote ? (' Latest note: "' + feelingEntries[0].feelingNote + '"') : '';
+          if (mBadge) {
+            mBadge.textContent = statusTxt;
+            mBadge.className = 'px-2 py-0.5 rounded-full font-label text-label-sm uppercase ' + statusCls;
+          }
+          if (mSummary) mSummary.textContent = summaryTxt + latestNote;
+        }
+
+        if (workoutsList.length === 0) {
+          var emptyMsg = document.createElement('p');
+          emptyMsg.className = 'font-body text-body-md text-on-surface-variant py-1';
+          emptyMsg.textContent = 'No workouts logged yet.';
+          list.appendChild(emptyMsg);
+          return;
+        }
+        workoutsList.forEach(function (w) {
           var row = document.createElement('div');
           row.className = 'w-full flex items-center justify-between gap-2 rounded bg-surface-container-low border border-outline-variant px-2.5 py-1.5 text-left';
           row.innerHTML =
             '<span class="font-mono text-label-sm text-secondary shrink-0"></span>' +
             '<span class="font-body text-body-md text-on-surface truncate flex-1"></span>' +
+            (typeof w.feeling === 'number' ? '<span class="font-mono text-label-sm px-1.5 py-0.5 rounded bg-primary-container/30 text-secondary shrink-0">' + w.feeling + '/5</span>' : '') +
             '<span class="font-mono text-label-sm px-1.5 py-0.5 rounded bg-surface-container text-secondary shrink-0"></span>' +
             '<span class="font-label text-label-sm uppercase px-2 py-0.5 rounded-full shrink-0"></span>';
           var sp = row.querySelectorAll('span');
           sp[0].textContent = w.date;
-          sp[1].textContent = w.uploaded ? (w.title + ' • Polar') : w.title;
-          sp[2].textContent = w.zone;
+          sp[1].textContent = (w.uploaded ? (w.title + ' • Polar') : w.title) + (w.feelingNote ? (' — ' + w.feelingNote) : '');
+          var zoneIdx = typeof w.feeling === 'number' ? 3 : 2;
+          var doneIdx = typeof w.feeling === 'number' ? 4 : 3;
+          sp[zoneIdx].textContent = w.zone;
           var isDone = !!w.done;
-          sp[3].textContent = isDone ? 'Done' : 'Pending';
-          sp[3].className = 'font-label text-label-sm uppercase px-2 py-0.5 rounded-full shrink-0 ' + (isDone ? 'bg-discipline-green/20 text-discipline-green' : 'bg-surface-container text-on-surface-variant');
+          sp[doneIdx].textContent = isDone ? 'Done' : 'Pending';
+          sp[doneIdx].className = 'font-label text-label-sm uppercase px-2 py-0.5 rounded-full shrink-0 ' + (isDone ? 'bg-discipline-green/20 text-discipline-green' : 'bg-surface-container text-on-surface-variant');
           list.appendChild(row);
         });
       }
@@ -627,16 +724,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         planForm.addEventListener('submit', function (e) {
           e.preventDefault();
           var existing = getPlansMap()[currentAthlete] || {
-            planned: 26,
-            completed: 19,
-            totalTime: '13h 33m',
-            zones: [18, 38, 24, 14, 6],
-            workouts: defaultWorkouts.map(function (w) { return Object.assign({}, w); })
+            planned: 0,
+            completed: 0,
+            totalTime: '00h 00m',
+            zones: [0, 0, 0, 0, 0],
+            workouts: []
           };
           var targetInput = document.getElementById('admin-plan-target');
           var timeInput = document.getElementById('admin-plan-time');
-          existing.planned = Math.max(1, Number(targetInput ? targetInput.value : 26) || 26);
-          existing.totalTime = timeInput ? timeInput.value.trim() : '13h 33m';
+          existing.planned = Math.max(0, Number(targetInput ? targetInput.value : 0) || 0);
+          existing.totalTime = timeInput ? timeInput.value.trim() : '00h 00m';
           existing.zones = [1, 2, 3, 4, 5].map(function (i) {
             var el = document.getElementById('plan-z' + i);
             return Math.max(0, Math.min(100, Number(el ? el.value : 0) || 0));
@@ -662,7 +759,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       function loadAthleteProfile(name) {
         var p = getProfilesMap()[name] || {};
         var setVal = function (id, val) { var el = document.getElementById(id); if (el) el.value = val || ''; };
-        setVal('prof-birth-year', p.birthYear || (name === 'Jolka Test' ? '2012' : ''));
+        var groupSel = document.getElementById('prof-group');
+        if (groupSel) groupSel.value = (p.group && p.group !== 'Pending Setup') ? p.group : 'Senior • Inline';
+        var roleSel = document.getElementById('prof-role');
+        if (roleSel) {
+          var rosterMatch = (getRoster() || []).find(function (r) { return r && r.name === name; });
+          var resolvedRole = p.role || (rosterMatch && rosterMatch.role) || 'Athlete';
+          roleSel.value = resolvedRole === 'Admin' ? 'Admin' : 'Athlete';
+        }
+        setVal('prof-birth-year', p.birthYear || '');
         setVal('prof-height', p.height || '');
         setVal('prof-weight', p.weight || '');
         setVal('prof-max-hr', p.maxHr || '');
@@ -673,6 +778,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         setVal('prof-z4', p.z4 || '170 – 184 bpm');
         setVal('prof-z5', p.z5 || '185+ bpm');
         setVal('prof-longtrack-url', p.longTrackUrl || '');
+
+        var isPending = p.status === 'pending';
+        var pendingBanner = document.getElementById('pending-approval-banner');
+        var submitLabel = document.getElementById('admin-profile-submit-label');
+        if (pendingBanner) pendingBanner.hidden = !isPending;
+        if (submitLabel) submitLabel.textContent = isPending ? 'Save Details & Approve' : 'Save Profile & HR';
         if (profileStatus) profileStatus.textContent = '';
       }
 
@@ -681,8 +792,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           e.preventDefault();
           var getVal = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
           var profiles = getProfilesMap();
-          profiles[currentAthlete] = Object.assign({}, profiles[currentAthlete] || {}, {
+          var existingProf = profiles[currentAthlete] || {};
+          var wasPending = existingProf.status === 'pending';
+          var selectedGroup = getVal('prof-group') || 'Senior • Inline';
+          var selectedRole = getVal('prof-role') === 'Admin' ? 'Admin' : 'Athlete';
+
+          profiles[currentAthlete] = Object.assign({}, existingProf, {
             name: currentAthlete.toUpperCase(),
+            group: selectedGroup,
+            role: selectedRole,
             birthYear: getVal('prof-birth-year'),
             height: getVal('prof-height'),
             weight: getVal('prof-weight'),
@@ -693,24 +811,42 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             z3: getVal('prof-z3'),
             z4: getVal('prof-z4'),
             z5: getVal('prof-z5'),
-            longTrackUrl: getVal('prof-longtrack-url')
+            longTrackUrl: getVal('prof-longtrack-url'),
+            status: 'approved',
+            approvedNotification: wasPending ? true : (existingProf.approvedNotification || false),
+            approvedAt: wasPending ? new Date().toISOString() : existingProf.approvedAt
           });
           localStorage.setItem('rkic_athlete_profiles', JSON.stringify(profiles));
+
+          var roster = getRoster();
+          var rosterChanged = false;
+          roster.forEach(function (r) {
+            if (r && r.name === currentAthlete) {
+              r.group = selectedGroup;
+              r.role = selectedRole;
+              r.status = 'approved';
+              rosterChanged = true;
+            }
+          });
+          if (rosterChanged) {
+            saveRoster(roster);
+            renderRoster();
+          }
+          detailMeta.textContent = existingProf.email ? (selectedGroup + ' • ' + existingProf.email) : selectedGroup;
+
+          var pendingBanner = document.getElementById('pending-approval-banner');
+          var submitLabel = document.getElementById('admin-profile-submit-label');
+          if (pendingBanner) pendingBanner.hidden = true;
+          if (submitLabel) submitLabel.textContent = 'Save Profile & HR';
+
           if (profileStatus) {
-            profileStatus.textContent = 'Profile & HR saved';
-            setTimeout(function () { profileStatus.textContent = ''; }, 2500);
+            profileStatus.textContent = wasPending ? 'Account approved & details saved!' : 'Profile & HR saved';
+            setTimeout(function () { profileStatus.textContent = ''; }, 3000);
           }
         });
       }
 
-      var defaultTests = [
-        { athlete: 'Jolka Test', category: 'Inline', date: '22.12.2026', discipline: '100m', value: '11.42' },
-        { athlete: 'Jolka Test', category: 'Inline', date: '12.12.2026', discipline: '100m', value: '11.68' },
-        { athlete: 'Jolka Test', category: 'Gym', date: '12.12.2026', discipline: 'Vert. Jump', value: '46 cm' },
-        { athlete: 'Jolka Test', category: 'Gym', date: '14.10.2026', discipline: 'Vert. Jump', value: '43 cm' },
-        { athlete: 'Jolka Test', category: 'Hemoglobin', date: '12.12.2026', discipline: 'HGB', value: '142 g/L' },
-        { athlete: 'Marek Kováč', category: 'Inline', date: '12.12.2026', discipline: '100m', value: '10.95' }
-      ];
+      var defaultTests = [];
 
       function getTests() {
         try {
@@ -761,6 +897,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         detailPanel.hidden = false;
         loadAthleteProfile(name);
         renderTestsForAthlete(name);
+        loadAthletePlan(name);
       }
 
       function wireAthleteRow(btn) {
@@ -772,7 +909,118 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
-      document.querySelectorAll('.athlete-row').forEach(wireAthleteRow);
+      var DEFAULT_TEST_ROSTER = [];
+
+      function getRoster() {
+        try {
+          var raw = localStorage.getItem('rkic_athletes_roster');
+          if (raw !== null) return JSON.parse(raw);
+          return DEFAULT_TEST_ROSTER.slice();
+        } catch (e) {
+          return DEFAULT_TEST_ROSTER.slice();
+        }
+      }
+
+      function saveRoster(list) {
+        try { localStorage.setItem('rkic_athletes_roster', JSON.stringify(list)); } catch (e) {}
+      }
+
+      function renderRoster() {
+        if (!athletesList) return;
+        athletesList.innerHTML = '';
+        var roster = getRoster();
+        if (roster.length === 0) {
+          var empty = document.createElement('div');
+          empty.className = 'rounded-md bg-surface-container border border-outline-variant p-gutter-md text-center font-body text-body-md text-on-surface-variant';
+          empty.textContent = 'No accounts created yet. Tap Add Athlete to create the first account.';
+          athletesList.appendChild(empty);
+          return;
+        }
+        var profilesMap = getProfilesMap();
+        var sorted = roster.map(function (item, idx) {
+          return { item: item, origIdx: idx };
+        }).sort(function (a, b) {
+          var ap = (a.item.status === 'pending' || (profilesMap[a.item.name] && profilesMap[a.item.name].status === 'pending')) ? 0 : 1;
+          var bp = (b.item.status === 'pending' || (profilesMap[b.item.name] && profilesMap[b.item.name].status === 'pending')) ? 0 : 1;
+          return ap - bp;
+        });
+
+        sorted.forEach(function (entry) {
+          var item = entry.item;
+          var idx = entry.origIdx;
+          var prof = profilesMap[item.name] || {};
+          var isPending = item.status === 'pending' || prof.status === 'pending';
+          var avatarUrl = prof.avatar || localStorage.getItem('rkic_athlete_avatar_' + item.name) || '';
+
+          var badgeClass = isPending
+            ? 'bg-discipline-gold/20 border border-discipline-gold text-discipline-gold'
+            : (item.role === 'Admin'
+                ? 'bg-primary-container text-on-primary-container'
+                : 'bg-secondary-container/20 border border-secondary-container text-secondary');
+
+          var wrap = document.createElement('div');
+          wrap.className = 'w-full rounded-md bg-surface-container border ' + (isPending ? 'border-discipline-gold/70' : 'border-outline-variant hover:border-secondary-container') + ' p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors';
+
+          var row = document.createElement('button');
+          row.type = 'button';
+          row.setAttribute('data-athlete', item.name);
+          row.setAttribute('data-meta', item.email ? item.group + ' • ' + item.email : item.group);
+          row.className = 'athlete-row flex-1 min-w-0 text-left flex items-center justify-between gap-gutter-sm';
+
+          var initials = (item.name || 'RK').split(/\s+/).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
+          var avatarHtml = avatarUrl
+            ? '<img src="' + avatarUrl + '" alt="" class="w-9 h-9 rounded-full object-cover shrink-0 ring-1 ring-secondary-container/60" />'
+            : '<span class="w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center font-headline text-label-md text-secondary shrink-0">' + initials + '</span>';
+
+          row.innerHTML =
+            '<div class="flex items-center gap-gutter-sm min-w-0">' +
+              avatarHtml +
+              '<div class="flex flex-col gap-0.5 min-w-0">' +
+                '<h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface truncate"></h2>' +
+                '<p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant truncate"></p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-gutter-xs shrink-0">' +
+              '<span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full ' + badgeClass + '">' +
+                '<span data-design-text-token="label-sm" class="font-label text-label-sm uppercase"></span>' +
+              '</span>' +
+              '<span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">chevron_right</span>' +
+            '</div>';
+          row.querySelector('h2').textContent = item.name;
+          row.querySelector('p').textContent = isPending
+            ? ('Tap to fill details • ' + (item.email || ''))
+            : (item.email ? item.group + ' • ' + item.email : item.group);
+          row.querySelector('span[data-design-text-token="label-sm"]').textContent = isPending ? 'Pending' : (item.role || 'Athlete');
+          wireAthleteRow(row);
+
+          var delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.setAttribute('aria-label', 'Delete ' + item.name);
+          delBtn.className = 'inline-flex items-center justify-center w-7 h-7 rounded-full bg-surface-container-high text-on-surface-variant hover:text-error transition-colors shrink-0';
+          delBtn.innerHTML = '<span class="material-symbols-outlined text-label-lg" aria-hidden="true">delete</span>';
+          delBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var nextRoster = getRoster().filter(function (_, i) { return i !== idx; });
+            saveRoster(nextRoster);
+            try {
+              var rawProfiles = localStorage.getItem('rkic_athlete_profiles');
+              if (rawProfiles) {
+                var profiles = JSON.parse(rawProfiles);
+                delete profiles[item.name];
+                localStorage.setItem('rkic_athlete_profiles', JSON.stringify(profiles));
+              }
+            } catch (err) {}
+            if (currentAthlete === item.name && detailPanel) detailPanel.hidden = true;
+            renderRoster();
+          });
+
+          wrap.appendChild(row);
+          wrap.appendChild(delBtn);
+          athletesList.appendChild(wrap);
+        });
+      }
+
+      renderRoster();
 
       closeDetailBtn.addEventListener('click', function () {
         detailPanel.hidden = true;
@@ -801,37 +1049,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           profiles[name] = Object.assign({}, profiles[name] || {}, {
             name: name.toUpperCase(),
             email: email,
+            group: group,
+            role: role,
             initialPassword: initPassword || 'rkic2026'
           });
           localStorage.setItem('rkic_athlete_profiles', JSON.stringify(profiles));
         } catch (err) {}
 
-        var badgeClass = role === 'Admin'
-          ? 'bg-primary-container text-on-primary-container'
-          : 'bg-secondary-container/20 border border-secondary-container text-secondary';
+        var roster = getRoster();
+        roster.unshift({
+          name: name,
+          email: email,
+          group: group,
+          role: role
+        });
+        saveRoster(roster);
+        renderRoster();
 
-        var row = document.createElement('button');
-        row.type = 'button';
-        row.setAttribute('data-athlete', name);
-        row.setAttribute('data-meta', email ? group + ' • ' + email : group);
-        row.className = 'athlete-row w-full text-left rounded-md bg-surface-container border border-outline-variant hover:border-secondary-container p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors';
-        row.innerHTML =
-          '<div class="flex flex-col gap-0.5">' +
-            '<h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface"></h2>' +
-            '<p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant"></p>' +
-          '</div>' +
-          '<div class="flex items-center gap-gutter-xs">' +
-            '<span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full ' + badgeClass + '">' +
-              '<span data-design-text-token="label-sm" class="font-label text-label-sm uppercase"></span>' +
-            '</span>' +
-            '<span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">chevron_right</span>' +
-          '</div>';
-        row.querySelector('h2').textContent = name;
-        row.querySelector('p').textContent = email ? group + ' • ' + email : group;
-        row.querySelector('span[data-design-text-token="label-sm"]').textContent = role;
-
-        wireAthleteRow(row);
-        athletesList.prepend(row);
         addForm.reset();
         var pwInput = document.getElementById('athlete-init-password');
         if (pwInput) pwInput.value = 'rkic2026';
@@ -840,21 +1074,42 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       var categorySelect = document.getElementById('test-category-select');
       var disciplineSelect = document.getElementById('test-discipline-select');
+      var disciplineWrap = document.getElementById('test-discipline-wrap');
+      var pbPlaceWrap = document.getElementById('pb-place-wrap');
+      var pbPlaceInput = document.getElementById('pb-place-input');
+      var valueLabel = document.getElementById('test-value-label');
       var customWrap = document.getElementById('test-custom-discipline-wrap');
       var customInput = document.getElementById('test-custom-discipline-input');
       var valueInput = document.getElementById('test-value-input');
       var categoryMap = {
         Inline: { placeholder: '11.42', options: ['100m', '300m', '500m', '1000m'] },
         Gym: { placeholder: '46 cm', options: ['Vert. Jump', 'Broad Jump', 'Squat 1RM', 'Plank'] },
-        'PB-Inline': { placeholder: '31.08', options: ['200m', '300m', '500m', '1000m', '5000m', '10000m'] },
+        'PB-Inline': { placeholder: '1.', options: ['Košice', 'Heerenveen', 'Inzell'] },
         Hemoglobin: { placeholder: '142 g/L', options: ['HGB'] }
       };
 
       function syncCustomVisibility() {
         if (!customWrap || !disciplineSelect) return;
-        var isCustom = disciplineSelect.value === '__custom__';
+        var isPb = categorySelect && categorySelect.value === 'PB-Inline';
+        var isCustom = !isPb && disciplineSelect.value === '__custom__';
         customWrap.hidden = !isCustom;
         if (customInput) customInput.required = isCustom;
+      }
+
+      function syncCategoryMode() {
+        if (!categorySelect) return;
+        var isPb = categorySelect.value === 'PB-Inline';
+        if (disciplineWrap) {
+          disciplineWrap.hidden = isPb;
+          disciplineWrap.classList.toggle('hidden', isPb);
+        }
+        if (pbPlaceWrap) {
+          pbPlaceWrap.hidden = !isPb;
+          pbPlaceWrap.classList.toggle('hidden', !isPb);
+        }
+        if (pbPlaceInput) pbPlaceInput.required = isPb;
+        if (valueLabel) valueLabel.textContent = isPb ? 'Rank' : 'Value';
+        if (valueInput) valueInput.placeholder = isPb ? '1.' : (categoryMap[categorySelect.value] || categoryMap.Inline).placeholder;
       }
 
       if (categorySelect && disciplineSelect) {
@@ -871,18 +1126,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           customOpt.value = '__custom__';
           customOpt.textContent = '+ Custom discipline...';
           disciplineSelect.appendChild(customOpt);
-          if (valueInput) valueInput.placeholder = cfg.placeholder;
+          syncCategoryMode();
           syncCustomVisibility();
         });
         disciplineSelect.addEventListener('change', syncCustomVisibility);
+        syncCategoryMode();
       }
 
       metricForm.addEventListener('submit', function (e) {
         e.preventDefault();
         var category = categorySelect ? categorySelect.value : 'Inline';
         var rawDate = document.getElementById('test-date-input').value;
+        var isPb = category === 'PB-Inline';
         var discipline = disciplineSelect ? disciplineSelect.value : '100m';
-        if (discipline === '__custom__') {
+        var placeVal = '';
+        if (isPb) {
+          placeVal = (pbPlaceInput ? pbPlaceInput.value : '').trim();
+          if (!placeVal) return;
+          discipline = placeVal;
+        } else if (discipline === '__custom__') {
           discipline = (customInput ? customInput.value : '').trim();
           if (!discipline) return;
           if (categoryMap[category] && categoryMap[category].options.indexOf(discipline) === -1) {
@@ -894,11 +1156,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         var parts = rawDate.split('-');
         var formattedDate = parts.length === 3 ? (parts[2] + '.' + parts[1] + '.' + parts[0]) : rawDate;
         var items = getTests();
-        items.unshift({ athlete: currentAthlete, category: category, date: formattedDate, discipline: discipline, value: val });
+        items.unshift({ athlete: currentAthlete, category: category, date: formattedDate, place: placeVal || undefined, discipline: discipline, value: val });
         localStorage.setItem('rkic_testing_results', JSON.stringify(items));
         if (valueInput) valueInput.value = '';
+        if (pbPlaceInput) pbPlaceInput.value = '';
         if (customInput) customInput.value = '';
-        if (disciplineSelect && disciplineSelect.value === '__custom__') {
+        if (!isPb && disciplineSelect && disciplineSelect.value === '__custom__') {
           var opt = document.createElement('option');
           opt.value = discipline;
           opt.textContent = discipline;

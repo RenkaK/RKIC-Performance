@@ -150,10 +150,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-label-md" aria-hidden="true">sync</span>
             <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wide">Google</span>
           </div>
-          <button id="role-toggle-btn" type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-container border border-secondary-container/60 text-on-primary-container font-label text-label-sm uppercase tracking-wide transition-colors" title="Switch between Admin and Athlete view">
-            <span class="material-symbols-outlined text-label-md" aria-hidden="true">admin_panel_settings</span>
-            <span id="role-toggle-label">Admin</span>
-          </button>
         </div>
       </header>
 
@@ -319,12 +315,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
-      <!-- Primary CTA: Add Event (Admin Only) -->
-      <!-- COMPONENT: button-primary -->
-      <button id="toggle-add-event-btn" type="button" data-admin-only="true" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-gutter-md rounded-md bg-primary-container border border-secondary-container/80 text-on-primary-container font-headline uppercase italic flex items-center justify-center gap-gutter-sm hover:bg-primary-container/90 active:scale-95 transition-all duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary">
-        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
-        <span data-design-text-token="title-lg" class="font-headline text-title-lg">ADD EVENT</span>
-      </button>
+      <!-- Primary CTA: Add Event & Google .ics Import (Admin Only) -->
+      <div data-admin-only="true" class="grid grid-cols-2 gap-gutter-sm">
+        <!-- COMPONENT: button-primary -->
+        <button id="toggle-add-event-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-gutter-md px-gutter-sm rounded-md bg-primary-container border border-secondary-container/80 text-on-primary-container font-headline uppercase italic flex items-center justify-center gap-1.5 hover:bg-primary-container/90 active:scale-95 transition-all duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-headline text-label-lg">ADD EVENT</span>
+        </button>
+
+        <button id="import-ics-btn" type="button" class="w-full py-gutter-md px-gutter-sm rounded-md bg-surface-container border border-secondary-container/70 text-secondary font-headline uppercase italic flex items-center justify-center gap-1.5 hover:bg-surface-container-high active:scale-95 transition-all duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">upload_file</span>
+          <span data-design-text-token="label-lg" class="font-headline text-label-lg">GOOGLE .ICS</span>
+        </button>
+        <input id="ics-file-input" type="file" accept=".ics,text/calendar" hidden>
+      </div>
+      <p id="ics-import-status" data-admin-only="true" hidden class="font-label text-label-sm uppercase tracking-wide text-discipline-green text-center" aria-live="polite"></p>
 
       <!-- Inline Add Event Form (hidden by default, Admin Only) -->
       <form id="add-event-form" data-admin-only="true" hidden class="rounded-md bg-surface-container border border-secondary-container/70 p-gutter-md flex flex-col gap-gutter-sm">
@@ -420,42 +425,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </article>
 
         <!-- Event 3 -->
-        <article id="event-isu-inzell" class="rounded-md bg-surface-container border border-secondary-container/70 p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change">
-          <div class="flex items-start justify-between gap-gutter-sm">
-            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">ISU Project Inzell</h3>
-            <span data-design-text-token="label-sm" class="shrink-0 px-gutter-sm py-0.5 rounded-full bg-surface-container-highest border border-secondary-container/50 font-label text-label-sm uppercase text-secondary">Training</span>
-          </div>
-          <div class="flex items-center gap-gutter-xs text-secondary">
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_today</span>
-            <span data-design-text-token="label-md" class="font-mono text-label-md tabular-nums">13/12/2026 – 17/12/2026</span>
-          </div>
-          <div class="flex items-center gap-gutter-xs text-on-surface-variant">
-            <span class="material-symbols-outlined text-body-md text-tertiary" aria-hidden="true">location_on</span>
-            <span data-design-text-token="body-md" class="font-body text-body-md">Inzell, Germany</span>
-          </div>
-        </article>
-
-        <!-- Event 4 -->
-        <article id="event-msr-long-track" class="rounded-md bg-surface-container border border-secondary-container/70 p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change">
-          <div class="flex items-start justify-between gap-gutter-sm">
-            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">M-SR Long track 2026</h3>
-            <span data-design-text-token="label-sm" class="shrink-0 px-gutter-sm py-0.5 rounded-full bg-primary-container/60 border border-secondary-container/60 font-label text-label-sm uppercase text-on-primary-container">Race</span>
-          </div>
-          <div class="flex items-center gap-gutter-xs text-secondary">
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_today</span>
-            <span data-design-text-token="label-md" class="font-mono text-label-md tabular-nums">18/12/2026 – 19/12/2026</span>
-          </div>
-          <div class="flex items-center gap-gutter-xs text-on-surface-variant">
-            <span class="material-symbols-outlined text-body-md text-tertiary" aria-hidden="true">location_on</span>
-            <span data-design-text-token="body-md" class="font-body text-body-md">Inzell, Germany</span>
-          </div>
-        </article>
       </section>
     </div>
 
     <!-- Club Footer -->
     <footer class="relative flex flex-col items-center pt-gutter-lg">
-      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">RKIC ACADEMY • KOŠICE</p>
+      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">RKIC ACADEMY • KOŠICE • 2027</p>
     </footer>
   </div>
 
@@ -500,42 +475,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
-      var monthData = [
-        {
-          label: 'November 2026',
-          year: 2026,
-          month: 10,
-          todayDay: null,
-          events: [
-            { id: 'nov-camp-zakopane', title: 'High-Altitude Endurance Camp', category: 'Training Camp', date: '09/11/2026 – 14/11/2026', location: 'Zakopane, Poland', startDay: 9, endDay: 14, shortLabel: 'Zakopane Camp', description: 'Departure: Mon 07:00 from RKIC Arena.\nHotel: COS Zakopane.\nBring: Inline + road bike, HR strap, winter layers.' },
-            { id: 'nov-world-cup-1', title: 'Junior World Cup #1', category: 'Race', date: '21/11/2026 – 22/11/2026', location: 'Tomaszów Mazowiecki', startDay: 21, endDay: 22, shortLabel: 'Junior WC #1', description: 'Distances: 500m, 1000m, 1500m, Mass Start.\nWarm-up ice: 08:30.\nTeam meeting: Fri 19:30.' },
-            { id: 'nov-time-trials', title: 'RKIC Club Time Trials', category: 'Race', date: '28/11/2026', location: 'RKIC Arena, Košice', startDay: 28, endDay: 28, shortLabel: 'Trials', description: '300m flying start + 1000m official club timing.\nCheck-in: 09:00.' }
-          ]
-        },
-        {
-          label: 'December 2026',
-          year: 2026,
-          month: 11,
-          todayDay: 30,
-          events: [
-            { id: 'national-trials', title: 'National Trials', category: 'Race', date: '01/12/2026', location: 'Quebec', startDay: 1, endDay: 1, shortLabel: 'Nat.', description: 'Qualification heats 500m & 1500m.\nIce warm-up: 08:00 • Racing starts 10:00.' },
-            { id: 'junior-world-cup', title: 'Junior World Cup #2', category: 'Race', date: '05/12/2026 – 06/12/2026', location: 'Collalbo', startDay: 5, endDay: 6, shortLabel: 'Junior World Cup #2', description: 'Sat: 500m + 1500m • Sun: 1000m + Mass Start.\nHotel: Sporthotel Collalbo.\nBring: Long-track blades, sharpening kit, club suit.' },
-            { id: 'isu-inzell', title: 'ISU Project Inzell', category: 'Training Camp', date: '13/12/2026 – 17/12/2026', location: 'Inzell, Germany', startDay: 13, endDay: 17, shortLabel: 'ISU Project Inzell', description: 'Departure: Sun 06:30 RKIC Košice.\n2x daily ice sessions + afternoon dryland & video review.\nBring: Running shoes, foam roller, Polar watch.' },
-            { id: 'msr-long-track', title: 'M-SR Long track 2026', category: 'Race', date: '18/12/2026 – 19/12/2026', location: 'Inzell, Germany', startDay: 18, endDay: 19, shortLabel: 'M-SR Long track 2026', description: 'Slovak National Championships (Long Track).\nFri: 500m & 3000m • Sat: 1000m & 1500m.\nCoaches meeting: Thu 19:00 at Max Aicher Arena.' }
-          ]
-        },
-        {
-          label: 'January 2027',
-          year: 2027,
-          month: 0,
-          todayDay: null,
-          events: [
-            { id: 'jan-euro-championships', title: 'European Championships', category: 'Race', date: '08/01/2027 – 10/01/2027', location: 'Heerenveen, NL', startDay: 8, endDay: 10, shortLabel: 'Euro Champ.', description: 'Thialf Ice Stadium.\nOfficial accreditation & ice training starts Thu 07/01.' },
-            { id: 'jan-sprint-camp', title: 'Indoor Sprint & Cornering Camp', category: 'Training Camp', date: '18/01/2027 – 22/01/2027', location: 'RKIC Arena, Košice', startDay: 18, endDay: 22, shortLabel: 'Sprint Camp', description: 'Starts, corner pressure & relay exchanges.\nMorning 08:30–10:30 • Afternoon 16:00–18:00.' },
-            { id: 'jan-slovak-cup', title: 'Slovak Cup #3', category: 'Race', date: '30/01/2027', location: 'Košice', startDay: 30, endDay: 30, shortLabel: 'SVK Cup', description: 'Home cup race at RKIC Arena.\nRegistration 08:00 • First heat 09:30.' }
-          ]
-        }
+      var defaultMonths = [
+        { label: 'November 2026', year: 2026, month: 10, todayDay: null, events: [] },
+        { label: 'December 2026', year: 2026, month: 11, todayDay: 30, events: [] },
+        { label: 'January 2027', year: 2027, month: 0, todayDay: null, events: [] }
       ];
+      var monthData = defaultMonths;
+      try {
+        var savedCal = localStorage.getItem('rkic_calendar_events');
+        if (savedCal) {
+          var parsedCal = JSON.parse(savedCal);
+          if (Array.isArray(parsedCal) && parsedCal.length) {
+            monthData = parsedCal;
+          }
+        }
+      } catch (e) {}
+      function saveCalendarEvents() {
+        try { localStorage.setItem('rkic_calendar_events', JSON.stringify(monthData)); } catch (e) {}
+      }
 
       var monthIdx = 1;
       var activeFilter = 'all';
@@ -804,6 +761,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           shortLabel: title,
           description: description
         });
+        saveCalendarEvents();
 
         renderCalendarGrid();
         renderEventsList();
@@ -811,6 +769,151 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         form.hidden = true;
         form.classList.add('hidden');
       });
+
+      var importIcsBtn = document.getElementById('import-ics-btn');
+      var icsFileInput = document.getElementById('ics-file-input');
+      var icsImportStatus = document.getElementById('ics-import-status');
+      var MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+      function unescapeICS(val) {
+        return String(val || '')
+          .replace(/\\n/gi, '\n')
+          .replace(/\\,/g, ',')
+          .replace(/\\;/g, ';')
+          .replace(/\\\\/g, '\\')
+          .trim();
+      }
+
+      function parseICSDate(raw) {
+        var clean = String(raw || '').trim();
+        var m = clean.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2}))?/);
+        if (!m) return null;
+        return {
+          year: parseInt(m[1], 10),
+          month: parseInt(m[2], 10) - 1,
+          day: parseInt(m[3], 10),
+          isAllDay: !m[4],
+          hh: m[4] || '',
+          mm: m[5] || ''
+        };
+      }
+
+      function parseICS(text) {
+        var unfolded = String(text || '').replace(/\r\n[ \t]/g, '').replace(/\n[ \t]/g, '');
+        var lines = unfolded.split(/\r?\n/);
+        var events = [];
+        var cur = null;
+        lines.forEach(function (line) {
+          if (line === 'BEGIN:VEVENT') {
+            cur = {};
+          } else if (line === 'END:VEVENT' && cur) {
+            if (cur.summary && cur.start) events.push(cur);
+            cur = null;
+          } else if (cur) {
+            var idx = line.indexOf(':');
+            if (idx === -1) return;
+            var key = line.slice(0, idx).split(';')[0].toUpperCase();
+            var val = line.slice(idx + 1);
+            if (key === 'SUMMARY') cur.summary = unescapeICS(val);
+            else if (key === 'LOCATION') cur.location = unescapeICS(val);
+            else if (key === 'DESCRIPTION') cur.description = unescapeICS(val);
+            else if (key === 'UID') cur.uid = val.trim();
+            else if (key === 'DTSTART') cur.start = parseICSDate(val);
+            else if (key === 'DTEND') cur.end = parseICSDate(val);
+          }
+        });
+        return events;
+      }
+
+      if (importIcsBtn && icsFileInput) {
+        importIcsBtn.addEventListener('click', function () {
+          icsFileInput.click();
+        });
+        icsFileInput.addEventListener('change', function () {
+          var file = icsFileInput.files && icsFileInput.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function () {
+            var parsed = parseICS(reader.result);
+            var addedCount = 0;
+            var firstTargetMonthKey = null;
+
+            parsed.forEach(function (ev, i) {
+              var s = ev.start;
+              var e = ev.end;
+              var endDay = s.day;
+              if (e && e.year === s.year && e.month === s.month) {
+                endDay = e.isAllDay ? Math.max(s.day, e.day - 1) : Math.max(s.day, e.day);
+              }
+              var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+              var dateStr = endDay > s.day
+                ? (pad(s.day) + '/' + pad(s.month + 1) + ' - ' + pad(endDay) + '/' + pad(s.month + 1) + '/' + s.year)
+                : (pad(s.day) + '/' + pad(s.month + 1) + '/' + s.year + (s.hh ? (' • ' + s.hh + ':' + s.mm) : ''));
+
+              var textBlob = (ev.summary + ' ' + (ev.description || '')).toLowerCase();
+              var category = /camp|sústredenie|sustredenie|training/.test(textBlob) ? 'Training Camp' : 'Race';
+
+              var targetMonth = monthData.find(function (m) { return m.year === s.year && m.month === s.month; });
+              if (!targetMonth) {
+                targetMonth = {
+                  label: MONTH_NAMES[s.month] + ' ' + s.year,
+                  year: s.year,
+                  month: s.month,
+                  todayDay: null,
+                  events: []
+                };
+                monthData.push(targetMonth);
+              }
+
+              var dup = targetMonth.events.some(function (existing) {
+                return (ev.uid && existing.uid === ev.uid) || (existing.title === ev.summary && existing.date === dateStr);
+              });
+              if (!dup) {
+                targetMonth.events.push({
+                  id: 'gcal-' + Date.now() + '-' + i,
+                  uid: ev.uid || '',
+                  title: ev.summary,
+                  category: category,
+                  date: dateStr,
+                  location: ev.location || 'Košice',
+                  startDay: s.day,
+                  endDay: endDay,
+                  shortLabel: ev.summary,
+                  description: ev.description || ''
+                });
+                addedCount++;
+                if (firstTargetMonthKey === null) {
+                  firstTargetMonthKey = s.year * 12 + s.month;
+                }
+              }
+            });
+
+            monthData.sort(function (a, b) { return (a.year * 12 + a.month) - (b.year * 12 + b.month); });
+            if (firstTargetMonthKey !== null) {
+              var newIdx = monthData.findIndex(function (m) { return (m.year * 12 + m.month) === firstTargetMonthKey; });
+              if (newIdx !== -1) monthIdx = newIdx;
+            }
+
+            saveCalendarEvents();
+            renderCalendarGrid();
+            renderEventsList();
+            icsFileInput.value = '';
+
+            if (icsImportStatus) {
+              icsImportStatus.textContent = addedCount > 0
+                ? ('Imported ' + addedCount + ' event' + (addedCount === 1 ? '' : 's') + ' from Google Calendar')
+                : 'No new events found in .ics file';
+              icsImportStatus.hidden = false;
+              icsImportStatus.classList.remove('hidden');
+              setTimeout(function () {
+                icsImportStatus.hidden = true;
+                icsImportStatus.classList.add('hidden');
+              }, 4000);
+            }
+          };
+          reader.readAsText(file);
+        });
+      }
 
       applyRole();
       renderCalendarGrid();

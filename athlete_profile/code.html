@@ -152,15 +152,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Athlete Header -->
       <section aria-label="Athlete Identity" class="flex items-center gap-gutter-md">
         <!-- COMPONENT: avatar-image -->
-        <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Jolka Test avatar" class="shrink-0 w-20 h-20 rounded-full p-1 bg-surface-container-lowest ring-2 ring-secondary-container overflow-hidden flex items-center justify-center">
+        <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Athlete avatar" class="shrink-0 w-20 h-20 rounded-full p-1 bg-surface-container-lowest ring-2 ring-secondary-container overflow-hidden flex items-center justify-center">
           <div class="w-full h-full rounded-full bg-on-primary-container flex items-center justify-center text-on-primary font-headline text-headline-md uppercase italic">
-            <span id="profile-initials" data-design-text-token="headline-md">JT</span>
+            <span id="profile-initials" data-design-text-token="headline-md">--</span>
           </div>
         </div>
 
         <div class="flex flex-col gap-gutter-xs">
-          <h1 id="profile-name" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile uppercase italic text-on-surface tracking-wide text-balance">JOLKA TEST</h1>
-          <p id="profile-born" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Born 2012</p>
+          <h1 id="profile-name" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile uppercase italic text-on-surface tracking-wide text-balance">ATHLETE</h1>
+          <p id="profile-born" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Born —</p>
         </div>
       </section>
 
@@ -213,30 +213,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="w-3 h-16 bg-gradient-to-b from-secondary-container/40 to-transparent -skew-x-[35deg]"></div>
             </div>
             <div>
-              <header class="relative flex items-center pb-gutter-sm border-b border-on-primary-container/25">
+              <header class="relative flex items-center justify-between pb-gutter-sm border-b border-on-primary-container/25">
                 <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg uppercase italic text-on-primary-container">PB-Inline</h3>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-primary-container/80">Last 3 Races</span>
               </header>
-              <div id="pb-inline-rows" class="relative pt-gutter-sm flex flex-col gap-2">
-                <div class="grid grid-cols-12 items-center rounded bg-surface-container-lowest/20 px-gutter-sm py-1.5">
-                  <span data-design-text-token="body-md" class="col-span-4 font-body text-body-md text-on-primary-container">300m</span>
-                  <span data-design-text-token="title-lg" class="col-span-4 font-headline text-title-lg text-on-primary-container tabular-nums">31.08</span>
-                  <span data-design-text-token="label-sm" class="col-span-4 text-right font-mono text-label-sm text-on-primary-container tabular-nums">14.12.2026</span>
-                </div>
-                <div class="grid grid-cols-12 items-center rounded bg-surface-container-lowest/20 px-gutter-sm py-1.5">
-                  <span data-design-text-token="body-md" class="col-span-4 font-body text-body-md text-on-primary-container">500m</span>
-                  <span data-design-text-token="title-lg" class="col-span-4 font-headline text-title-lg text-on-primary-container tabular-nums">46.92</span>
-                  <span data-design-text-token="label-sm" class="col-span-4 text-right font-mono text-label-sm text-on-primary-container tabular-nums">14.12.2026</span>
-                </div>
-                <div class="grid grid-cols-12 items-center rounded bg-surface-container-lowest/20 px-gutter-sm py-1.5">
-                  <span data-design-text-token="body-md" class="col-span-4 font-body text-body-md text-on-primary-container">1000m</span>
-                  <span data-design-text-token="title-lg" class="col-span-4 font-headline text-title-lg text-on-primary-container tabular-nums">1:36.40</span>
-                  <span data-design-text-token="label-sm" class="col-span-4 text-right font-mono text-label-sm text-on-primary-container tabular-nums">29.11.2026</span>
-                </div>
-                <div class="grid grid-cols-12 items-center rounded bg-surface-container-lowest/20 px-gutter-sm py-1.5">
-                  <span data-design-text-token="body-md" class="col-span-4 font-body text-body-md text-on-primary-container">5000m</span>
-                  <span data-design-text-token="title-lg" class="col-span-4 font-headline text-title-lg text-on-primary-container tabular-nums">8:14.20</span>
-                  <span data-design-text-token="label-sm" class="col-span-4 text-right font-mono text-label-sm text-on-primary-container tabular-nums">15.11.2026</span>
-                </div>
+              <div class="relative grid grid-cols-12 px-gutter-sm pt-gutter-sm pb-1 text-on-primary-container/75">
+                <span data-design-text-token="label-sm" class="col-span-4 font-label text-label-sm uppercase">Date</span>
+                <span data-design-text-token="label-sm" class="col-span-5 font-label text-label-sm uppercase">Place</span>
+                <span data-design-text-token="label-sm" class="col-span-3 text-right font-label text-label-sm uppercase">Rank</span>
+              </div>
+              <div id="pb-inline-rows" class="relative flex flex-col gap-2">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary-container/70 text-center py-4">No races recorded yet.</p>
               </div>
             </div>
           </article>
@@ -374,29 +361,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <button type="button" data-disc="1000m" class="px-2 py-0.5 rounded-full font-mono text-label-sm uppercase bg-surface-container-lowest/25 text-on-primary-container shrink-0">1000m</button>
               </div>
               <div id="inline-testing-rows" class="relative pt-2 flex flex-col gap-1">
-                <div class="grid grid-cols-12 items-center rounded bg-surface-container-lowest/20 px-gutter-sm py-1">
-                  <span data-design-text-token="label-sm" class="col-span-5 font-mono text-label-sm text-on-primary-container tabular-nums">22.12.2026</span>
-                  <span data-design-text-token="body-md" class="col-span-4 font-body text-body-md text-on-primary-container">100m</span>
-                  <span data-design-text-token="title-lg" class="col-span-3 text-right font-headline text-title-lg text-on-primary-container tabular-nums">11.42</span>
-                </div>
-                <div class="grid grid-cols-12 items-center rounded bg-surface-container-lowest/15 px-gutter-sm py-1">
-                  <span data-design-text-token="label-sm" class="col-span-5 font-mono text-label-sm text-on-primary-container tabular-nums">12.12.2026</span>
-                  <span data-design-text-token="body-md" class="col-span-4 font-body text-body-md text-on-primary-container">100m</span>
-                  <span data-design-text-token="title-lg" class="col-span-3 text-right font-headline text-title-lg text-on-primary-container tabular-nums">11.68</span>
-                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary-container/70 text-center py-2">No results yet.</p>
               </div>
             </div>
             <div class="relative flex items-center gap-gutter-sm rounded bg-surface-container-lowest/30 px-gutter-sm py-1.5">
               <div class="relative w-14 h-14 shrink-0 flex items-center justify-center">
                 <svg viewBox="0 0 64 64" class="w-14 h-14 -rotate-90" aria-hidden="true">
                   <circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-opacity="0.2" stroke-width="7"></circle>
-                  <circle id="inline-donut-ring" cx="32" cy="32" r="24" fill="none" stroke="#00DC7D" stroke-width="7" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="118"></circle>
+                  <circle id="inline-donut-ring" cx="32" cy="32" r="24" fill="none" stroke="#00DC7D" stroke-width="7" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8"></circle>
                 </svg>
-                <span id="inline-pct-label" data-design-text-token="label-sm" class="absolute font-mono text-label-sm text-on-primary-container tabular-nums">+2.2%</span>
+                <span id="inline-pct-label" data-design-text-token="label-sm" class="absolute font-mono text-label-sm text-on-primary-container tabular-nums">—</span>
               </div>
               <div class="flex flex-col">
-                <span id="inline-trend-title" data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary-container">Improving (+2.2%)</span>
-                <span id="inline-trend-sub" data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container">100m: 12.12 → 22.12 (-0.26)</span>
+                <span id="inline-trend-title" data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary-container">No data yet</span>
+                <span id="inline-trend-sub" data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container">Waiting for testing entries</span>
               </div>
             </div>
           </article>
@@ -419,29 +397,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <button type="button" data-disc="Plank" class="px-2 py-0.5 rounded-full font-mono text-label-sm uppercase bg-surface-container-lowest/25 text-on-primary-container shrink-0">Plank</button>
               </div>
               <div id="gym-testing-rows" class="relative pt-2 flex flex-col gap-1">
-                <div class="grid grid-cols-12 items-center rounded bg-surface-container-lowest/20 px-gutter-sm py-1">
-                  <span data-design-text-token="label-sm" class="col-span-5 font-mono text-label-sm text-on-primary-container tabular-nums">12.12.2026</span>
-                  <span data-design-text-token="body-md" class="col-span-4 font-body text-body-md text-on-primary-container truncate">Vert. Jump</span>
-                  <span data-design-text-token="title-lg" class="col-span-3 text-right font-headline text-title-lg text-on-primary-container tabular-nums">46 cm</span>
-                </div>
-                <div class="grid grid-cols-12 items-center rounded bg-surface-container-lowest/15 px-gutter-sm py-1">
-                  <span data-design-text-token="label-sm" class="col-span-5 font-mono text-label-sm text-on-primary-container tabular-nums">14.10.2026</span>
-                  <span data-design-text-token="body-md" class="col-span-4 font-body text-body-md text-on-primary-container truncate">Vert. Jump</span>
-                  <span data-design-text-token="title-lg" class="col-span-3 text-right font-headline text-title-lg text-on-primary-container tabular-nums">43 cm</span>
-                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary-container/70 text-center py-2">No results yet.</p>
               </div>
             </div>
             <div class="relative flex items-center gap-gutter-sm rounded bg-surface-container-lowest/30 px-gutter-sm py-1.5">
               <div class="relative w-14 h-14 shrink-0 flex items-center justify-center">
                 <svg viewBox="0 0 64 64" class="w-14 h-14 -rotate-90" aria-hidden="true">
                   <circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-opacity="0.2" stroke-width="7"></circle>
-                  <circle id="gym-donut-ring" cx="32" cy="32" r="24" fill="none" stroke="#00DC7D" stroke-width="7" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="108"></circle>
+                  <circle id="gym-donut-ring" cx="32" cy="32" r="24" fill="none" stroke="#00DC7D" stroke-width="7" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8"></circle>
                 </svg>
-                <span id="gym-pct-label" data-design-text-token="label-sm" class="absolute font-mono text-label-sm text-on-primary-container tabular-nums">+7.0%</span>
+                <span id="gym-pct-label" data-design-text-token="label-sm" class="absolute font-mono text-label-sm text-on-primary-container tabular-nums">—</span>
               </div>
               <div class="flex flex-col">
-                <span id="gym-trend-title" data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary-container">Improving (+7.0%)</span>
-                <span id="gym-trend-sub" data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container">Vert. Jump: 14.10 → 12.12 (+3 cm)</span>
+                <span id="gym-trend-title" data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary-container">No data yet</span>
+                <span id="gym-trend-sub" data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container">Waiting for testing entries</span>
               </div>
             </div>
           </article>
@@ -483,7 +452,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span data-design-text-token="label-lg" class="font-label text-label-lg">SIGN OUT</span>
       </a>
 
-      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant pt-gutter-xs">RKIC ACADEMY • KOŠICE</p>
+      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant pt-gutter-xs">RKIC ACADEMY • KOŠICE • 2027</p>
     </footer>
   </div>
 
@@ -547,20 +516,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       // Interactive Discipline Tabs + Date-Sorted History + Custom Disciplines
       (function initTestingTabs() {
-        const defaults = {
-          inline: {
-            '100m': [{ date: '22.12.2026', discipline: '100m', value: '11.42' }, { date: '12.12.2026', discipline: '100m', value: '11.68' }],
-            '300m': [{ date: '22.12.2026', discipline: '300m', value: '31.08' }, { date: '12.12.2026', discipline: '300m', value: '31.85' }],
-            '500m': [{ date: '22.12.2026', discipline: '500m', value: '46.92' }, { date: '12.12.2026', discipline: '500m', value: '47.40' }],
-            '1000m': [{ date: '22.12.2026', discipline: '1000m', value: '96.40' }, { date: '12.12.2026', discipline: '1000m', value: '98.20' }]
-          },
-          gym: {
-            'Vert. Jump': [{ date: '12.12.2026', discipline: 'Vert. Jump', value: '46 cm' }, { date: '14.10.2026', discipline: 'Vert. Jump', value: '43 cm' }],
-            'Broad Jump': [{ date: '12.12.2026', discipline: 'Broad Jump', value: '242 cm' }, { date: '14.10.2026', discipline: 'Broad Jump', value: '235 cm' }],
-            'Squat 1RM': [{ date: '12.12.2026', discipline: 'Squat 1RM', value: '95 kg' }, { date: '14.10.2026', discipline: 'Squat 1RM', value: '90 kg' }],
-            'Plank': [{ date: '12.12.2026', discipline: 'Plank', value: '195 s' }, { date: '14.10.2026', discipline: 'Plank', value: '170 s' }]
-          }
-        };
+        const defaults = { inline: {}, gym: {} };
 
         function parseDateMs(str) {
           const m = String(str || '').match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
@@ -577,51 +533,41 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }
         } catch (e) {}
 
-        // Sync PB-Inline entries entered by Admin (track, time, date)
+        // Sync PB-Inline entries entered by Admin (Last 3 Races: Date, Place, Rank)
         (function syncPbInline() {
           const pbRows = document.getElementById('pb-inline-rows');
           if (!pbRows) return;
-          const pbCustom = storedItems
-            .filter((x) => String(x.category || '') === 'PB-Inline')
+          const activeUser = (localStorage.getItem('rkic_user_name') || '').trim().toLowerCase();
+          const allPb = storedItems.filter((x) => String(x.category || '') === 'PB-Inline');
+          const userPb = activeUser
+            ? allPb.filter((x) => String(x.athlete || '').trim().toLowerCase() === activeUser)
+            : [];
+          const pbCustom = (userPb.length ? userPb : allPb)
             .slice()
-            .sort((a, b) => parseDateMs(b.date) - parseDateMs(a.date));
+            .sort((a, b) => parseDateMs(b.date) - parseDateMs(a.date))
+            .slice(0, 3);
           if (pbCustom.length === 0) return;
-          const merged = new Map();
-          pbCustom.forEach((item) => {
-            if (item.discipline && !merged.has(item.discipline)) merged.set(item.discipline, item);
-          });
-          const defaultPb = [
-            { discipline: '300m', value: '31.08', date: '14.12.2026' },
-            { discipline: '500m', value: '46.92', date: '14.12.2026' },
-            { discipline: '1000m', value: '1:36.40', date: '29.11.2026' },
-            { discipline: '5000m', value: '8:14.20', date: '15.11.2026' }
-          ];
-          defaultPb.forEach((d) => { if (!merged.has(d.discipline)) merged.set(d.discipline, d); });
           pbRows.innerHTML = '';
-          Array.from(merged.values()).slice(0, 4).forEach((item) => {
+          pbCustom.forEach((item) => {
             const row = document.createElement('div');
-            row.className = 'grid grid-cols-12 items-center rounded bg-surface-container-lowest/20 px-gutter-sm py-1.5';
+            row.className = 'grid grid-cols-12 items-center rounded bg-surface-container-lowest/20 px-gutter-sm py-2';
             row.innerHTML =
-              '<span data-design-text-token="body-md" class="col-span-4 font-body text-body-md text-on-primary-container"></span>' +
-              '<span data-design-text-token="title-lg" class="col-span-4 font-headline text-title-lg text-on-primary-container tabular-nums"></span>' +
-              '<span data-design-text-token="label-sm" class="col-span-4 text-right font-mono text-label-sm text-on-primary-container tabular-nums"></span>';
+              '<span data-design-text-token="label-sm" class="col-span-4 font-mono text-label-sm text-on-primary-container tabular-nums"></span>' +
+              '<span data-design-text-token="body-md" class="col-span-5 truncate font-body text-body-md text-on-primary-container"></span>' +
+              '<span data-design-text-token="title-lg" class="col-span-3 text-right font-headline text-title-lg text-on-primary-container tabular-nums"></span>';
             const s = row.querySelectorAll('span');
-            s[0].textContent = item.discipline || '';
-            s[1].textContent = item.value || '';
-            s[2].textContent = item.date || '';
+            s[0].textContent = item.date || '';
+            s[1].textContent = item.place || item.discipline || '';
+            s[2].textContent = item.value || '';
             pbRows.appendChild(row);
           });
         })();
 
         function getEntriesFor(prefix, disc) {
-          const custom = storedItems
+          return storedItems
             .filter((x) => x.discipline === disc)
             .slice()
             .sort((a, b) => parseDateMs(b.date) - parseDateMs(a.date));
-          const fallback = (defaults[prefix] && defaults[prefix][disc]) || [];
-          if (custom.length >= 2) return custom;
-          if (custom.length === 1) return fallback[1] ? [custom[0], fallback[1]] : custom;
-          return fallback;
         }
 
         const activeDisc = { inline: '100m', gym: 'Vert. Jump' };
@@ -630,12 +576,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           activeDisc[prefix] = disc;
           const all = getEntriesFor(prefix, disc);
           const pair = all.slice(0, 2);
-          if (pair.length === 0) return;
 
           const histBtn = document.getElementById(prefix + '-history-btn');
           if (histBtn) histBtn.textContent = 'History (' + all.length + ')';
 
           const rowsEl = document.getElementById(prefix + '-testing-rows');
+          if (pair.length === 0) {
+            if (rowsEl) rowsEl.innerHTML = '<p data-design-text-token="body-md" class="font-body text-body-md text-on-primary-container/70 text-center py-2">No results yet.</p>';
+            const pctEl = document.getElementById(prefix + '-pct-label');
+            const titleEl = document.getElementById(prefix + '-trend-title');
+            const subEl = document.getElementById(prefix + '-trend-sub');
+            const ringEl = document.getElementById(prefix + '-donut-ring');
+            if (pctEl) pctEl.textContent = '—';
+            if (titleEl) titleEl.textContent = 'No data yet';
+            if (subEl) subEl.textContent = 'Waiting for testing entries';
+            if (ringEl) ringEl.setAttribute('stroke-dashoffset', '150.8');
+            return;
+          }
+
           if (rowsEl) {
             rowsEl.innerHTML = '';
             pair.forEach((item, idx) => {
@@ -758,7 +716,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const rawProfiles = localStorage.getItem('rkic_athlete_profiles');
         if (rawProfiles) {
           const allProfiles = JSON.parse(rawProfiles);
-          const p = allProfiles['Jolka Test'];
+          const activeUserName = localStorage.getItem('rkic_user_name') || '';
+          const p = allProfiles[activeUserName];
           if (p) {
             const setText = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
             if (p.name) {

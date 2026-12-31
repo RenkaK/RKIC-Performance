@@ -193,7 +193,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Club Footer -->
     <footer class="relative flex flex-col items-center pt-gutter-lg">
-      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">RKIC ACADEMY • KOŠICE</p>
+      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">RKIC ACADEMY • KOŠICE • 2027</p>
     </footer>
   </div>
 
@@ -201,38 +201,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     (function () {
       localStorage.setItem('rkic_unread_community', '0');
 
-      var defaultPosts = [
-        {
-          id: 'demo_1',
-          author: 'Coach Lukáš',
-          isCoach: true,
-          time: '2h ago',
-          title: 'Saturday Track Gear Reminder',
-          body: "Great speed block this week! Remember to bring spare bearings and rain wheels for Saturday's track session.",
-          likes: 14,
-          liked: false
-        },
-        {
-          id: 'demo_2',
-          author: 'Jolka Test',
-          isCoach: false,
-          time: 'Yesterday',
-          title: 'Zone 2 Base Ride Done',
-          body: "Finished 42 km Zone 2 cadence ride — legs feel ready for tomorrow's 500m intervals.",
-          likes: 9,
-          liked: false
-        },
-        {
-          id: 'demo_3',
-          author: 'Marek Kováč',
-          isCoach: false,
-          time: '2d ago',
-          title: 'Evening Strength Block',
-          body: 'New PB on box jumps and single-leg squats during evening gym block.',
-          likes: 11,
-          liked: false
-        }
-      ];
+      var defaultPosts = [];
 
       function loadPosts() {
         try {
@@ -270,8 +239,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       function createPostCard(item, sourceType) {
         var isAdmin = localStorage.getItem('rkic_role') !== 'athlete';
+        var currentUser = localStorage.getItem('rkic_user_name') || (isAdmin ? 'Coach' : 'Athlete');
         var isCoach = !!item.isCoach || sourceType === 'announcement';
-        var canDelete = isAdmin || (!isCoach && item.author === 'Jolka Test');
+        var canDelete = isAdmin || (!isCoach && item.author === currentUser);
         var article = document.createElement('article');
         article.className = isCoach
           ? 'rounded-md bg-gradient-to-r from-primary-container/30 via-primary-container/10 to-surface-container border border-primary-container p-gutter-md flex flex-col gap-gutter-xs'
@@ -299,7 +269,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             '</button>' +
           '</div>';
 
-        article.querySelector('.post-author').textContent = item.author || (isCoach ? 'Coach Lukáš' : 'Jolka Test');
+        article.querySelector('.post-author').textContent = item.author || (isCoach ? 'Coach' : currentUser);
         article.querySelector('.post-time').textContent = item.time || 'Just now';
         article.querySelector('h2').textContent = item.title || '';
         article.querySelector('p').textContent = item.body || '';
@@ -368,10 +338,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (!title || !text) return;
 
         var isAdmin = localStorage.getItem('rkic_role') !== 'athlete';
+        var currentUser = localStorage.getItem('rkic_user_name') || (isAdmin ? 'Coach' : 'Athlete');
         var posts = loadPosts();
         posts.unshift({
           id: 'post_' + Date.now(),
-          author: isAdmin ? 'Coach Lukáš' : 'Jolka Test',
+          author: currentUser,
           isCoach: isAdmin,
           time: 'Just now',
           title: title,

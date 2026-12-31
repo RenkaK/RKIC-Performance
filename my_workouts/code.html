@@ -162,23 +162,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="relative w-16 h-16 shrink-0 flex items-center justify-center text-primary">
           <svg viewBox="0 0 64 64" class="w-16 h-16 -rotate-90" aria-hidden="true">
             <circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-opacity="0.16" stroke-width="7"></circle>
-            <circle id="mw-plan-ring" cx="32" cy="32" r="24" fill="none" stroke="#00DC7D" stroke-width="7" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="40.7"></circle>
+            <circle id="mw-plan-ring" cx="32" cy="32" r="24" fill="none" stroke="#00DC7D" stroke-width="7" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8"></circle>
           </svg>
-          <span id="mw-plan-pct" data-design-text-token="label-md" class="absolute font-mono text-label-md text-on-surface tabular-nums">73%</span>
+          <span id="mw-plan-pct" data-design-text-token="label-md" class="absolute font-mono text-label-md text-on-surface tabular-nums">0%</span>
         </div>
         <div class="flex-1 min-w-0 flex flex-col gap-1.5">
           <div class="flex items-center justify-between gap-2">
             <h2 data-design-text-token="title-lg" class="font-headline text-title-lg uppercase italic text-on-surface min-w-0 truncate">Monthly Plan</h2>
-            <span id="mw-plan-ratio" data-design-text-token="label-sm" class="font-mono text-label-sm text-primary bg-surface-container-high border border-outline-variant px-2 py-0.5 rounded-full tabular-nums whitespace-nowrap shrink-0">19 / 26</span>
+            <span id="mw-plan-ratio" data-design-text-token="label-sm" class="font-mono text-label-sm text-primary bg-surface-container-high border border-outline-variant px-2 py-0.5 rounded-full tabular-nums whitespace-nowrap shrink-0">0 / 0</span>
           </div>
           <div class="flex flex-wrap items-center gap-x-gutter-md gap-y-1 text-on-surface-variant">
             <span class="inline-flex items-center gap-1.5 font-label text-label-sm">
               <span class="w-2 h-2 rounded-full bg-discipline-green" aria-hidden="true"></span>
-              <span id="mw-plan-done">19 completed</span>
+              <span id="mw-plan-done">0 completed</span>
             </span>
             <span class="inline-flex items-center gap-1.5 font-label text-label-sm">
               <span class="w-2 h-2 rounded-full bg-outline" aria-hidden="true"></span>
-              <span id="mw-plan-left">7 remaining</span>
+              <span id="mw-plan-left">0 remaining</span>
             </span>
           </div>
         </div>
@@ -304,15 +304,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </div>
 
-      <!-- Polar Flow Link Upload Form -->
+      <!-- Polar Flow Link & File Upload Form -->
       <form id="polar-import-form" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
         <div class="flex flex-col gap-gutter-xs">
           <label for="polar-url-input" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-secondary">Polar Flow Session Link</label>
           <input id="polar-url-input" type="url" placeholder="https://flow.polar.com/training/analysis/..." class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">
         </div>
 
-        <div class="flex items-center gap-gutter-sm">
-          <div class="flex-1 flex flex-col gap-gutter-xs">
+        <!-- Optional Polar CSV / TCX File Upload -->
+        <div class="flex flex-col gap-1.5 rounded-sm bg-surface-container-low border border-outline-variant/80 p-2">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary flex items-center gap-1">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">upload_file</span>
+              Polar Export (.CSV / .TCX)
+            </span>
+            <label for="polar-file-input" class="cursor-pointer inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm uppercase hover:border-secondary-container transition-colors">Choose File</label>
+            <input id="polar-file-input" type="file" accept=".csv,.tcx,.xml,text/csv,application/xml,text/xml" class="hidden">
+          </div>
+          <span id="polar-parsed-preview" class="font-mono text-label-sm text-discipline-green hidden"></span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="polar-date-input" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-secondary">Workout Date</label>
+            <input id="polar-date-input" type="date" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface focus:border-secondary-container focus:ring-0">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
             <label for="polar-discipline-select" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-secondary">Discipline</label>
             <select id="polar-discipline-select" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface focus:border-secondary-container focus:ring-0">
               <option value="inline">Inline</option>
@@ -321,21 +339,44 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <option value="recovery">Recovery</option>
             </select>
           </div>
+        </div>
 
-          <div class="flex items-end pt-5">
-            <button type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-lg uppercase tracking-wide hover:bg-secondary-container hover:text-on-secondary-container transition-colors">
-              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_link</span>
-              <span data-design-text-token="label-lg" class="font-label text-label-lg">Import</span>
+        <!-- Post-Workout Feeling / Readiness Check-in -->
+        <div class="flex flex-col gap-1.5 rounded-sm bg-surface-container-low border border-outline-variant/80 p-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-secondary">How did you feel after training?</span>
+          <div id="feeling-picker" class="grid grid-cols-5 gap-1" role="group" aria-label="Post-workout feeling">
+            <button type="button" data-feeling="5" class="feeling-btn py-1.5 px-1 rounded-sm border border-outline-variant bg-surface-container text-on-surface-variant font-label text-label-sm flex flex-col items-center gap-0.5 hover:border-secondary-container transition-colors">
+              <span class="font-mono text-label-md">5</span><span>Fresh</span>
+            </button>
+            <button type="button" data-feeling="4" class="feeling-btn py-1.5 px-1 rounded-sm border border-secondary-container bg-primary-container text-on-primary-container font-label text-label-sm flex flex-col items-center gap-0.5 transition-colors">
+              <span class="font-mono text-label-md">4</span><span>Good</span>
+            </button>
+            <button type="button" data-feeling="3" class="feeling-btn py-1.5 px-1 rounded-sm border border-outline-variant bg-surface-container text-on-surface-variant font-label text-label-sm flex flex-col items-center gap-0.5 hover:border-secondary-container transition-colors">
+              <span class="font-mono text-label-md">3</span><span>OK</span>
+            </button>
+            <button type="button" data-feeling="2" class="feeling-btn py-1.5 px-1 rounded-sm border border-outline-variant bg-surface-container text-on-surface-variant font-label text-label-sm flex flex-col items-center gap-0.5 hover:border-secondary-container transition-colors">
+              <span class="font-mono text-label-md">2</span><span>Tired</span>
+            </button>
+            <button type="button" data-feeling="1" class="feeling-btn py-1.5 px-1 rounded-sm border border-outline-variant bg-surface-container text-on-surface-variant font-label text-label-sm flex flex-col items-center gap-0.5 hover:border-secondary-container transition-colors">
+              <span class="font-mono text-label-md">1</span><span>Drained</span>
             </button>
           </div>
+          <input id="polar-feeling-note" type="text" placeholder="Short note (legs heavy, great focus, etc.)..." aria-label="Post-workout note" class="w-full rounded-sm bg-surface-container border border-outline-variant px-2 py-1 font-body text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">
         </div>
-        <span id="import-status" data-design-text-token="label-md" class="font-label text-label-md text-discipline-green" aria-live="polite"></span>
+
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span id="import-status" data-design-text-token="label-md" class="font-label text-label-md text-discipline-green" aria-live="polite"></span>
+          <button type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-label text-label-lg uppercase tracking-wide hover:bg-secondary-container hover:text-on-secondary-container transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_link</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Import</span>
+          </button>
+        </div>
       </form>
     </div>
 
     <!-- Club Footer -->
     <footer class="relative flex flex-col items-center pt-gutter-lg">
-      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">RKIC ACADEMY • KOŠICE</p>
+      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">RKIC ACADEMY • KOŠICE • 2027</p>
     </footer>
   </div>
 
@@ -355,34 +396,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var currentPeriod = 'weekly';
       var activeFilter = null;
 
+      var emptyZone = { total: '00h 00m', z5: ['00h 00m • 0%', 0], z4: ['00h 00m • 0%', 0], z3: ['00h 00m • 0%', 0], z2: ['00h 00m • 0%', 0], z1: ['00h 00m • 0%', 0] };
+      var emptyPeriod = { all: emptyZone, inline: emptyZone, bike: emptyZone, gym: emptyZone, recovery: emptyZone };
       var zoneStats = {
-        daily: {
-          all: { total: '02h 10m', z5: ['00h 13m • 10%', 10], z4: ['00h 31m • 24%', 24], z3: ['00h 40m • 31%', 31], z2: ['00h 30m • 23%', 23], z1: ['00h 16m • 12%', 12] },
-          inline: { total: '01h 15m', z5: ['00h 10m • 13%', 13], z4: ['00h 24m • 32%', 32], z3: ['00h 23m • 31%', 31], z2: ['00h 12m • 16%', 16], z1: ['00h 06m • 8%', 8] },
-          bike: { total: '00h 00m', z5: ['00h 00m • 0%', 0], z4: ['00h 00m • 0%', 0], z3: ['00h 00m • 0%', 0], z2: ['00h 00m • 0%', 0], z1: ['00h 00m • 0%', 0] },
-          gym: { total: '00h 55m', z5: ['00h 03m • 5%', 5], z4: ['00h 07m • 13%', 13], z3: ['00h 17m • 31%', 31], z2: ['00h 18m • 33%', 33], z1: ['00h 10m • 18%', 18] },
-          recovery: { total: '00h 00m', z5: ['00h 00m • 0%', 0], z4: ['00h 00m • 0%', 0], z3: ['00h 00m • 0%', 0], z2: ['00h 00m • 0%', 0], z1: ['00h 00m • 0%', 0] }
-        },
-        weekly: {
-          all: { total: '08h 45m', z5: ['00h 42m • 8%', 8], z4: ['01h 55m • 22%', 22], z3: ['02h 38m • 30%', 30], z2: ['02h 27m • 28%', 28], z1: ['01h 03m • 12%', 12] },
-          inline: { total: '04h 10m', z5: ['00h 30m • 12%', 12], z4: ['01h 15m • 30%', 30], z3: ['01h 20m • 32%', 32], z2: ['00h 45m • 18%', 18], z1: ['00h 20m • 8%', 8] },
-          bike: { total: '02h 40m', z5: ['00h 08m • 5%', 5], z4: ['00h 32m • 20%', 20], z3: ['00h 56m • 35%', 35], z2: ['00h 51m • 32%', 32], z1: ['00h 13m • 8%', 8] },
-          gym: { total: '01h 10m', z5: ['00h 04m • 6%', 6], z4: ['00h 08m • 11%', 11], z3: ['00h 18m • 26%', 26], z2: ['00h 25m • 36%', 36], z1: ['00h 15m • 21%', 21] },
-          recovery: { total: '00h 45m', z5: ['00h 00m • 0%', 0], z4: ['00h 00m • 0%', 0], z3: ['00h 04m • 9%', 9], z2: ['00h 26m • 58%', 58], z1: ['00h 15m • 33%', 33] }
-        },
-        monthly: {
-          all: { total: '34h 20m', z5: ['03h 05m • 9%', 9], z4: ['08h 15m • 24%', 24], z3: ['10h 18m • 30%', 30], z2: ['08h 56m • 26%', 26], z1: ['03h 46m • 11%', 11] },
-          inline: { total: '16h 15m', z5: ['02h 07m • 13%', 13], z4: ['05h 02m • 31%', 31], z3: ['04h 52m • 30%', 30], z2: ['03h 05m • 19%', 19], z1: ['01h 09m • 7%', 7] },
-          bike: { total: '10h 40m', z5: ['00h 45m • 7%', 7], z4: ['02h 34m • 24%', 24], z3: ['03h 50m • 36%', 36], z2: ['02h 59m • 28%', 28], z1: ['00h 32m • 5%', 5] },
-          gym: { total: '04h 55m', z5: ['00h 13m • 4%', 4], z4: ['00h 39m • 13%', 13], z3: ['01h 20m • 27%', 27], z2: ['01h 37m • 33%', 33], z1: ['01h 06m • 23%', 23] },
-          recovery: { total: '02h 30m', z5: ['00h 00m • 0%', 0], z4: ['00h 00m • 0%', 0], z3: ['00h 16m • 11%', 11], z2: ['01h 15m • 50%', 50], z1: ['00h 59m • 39%', 39] }
-        }
+        daily: emptyPeriod,
+        weekly: emptyPeriod,
+        monthly: emptyPeriod
       };
 
-      var dailySessions = [
-        { time: '07:30', disc: 'inline', label: 'Inline', title: 'Technical & Starts', duration: '01h 15m', dot: 'bg-secondary-container', text: 'text-secondary' },
-        { time: '17:00', disc: 'gym', label: 'Gym', title: 'Explosive Power & Core', duration: '00h 55m', dot: 'bg-discipline-red', text: 'text-discipline-red-text' }
-      ];
+      var dailySessions = [];
 
       function formatTodayLabel() {
         var now = new Date();
@@ -432,7 +454,101 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }).join('');
       }
 
+      function fmtZoneDur(sec) {
+        var totalMin = Math.round((Number(sec) || 0) / 60);
+        var h = Math.floor(totalMin / 60);
+        var m = totalMin % 60;
+        return (h < 10 ? '0' + h : String(h)) + 'h ' + (m < 10 ? '0' + m : String(m)) + 'm';
+      }
+
+      function parseWorkoutDate(str) {
+        var m = String(str || '').match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+        if (!m) return null;
+        return new Date(parseInt(m[3], 10), parseInt(m[2], 10) - 1, parseInt(m[1], 10));
+      }
+
+      function buildZoneBucket(list) {
+        var sumSec = 0;
+        var sumZones = [0, 0, 0, 0, 0];
+        list.forEach(function (w) {
+          var dur = Number(w.durationSec) || 0;
+          sumSec += dur;
+          if (Array.isArray(w.zonesSec)) {
+            var zTotal = w.zonesSec.reduce(function (a, b) { return a + (Number(b) || 0); }, 0);
+            if (zTotal > 0) {
+              for (var i = 0; i < 5; i++) {
+                var share = (Number(w.zonesSec[i]) || 0) / zTotal;
+                sumZones[i] += dur > 0 ? share * dur : (Number(w.zonesSec[i]) || 0);
+              }
+            }
+          }
+        });
+        var totalZ = sumZones.reduce(function (a, b) { return a + b; }, 0);
+        var bucket = { total: fmtZoneDur(sumSec) };
+        for (var zi = 0; zi < 5; zi++) {
+          var pct = totalZ > 0 ? Math.round((sumZones[zi] / totalZ) * 100) : 0;
+          var zSec = totalZ > 0 ? (sumSec > 0 ? sumZones[zi] : 0) : 0;
+          bucket['z' + (zi + 1)] = [fmtZoneDur(zSec) + ' • ' + pct + '%', pct];
+        }
+        return bucket;
+      }
+
+      function recomputeZoneStats() {
+        var targetName = athleteName || localStorage.getItem('rkic_user_name') || 'Athlete';
+        var workouts = [];
+        try {
+          var rawPlan = localStorage.getItem('rkic_monthly_plan');
+          var allPlans = rawPlan ? JSON.parse(rawPlan) : {};
+          var mp = allPlans[targetName];
+          if (mp && Array.isArray(mp.workouts)) workouts = mp.workouts;
+        } catch (e) {}
+
+        var now = new Date();
+        var todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+        var weekStart = todayStart - 6 * 86400000;
+        var monthStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+
+        var discDot = {
+          inline: { dot: 'bg-secondary-container', text: 'text-secondary', label: 'Inline' },
+          bike: { dot: 'bg-discipline-green', text: 'text-discipline-green', label: 'Bike' },
+          gym: { dot: 'bg-discipline-red', text: 'text-discipline-red-text', label: 'Gym' },
+          recovery: { dot: 'bg-discipline-gold', text: 'text-discipline-gold', label: 'Recovery' }
+        };
+
+        dailySessions = [];
+        var byPeriod = { daily: [], weekly: [], monthly: [] };
+        workouts.forEach(function (w) {
+          var d = parseWorkoutDate(w.date);
+          var ms = d ? d.getTime() : todayStart;
+          if (ms === todayStart) {
+            byPeriod.daily.push(w);
+            var st = discDot[w.disc] || discDot.inline;
+            dailySessions.push({
+              disc: w.disc || 'inline',
+              time: w.date || '',
+              dot: st.dot,
+              text: st.text,
+              label: st.label,
+              title: w.title || 'Workout',
+              duration: w.durationSec ? fmtZoneDur(w.durationSec) : (w.zone || '')
+            });
+          }
+          if (ms >= weekStart && ms <= todayStart + 86400000) byPeriod.weekly.push(w);
+          if (ms >= monthStart) byPeriod.monthly.push(w);
+        });
+
+        ['daily', 'weekly', 'monthly'].forEach(function (pKey) {
+          var pList = byPeriod[pKey];
+          var periodObj = { all: buildZoneBucket(pList) };
+          ['inline', 'bike', 'gym', 'recovery'].forEach(function (dKey) {
+            periodObj[dKey] = buildZoneBucket(pList.filter(function (w) { return (w.disc || 'inline') === dKey; }));
+          });
+          zoneStats[pKey] = periodObj;
+        });
+      }
+
       function renderZones() {
+        recomputeZoneStats();
         var key = activeFilter || 'all';
         var data = zoneStats[currentPeriod][key];
         document.getElementById('zone-total-time').textContent = data.total;
@@ -498,9 +614,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var urlInput = document.getElementById('polar-url-input');
       var importStatus = document.getElementById('import-status');
 
+      function countLivePlannedTrainings(name) {
+        var total = 0;
+        try {
+          var rawWs = localStorage.getItem('rkic_week_sessions');
+          if (rawWs) {
+            var ws = JSON.parse(rawWs);
+            ['W1', 'W2', 'W3', 'W4'].forEach(function (w) {
+              if (Array.isArray(ws[w])) total += ws[w].length;
+            });
+          }
+        } catch (e) {}
+        try {
+          var rawIndiv = localStorage.getItem('rkic_individual_days_v3');
+          if (rawIndiv) {
+            var indiv = JSON.parse(rawIndiv);
+            var ath = indiv[name];
+            if (ath) {
+              ['gymnasium', 'individual'].forEach(function (track) {
+                var tMap = ath[track];
+                if (tMap && typeof tMap === 'object') {
+                  Object.keys(tMap).forEach(function (d) {
+                    if (tMap[d] && tMap[d].text && String(tMap[d].text).trim()) total += 1;
+                  });
+                }
+              });
+            }
+          }
+        } catch (e) {}
+        return total;
+      }
+
       function renderMonthlyPlanDonut() {
-        var targetName = athleteName || 'Jolka Test';
-        var mp = { planned: 26, completed: 19 };
+        var targetName = athleteName || localStorage.getItem('rkic_user_name') || 'Athlete';
+        var mp = { planned: 0, completed: 0 };
         try {
           var rawPlan = localStorage.getItem('rkic_monthly_plan');
           if (rawPlan) {
@@ -508,10 +655,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             if (allPlans[targetName]) mp = allPlans[targetName];
           }
         } catch (e) {}
-        var planned = Math.max(1, Number(mp.planned) || 26);
+        var planned = countLivePlannedTrainings(targetName);
         var done = Math.max(0, Number(mp.completed) || 0);
         var left = Math.max(0, planned - done);
-        var pct = Math.min(100, Math.round((done / planned) * 100));
+        var pct = planned > 0 ? Math.min(100, Math.round((done / planned) * 100)) : 0;
         var ringEl = document.getElementById('mw-plan-ring');
         var pctEl = document.getElementById('mw-plan-pct');
         var ratioEl = document.getElementById('mw-plan-ratio');
@@ -524,50 +671,282 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (leftEl) leftEl.textContent = left + ' remaining';
       }
       renderMonthlyPlanDonut();
+      renderZones();
+
+      var dateInput = document.getElementById('polar-date-input');
+      if (dateInput) {
+        var todayD = new Date();
+        var tM = (todayD.getMonth() + 1) < 10 ? '0' + (todayD.getMonth() + 1) : String(todayD.getMonth() + 1);
+        var tDay = todayD.getDate() < 10 ? '0' + todayD.getDate() : String(todayD.getDate());
+        dateInput.value = todayD.getFullYear() + '-' + tM + '-' + tDay;
+      }
+
+      var selectedFeeling = 4;
+      var feelingBtns = document.querySelectorAll('.feeling-btn');
+      var feelingNoteInput = document.getElementById('polar-feeling-note');
+      feelingBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedFeeling = Number(btn.getAttribute('data-feeling')) || 4;
+          feelingBtns.forEach(function (b) {
+            var active = Number(b.getAttribute('data-feeling')) === selectedFeeling;
+            b.className = 'feeling-btn py-1.5 px-1 rounded-sm border font-label text-label-sm flex flex-col items-center gap-0.5 transition-colors ' +
+              (active
+                ? 'border-secondary-container bg-primary-container text-on-primary-container'
+                : 'border-outline-variant bg-surface-container text-on-surface-variant hover:border-secondary-container');
+          });
+        });
+      });
+
+      var polarFileInput = document.getElementById('polar-file-input');
+      var polarParsedPreview = document.getElementById('polar-parsed-preview');
+      var parsedPolarData = null;
+
+      function getAthleteMaxHr(name) {
+        try {
+          var raw = localStorage.getItem('rkic_athlete_profiles');
+          if (raw) {
+            var map = JSON.parse(raw);
+            if (map[name] && Number(map[name].maxHr) > 100) return Number(map[name].maxHr);
+          }
+        } catch (e) {}
+        return 195;
+      }
+
+      function fmtDur(sec) {
+        var s = Math.max(0, Math.round(sec || 0));
+        var h = Math.floor(s / 3600);
+        var m = Math.floor((s % 3600) / 60);
+        return (h < 10 ? '0' + h : h) + 'h ' + (m < 10 ? '0' + m : m) + 'm';
+      }
+
+      function parsePolarFileContent(text, fileName) {
+        var targetName = athleteName || localStorage.getItem('rkic_user_name') || 'Athlete';
+        var maxHrRef = getAthleteMaxHr(targetName);
+        var res = { dateIso: '', durationSec: 0, avgHr: 0, maxHr: 0, zonesSec: [0, 0, 0, 0, 0], label: fileName };
+
+        if (/\.tcx$/i.test(fileName) || text.indexOf('<TrainingCenterDatabase') !== -1) {
+          var doc = new DOMParser().parseFromString(text, 'text/xml');
+          var idEl = doc.querySelector('Activity > Id') || doc.querySelector('Lap');
+          var startIso = idEl ? (idEl.getAttribute('StartTime') || idEl.textContent || '') : '';
+          var dm = startIso.match(/^(\d{4}-\d{2}-\d{2})/);
+          if (dm) res.dateIso = dm[1];
+
+          var laps = doc.querySelectorAll('Lap');
+          var totalSec = 0;
+          laps.forEach(function (lap) {
+            var tt = lap.querySelector('TotalTimeSeconds');
+            if (tt) totalSec += parseFloat(tt.textContent) || 0;
+          });
+          res.durationSec = Math.round(totalSec);
+
+          var hrs = [];
+          doc.querySelectorAll('Trackpoint > HeartRateBpm > Value').forEach(function (el) {
+            var v = parseInt(el.textContent, 10);
+            if (!isNaN(v) && v > 30 && v < 240) hrs.push(v);
+          });
+          if (hrs.length > 0) {
+            var sumHr = 0;
+            var mx = 0;
+            hrs.forEach(function (hr) {
+              sumHr += hr;
+              if (hr > mx) mx = hr;
+              var pct = hr / maxHrRef;
+              if (pct < 0.60) res.zonesSec[0] += 1;
+              else if (pct < 0.70) res.zonesSec[1] += 1;
+              else if (pct < 0.80) res.zonesSec[2] += 1;
+              else if (pct < 0.90) res.zonesSec[3] += 1;
+              else res.zonesSec[4] += 1;
+            });
+            res.avgHr = Math.round(sumHr / hrs.length);
+            res.maxHr = mx;
+          }
+          return res;
+        }
+
+        // CSV Polar Flow export
+        var lines = text.split(/\r?\n/).filter(function (l) { return l.trim().length > 0; });
+        if (lines.length >= 2) {
+          var sep = lines[0].indexOf(';') !== -1 ? ';' : ',';
+          var headers = lines[0].split(sep).map(function (h) { return h.replace(/"/g, '').trim().toLowerCase(); });
+          var vals = lines[1].split(sep).map(function (v) { return v.replace(/"/g, '').trim(); });
+          headers.forEach(function (h, i) {
+            var v = vals[i] || '';
+            if ((h === 'date' || h.indexOf('date') !== -1) && !res.dateIso) {
+              var mIso = v.match(/(\d{4})-(\d{2})-(\d{2})/);
+              var mEu = v.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+              if (mIso) res.dateIso = mIso[0];
+              else if (mEu) res.dateIso = mEu[3] + '-' + (mEu[2].length < 2 ? '0' + mEu[2] : mEu[2]) + '-' + (mEu[1].length < 2 ? '0' + mEu[1] : mEu[1]);
+            }
+            if (h.indexOf('duration') !== -1 && v.indexOf(':') !== -1) {
+              var p = v.split(':').map(Number);
+              if (p.length === 3) res.durationSec = p[0] * 3600 + p[1] * 60 + p[2];
+              else if (p.length === 2) res.durationSec = p[0] * 60 + p[1];
+            }
+            if (h.indexOf('average heart rate') !== -1 || h === 'avg hr') res.avgHr = parseInt(v, 10) || res.avgHr;
+            if (h.indexOf('max heart rate') !== -1 || h === 'max hr') res.maxHr = parseInt(v, 10) || res.maxHr;
+          });
+          // Also check per-second HR column if detailed CSV
+          var hrCol = headers.findIndex(function (h) { return h === 'hr (bpm)' || h === 'heart rate' || h === 'hr'; });
+          if (hrCol !== -1 && lines.length > 5) {
+            var sum = 0, cnt = 0, mxCsv = 0;
+            for (var r = 1; r < lines.length; r++) {
+              var c = lines[r].split(sep);
+              var hv = parseInt((c[hrCol] || '').replace(/"/g, ''), 10);
+              if (!isNaN(hv) && hv > 30 && hv < 240) {
+                sum += hv; cnt += 1;
+                if (hv > mxCsv) mxCsv = hv;
+                var pct = hv / maxHrRef;
+                if (pct < 0.60) res.zonesSec[0] += 1;
+                else if (pct < 0.70) res.zonesSec[1] += 1;
+                else if (pct < 0.80) res.zonesSec[2] += 1;
+                else if (pct < 0.90) res.zonesSec[3] += 1;
+                else res.zonesSec[4] += 1;
+              }
+            }
+            if (cnt > 0) {
+              res.avgHr = res.avgHr || Math.round(sum / cnt);
+              res.maxHr = res.maxHr || mxCsv;
+              if (!res.durationSec) res.durationSec = cnt;
+            }
+          }
+        }
+        return res;
+      }
+
+      if (polarFileInput) {
+        polarFileInput.addEventListener('change', function () {
+          var file = polarFileInput.files && polarFileInput.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            parsedPolarData = parsePolarFileContent(String(ev.target.result || ''), file.name);
+            if (parsedPolarData.dateIso && dateInput) {
+              dateInput.value = parsedPolarData.dateIso;
+            }
+            if (polarParsedPreview) {
+              var parts = [file.name];
+              if (parsedPolarData.durationSec) parts.push(fmtDur(parsedPolarData.durationSec));
+              if (parsedPolarData.avgHr) parts.push('Avg ' + parsedPolarData.avgHr + ' bpm');
+              if (parsedPolarData.maxHr) parts.push('Max ' + parsedPolarData.maxHr + ' bpm');
+              polarParsedPreview.textContent = 'Extracted: ' + parts.join(' • ');
+              polarParsedPreview.classList.remove('hidden');
+            }
+          };
+          reader.readAsText(file);
+        });
+      }
+
+      function fetchPolarSharedLink(url) {
+        var SB_URL = 'https://mrlwnewsdjmtomuqgzdx.supabase.co';
+        var SB_KEY = 'sb_publishable_MdsCFHQM3mi6KWKQgRKdVw_31OcPbEq';
+        return fetch(SB_URL + '/functions/v1/polar-shared', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SB_KEY,
+            'Authorization': 'Bearer ' + SB_KEY
+          },
+          body: JSON.stringify({ url: url })
+        }).then(function (res) {
+          if (!res.ok) return null;
+          return res.json();
+        }).catch(function () { return null; });
+      }
 
       importForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        var targetName = athleteName || 'Jolka Test';
-        var now = new Date();
-        var dd = now.getDate() < 10 ? '0' + now.getDate() : String(now.getDate());
-        var mm = (now.getMonth() + 1) < 10 ? '0' + (now.getMonth() + 1) : String(now.getMonth() + 1);
-        var formattedDate = dd + '.' + mm + '.' + now.getFullYear();
         var rawUrl = (urlInput && urlInput.value ? urlInput.value.trim() : '');
-        var workoutTitle = 'Polar Flow Workout';
-        if (rawUrl && rawUrl.indexOf('http') === -1 && rawUrl.length <= 40) {
-          workoutTitle = rawUrl;
+        var isPolarShared = /^https?:\/\/flow\.polar\.com\/shared/i.test(rawUrl);
+
+        function finalizeSubmit(polarData) {
+          var targetName = athleteName || localStorage.getItem('rkic_user_name') || 'Athlete';
+          if (polarData && polarData.dateIso && dateInput && !dateInput.dataset.userEdited) {
+            dateInput.value = polarData.dateIso;
+          }
+          var chosenDate = (dateInput && dateInput.value) ? new Date(dateInput.value + 'T00:00:00') : new Date();
+          var dd = chosenDate.getDate() < 10 ? '0' + chosenDate.getDate() : String(chosenDate.getDate());
+          var mm = (chosenDate.getMonth() + 1) < 10 ? '0' + (chosenDate.getMonth() + 1) : String(chosenDate.getMonth() + 1);
+          var formattedDate = dd + '.' + mm + '.' + chosenDate.getFullYear();
+          var discSel = document.getElementById('polar-discipline-select');
+          var discVal = discSel ? discSel.value : 'inline';
+          var noteVal = feelingNoteInput ? feelingNoteInput.value.trim() : '';
+          var workoutTitle = 'Polar Flow Workout';
+          if (polarData && polarData.durationSec) {
+            workoutTitle = 'Polar • ' + fmtDur(polarData.durationSec) + (polarData.avgHr ? (' • ' + polarData.avgHr + ' bpm') : '');
+          } else if (rawUrl && rawUrl.indexOf('http') === -1 && rawUrl.length <= 40) {
+            workoutTitle = rawUrl;
+          }
+          var domZone = 'Z3';
+          if (polarData && polarData.zonesSec) {
+            var maxZ = -1;
+            polarData.zonesSec.forEach(function (v, idx) {
+              if (v > maxZ) { maxZ = v; domZone = 'Z' + (idx + 1); }
+            });
+          }
+          try {
+            var rawPlan = localStorage.getItem('rkic_monthly_plan');
+            var allPlans = rawPlan ? JSON.parse(rawPlan) : {};
+            var mp = allPlans[targetName] || {
+              planned: 0,
+              completed: 0,
+              totalTime: '00h 00m',
+              zones: [0, 0, 0, 0, 0],
+              workouts: []
+            };
+            if (!Array.isArray(mp.workouts)) mp.workouts = [];
+            mp.workouts.unshift({
+              date: formattedDate,
+              title: workoutTitle,
+              disc: discVal,
+              url: rawUrl,
+              zone: domZone,
+              durationSec: polarData ? (polarData.durationSec || 0) : 0,
+              avgHr: polarData ? (polarData.avgHr || 0) : 0,
+              maxHr: polarData ? (polarData.maxHr || 0) : 0,
+              zonesSec: polarData ? (polarData.zonesSec || null) : null,
+              feeling: selectedFeeling,
+              feelingNote: noteVal,
+              done: true,
+              uploaded: true
+            });
+            mp.completed = (Number(mp.completed) || 0) + 1;
+            var sumSec = 0;
+            var sumZones = [0, 0, 0, 0, 0];
+            mp.workouts.forEach(function (w) {
+              if (w.durationSec) sumSec += Number(w.durationSec) || 0;
+              if (Array.isArray(w.zonesSec)) {
+                for (var i = 0; i < 5; i++) sumZones[i] += Number(w.zonesSec[i]) || 0;
+              }
+            });
+            if (sumSec > 0) mp.totalTime = fmtDur(sumSec);
+            var totalZonePts = sumZones.reduce(function (a, b) { return a + b; }, 0);
+            if (totalZonePts > 0) {
+              mp.zones = sumZones.map(function (z) { return Math.round((z / totalZonePts) * 100); });
+            }
+            allPlans[targetName] = mp;
+            localStorage.setItem('rkic_monthly_plan', JSON.stringify(allPlans));
+          } catch (err) {}
+          renderMonthlyPlanDonut();
+          renderZones();
+          urlInput.value = '';
+          if (feelingNoteInput) feelingNoteInput.value = '';
+          if (polarFileInput) polarFileInput.value = '';
+          if (polarParsedPreview) polarParsedPreview.classList.add('hidden');
+          parsedPolarData = null;
+          importStatus.textContent = (polarData && polarData.zonesSec)
+            ? ('Polar zones & feeling saved for ' + formattedDate)
+            : ('Workout & feeling saved for ' + formattedDate);
+          setTimeout(function () { importStatus.textContent = ''; }, 3000);
         }
-        try {
-          var rawPlan = localStorage.getItem('rkic_monthly_plan');
-          var allPlans = rawPlan ? JSON.parse(rawPlan) : {};
-          var mp = allPlans[targetName] || {
-            planned: 26,
-            completed: 19,
-            totalTime: '13h 33m',
-            zones: [18, 38, 24, 14, 6],
-            workouts: [
-              { date: '29.12.2026', title: 'Track Intervals 6x500m', zone: 'Z4', done: true },
-              { date: '28.12.2026', title: 'Aerobic Skate 45 min', zone: 'Z2', done: true },
-              { date: '27.12.2026', title: 'Strength & Plyo', zone: 'Z3', done: true },
-              { date: '26.12.2026', title: 'Recovery Spin', zone: 'Z1', done: false }
-            ]
-          };
-          if (!Array.isArray(mp.workouts)) mp.workouts = [];
-          mp.workouts.unshift({
-            date: formattedDate,
-            title: workoutTitle,
-            zone: 'Z3',
-            done: true,
-            uploaded: true
+
+        if (!parsedPolarData && isPolarShared) {
+          importStatus.textContent = 'Reading Polar Flow link...';
+          fetchPolarSharedLink(rawUrl).then(function (data) {
+            finalizeSubmit(data && (data.durationSec || data.zonesSec) ? data : null);
           });
-          mp.completed = (Number(mp.completed) || 0) + 1;
-          allPlans[targetName] = mp;
-          localStorage.setItem('rkic_monthly_plan', JSON.stringify(allPlans));
-        } catch (err) {}
-        renderMonthlyPlanDonut();
-        urlInput.value = '';
-        importStatus.textContent = 'Workout imported from Polar Flow';
-        setTimeout(function () { importStatus.textContent = ''; }, 2500);
+        } else {
+          finalizeSubmit(parsedPolarData);
+        }
       });
     })();
   </script>

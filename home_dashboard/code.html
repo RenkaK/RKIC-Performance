@@ -158,6 +158,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="label-md" class="font-headline text-label-md uppercase tracking-wider text-on-surface">Notifications</span>
             <button id="mark-all-read-btn" type="button" data-design-text-token="label-sm" class="font-label text-label-sm text-secondary hover:text-on-surface transition-colors">Mark all read</button>
           </div>
+          <a href="../athlete-profile/AthleteProfile.html" id="notif-approved-row" hidden class="rounded bg-discipline-green/15 border border-discipline-green/60 p-gutter-xs flex items-center justify-between gap-gutter-xs hover:bg-discipline-green/25 transition-colors">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-lg text-discipline-green" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Account approved &amp; profile ready</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-discipline-green shrink-0">New</span>
+          </a>
           <a href="../messages/Messages.html" id="notif-msg-row" class="rounded bg-surface-container p-gutter-xs flex items-center justify-between gap-gutter-xs hover:bg-surface-container-highest transition-colors">
             <div class="flex items-center gap-gutter-xs">
               <span class="material-symbols-outlined text-title-lg text-secondary-container" aria-hidden="true">chat</span>
@@ -180,9 +187,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Welcome Greeting -->
       <section aria-label="Athlete Greeting" class="flex flex-col items-start gap-gutter-xs pt-gutter-xs">
         <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Welcome back,</span>
-        <h1 data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile uppercase italic text-secondary-container tracking-wide">JOLKA TEST!</h1>
+        <h1 id="welcome-user-name" data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile uppercase italic text-secondary-container tracking-wide">JOLKA TEST!</h1>
         <div class="w-24 h-1 rounded-full bg-secondary-container" aria-hidden="true"></div>
       </section>
+
+      <!-- Account Approved & Profile Filled Notification Banner -->
+      <div id="account-approved-banner" hidden role="status" class="rounded-md bg-discipline-green/15 border border-discipline-green p-gutter-sm flex items-start justify-between gap-gutter-sm">
+        <div class="flex items-start gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-lg text-discipline-green shrink-0" aria-hidden="true">verified_user</span>
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="label-md" class="font-headline text-label-md uppercase text-discipline-green">Account Confirmed &amp; Profile Ready</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Your coach has filled in your profile details and approved your account.</p>
+            <a id="approved-view-profile-link" href="../athlete-profile/AthleteProfile.html" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary hover:text-on-surface pt-0.5">View My Profile →</a>
+          </div>
+        </div>
+        <button id="dismiss-approved-btn" type="button" aria-label="Dismiss notification" class="text-on-surface-variant hover:text-on-surface shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
 
       <!-- 2x3 Tile Grid (3 rows x 2 columns) -->
       <nav aria-label="Dashboard Shortcuts" class="grid grid-cols-2 gap-gutter-sm">
@@ -280,7 +302,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-title-lg text-on-surface" aria-hidden="true">admin_panel_settings</span>
           <span data-design-text-token="label-lg" class="font-headline text-label-lg italic text-on-surface tracking-wide">Admin Panel</span>
         </div>
-        <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">chevron_right</span>
+        <div class="flex items-center gap-gutter-xs">
+          <span id="admin-pending-badge" hidden class="px-2 py-0.5 rounded-full bg-discipline-gold/20 border border-discipline-gold text-discipline-gold font-label text-label-sm uppercase tabular-nums"></span>
+          <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">chevron_right</span>
+        </div>
       </a>
     </div>
 
@@ -291,15 +316,71 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span data-design-text-token="label-lg" class="font-label text-label-lg">SIGN OUT</span>
       </a>
 
-      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">RKIC ACADEMY • KOŠICE</p>
+      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">RKIC ACADEMY • KOŠICE • 2027</p>
     </footer>
   </div>
 
   <script>
     (function () {
       var adminLink = document.getElementById('admin-panel-link');
-      if (adminLink && localStorage.getItem('rkic_role') === 'athlete') {
+      var isAthlete = localStorage.getItem('rkic_role') === 'athlete';
+      if (adminLink && isAthlete) {
         adminLink.hidden = true;
+      }
+
+      var userName = localStorage.getItem('rkic_user_name');
+      var welcomeEl = document.getElementById('welcome-user-name');
+      if (welcomeEl && userName) {
+        welcomeEl.textContent = userName.toUpperCase() + '!';
+      }
+
+      function getCurrentProfileKey() {
+        try {
+          var raw = localStorage.getItem('rkic_athlete_profiles');
+          var profiles = raw ? JSON.parse(raw) : {};
+          var uName = localStorage.getItem('rkic_user_name') || '';
+          var uEmail = (localStorage.getItem('rkic_user_email') || '').trim().toLowerCase();
+          if (uName && profiles[uName]) return { key: uName, profiles: profiles };
+          var found = Object.keys(profiles).find(function (k) {
+            return profiles[k] && profiles[k].email && profiles[k].email.trim().toLowerCase() === uEmail;
+          });
+          return found ? { key: found, profiles: profiles } : null;
+        } catch (e) { return null; }
+      }
+
+      function hasApprovedNotif() {
+        var res = getCurrentProfileKey();
+        return !!(res && res.profiles[res.key] && res.profiles[res.key].approvedNotification === true);
+      }
+
+      function clearApprovedNotif() {
+        var res = getCurrentProfileKey();
+        if (res && res.profiles[res.key]) {
+          res.profiles[res.key].approvedNotification = false;
+          try { localStorage.setItem('rkic_athlete_profiles', JSON.stringify(res.profiles)); } catch (e) {}
+        }
+        var banner = document.getElementById('account-approved-banner');
+        var notifRow = document.getElementById('notif-approved-row');
+        if (banner) banner.hidden = true;
+        if (notifRow) notifRow.hidden = true;
+        syncNotifications();
+      }
+
+      if (!isAthlete) {
+        try {
+          var rawRoster = localStorage.getItem('rkic_athletes_roster');
+          var roster = rawRoster ? JSON.parse(rawRoster) : [];
+          var rawProfs = localStorage.getItem('rkic_athlete_profiles');
+          var profs = rawProfs ? JSON.parse(rawProfs) : {};
+          var pendingCount = roster.filter(function (r) {
+            return r && (r.status === 'pending' || (profs[r.name] && profs[r.name].status === 'pending'));
+          }).length;
+          var pendingBadge = document.getElementById('admin-pending-badge');
+          if (pendingBadge && pendingCount > 0) {
+            pendingBadge.textContent = pendingCount + ' pending';
+            pendingBadge.hidden = false;
+          }
+        } catch (e) {}
       }
 
       function getCount(key, fallback) {
@@ -310,8 +391,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function syncNotifications() {
-        var msgCount = getCount('rkic_unread_messages', 3);
-        var commCount = getCount('rkic_unread_community', 2);
+        var msgCount = getCount('rkic_unread_messages', 0);
+        var commCount = getCount('rkic_unread_community', 0);
+        var approvedActive = hasApprovedNotif();
 
         var msgTileBadge = document.getElementById('messages-tile-badge');
         var msgTileCount = document.getElementById('messages-badge-count');
@@ -320,6 +402,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         var headerDot = document.getElementById('header-notif-dot');
         var notifMsgCount = document.getElementById('notif-msg-count');
         var notifCommCount = document.getElementById('notif-comm-count');
+        var approvedBanner = document.getElementById('account-approved-banner');
+        var approvedNotifRow = document.getElementById('notif-approved-row');
+
+        if (approvedBanner) approvedBanner.hidden = !approvedActive;
+        if (approvedNotifRow) approvedNotifRow.hidden = !approvedActive;
 
         if (msgTileCount) msgTileCount.textContent = msgCount;
         if (msgTileBadge) msgTileBadge.hidden = msgCount === 0;
@@ -335,7 +422,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           notifCommCount.hidden = commCount === 0;
         }
 
-        if (headerDot) headerDot.hidden = (msgCount + commCount) === 0;
+        if (headerDot) headerDot.hidden = (msgCount + commCount === 0) && !approvedActive;
 
         try {
           var rawAnn = localStorage.getItem('rkic_club_announcements');
@@ -348,6 +435,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       syncNotifications();
+
+      var dismissApprovedBtn = document.getElementById('dismiss-approved-btn');
+      var approvedViewLink = document.getElementById('approved-view-profile-link');
+      var approvedNotifRow = document.getElementById('notif-approved-row');
+      if (dismissApprovedBtn) dismissApprovedBtn.addEventListener('click', clearApprovedNotif);
+      if (approvedViewLink) approvedViewLink.addEventListener('click', clearApprovedNotif);
+      if (approvedNotifRow) approvedNotifRow.addEventListener('click', clearApprovedNotif);
 
       var notifBtn = document.getElementById('notifications-btn');
       var notifPanel = document.getElementById('notifications-panel');
@@ -365,7 +459,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         markReadBtn.addEventListener('click', function () {
           localStorage.setItem('rkic_unread_messages', '0');
           localStorage.setItem('rkic_unread_community', '0');
-          syncNotifications();
+          clearApprovedNotif();
           if (notifPanel) {
             notifPanel.hidden = true;
             if (notifBtn) notifBtn.setAttribute('aria-expanded', 'false');

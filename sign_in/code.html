@@ -198,7 +198,52 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <!-- COMPONENT: button-tertiary -->
             <button id="request-access-btn" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-secondary font-label uppercase hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container">
-              <span data-design-text-token="label-lg" class="font-label text-label-lg">REQUEST CLUB ACCESS</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">CREATE ACCOUNT</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Self-Registration Form -->
+        <form id="register-form" hidden class="flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <button id="reg-photo-btn" type="button" aria-label="Upload profile photo" class="relative shrink-0 w-16 h-16 rounded-full p-0.5 bg-surface-container-lowest ring-2 ring-secondary-container flex items-center justify-center hover:scale-105 transition-transform">
+              <div class="w-full h-full rounded-full bg-surface-container-low overflow-hidden flex items-center justify-center text-secondary">
+                <img id="reg-photo-img" alt="Profile preview" class="hidden w-full h-full object-cover">
+                <span id="reg-photo-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">add_a_photo</span>
+              </div>
+            </button>
+            <input id="reg-photo-input" type="file" accept="image/*" class="sr-only">
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Profile Photo</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Tap to add your photo</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="reg-name" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Full Name</label>
+            <input id="reg-name" type="text" required placeholder="Simona Kováčová" class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-1 focus:ring-secondary-container">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="reg-email" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Email</label>
+            <input id="reg-email" type="email" required placeholder="meno@rkic.sk" class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-1 focus:ring-secondary-container">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="reg-password" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Password</label>
+            <input id="reg-password" type="password" required minlength="4" placeholder="Create password" class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-1 focus:ring-secondary-container">
+          </div>
+
+          <div id="reg-feedback" hidden role="status" class="rounded bg-surface-container-high border border-secondary-container px-gutter-md py-gutter-sm text-on-surface font-body text-body-md"></div>
+
+          <div class="flex flex-col items-center gap-gutter-sm pt-gutter-xs">
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-primary-container border border-secondary-container/80 text-on-primary-container font-headline uppercase italic transition-all duration-state-change ease-state-change hover:brightness-110 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg">CREATE ACCOUNT</span>
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_add</span>
+            </button>
+
+            <button id="back-to-signin-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-secondary font-label uppercase hover:text-on-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">BACK TO SIGN IN</span>
             </button>
           </div>
         </form>
@@ -207,7 +252,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Club Footer -->
     <footer class="relative flex flex-col items-center gap-gutter-xs pt-gutter-lg">
-      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">RKIC ACADEMY • KOŠICE</p>
+      <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">RKIC ACADEMY • KOŠICE • 2027</p>
     </footer>
   </div>
 
@@ -240,22 +285,188 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
-      if (requestBtn) {
+      const regForm = document.getElementById('register-form');
+      const regFeedback = document.getElementById('reg-feedback');
+      const backToSignInBtn = document.getElementById('back-to-signin-btn');
+      const regPhotoBtn = document.getElementById('reg-photo-btn');
+      const regPhotoInput = document.getElementById('reg-photo-input');
+      const regPhotoImg = document.getElementById('reg-photo-img');
+      const regPhotoIcon = document.getElementById('reg-photo-icon');
+      var regPhotoDataUrl = '';
+
+      if (regPhotoBtn && regPhotoInput) {
+        regPhotoBtn.addEventListener('click', function () {
+          regPhotoInput.click();
+        });
+        regPhotoInput.addEventListener('change', function () {
+          var file = regPhotoInput.files && regPhotoInput.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            var img = new Image();
+            img.onload = function () {
+              var maxSide = 256;
+              var scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+              var canvas = document.createElement('canvas');
+              canvas.width = Math.max(1, Math.round(img.width * scale));
+              canvas.height = Math.max(1, Math.round(img.height * scale));
+              var ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              regPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+              if (regPhotoImg && regPhotoIcon) {
+                regPhotoImg.src = regPhotoDataUrl;
+                regPhotoImg.classList.remove('hidden');
+                regPhotoIcon.classList.add('hidden');
+              }
+            };
+            img.src = ev.target && ev.target.result ? ev.target.result : '';
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      if (requestBtn && regForm) {
         requestBtn.addEventListener('click', function () {
-          feedbackText.textContent = 'Access request noted — Coach Lukáš will create your account.';
-          homeLink.hidden = true;
-          feedback.hidden = false;
+          form.hidden = true;
+          feedback.hidden = true;
+          regFeedback.hidden = true;
+          regForm.hidden = false;
+        });
+      }
+
+      if (backToSignInBtn && regForm) {
+        backToSignInBtn.addEventListener('click', function () {
+          regForm.hidden = true;
+          regFeedback.hidden = true;
+          form.hidden = false;
+        });
+      }
+
+      if (regForm) {
+        regForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var name = (document.getElementById('reg-name').value || '').trim();
+          var email = (document.getElementById('reg-email').value || '').trim().toLowerCase();
+          var password = (document.getElementById('reg-password').value || '');
+          if (!name || !email || !password) return;
+
+          var profiles = {};
+          try {
+            var rawProfiles = localStorage.getItem('rkic_athlete_profiles');
+            profiles = rawProfiles ? JSON.parse(rawProfiles) : {};
+          } catch (e) {}
+
+          var duplicate = Object.keys(profiles).some(function (k) {
+            return profiles[k] && profiles[k].email && profiles[k].email.trim().toLowerCase() === email;
+          });
+          if (duplicate) {
+            regFeedback.textContent = 'An account with this email already exists. Please sign in.';
+            regFeedback.hidden = false;
+            return;
+          }
+
+          profiles[name] = {
+            name: name.toUpperCase(),
+            email: email,
+            group: 'Pending Setup',
+            role: 'Athlete',
+            status: 'pending',
+            approvedNotification: false,
+            avatar: regPhotoDataUrl || '',
+            initialPassword: password
+          };
+          try {
+            localStorage.setItem('rkic_athlete_profiles', JSON.stringify(profiles));
+            if (regPhotoDataUrl) {
+              localStorage.setItem('rkic_athlete_avatar_' + name, regPhotoDataUrl);
+            }
+          } catch (e) {}
+
+          var roster = [];
+          try {
+            var rawRoster = localStorage.getItem('rkic_athletes_roster');
+            roster = rawRoster !== null ? JSON.parse(rawRoster) : [];
+          } catch (e) {}
+          roster.unshift({
+            name: name,
+            email: email,
+            group: 'Pending Setup',
+            role: 'Athlete',
+            status: 'pending'
+          });
+          try { localStorage.setItem('rkic_athletes_roster', JSON.stringify(roster)); } catch (e) {}
+
+          regForm.reset();
+          regPhotoDataUrl = '';
+          if (regPhotoImg && regPhotoIcon) {
+            regPhotoImg.src = '';
+            regPhotoImg.classList.add('hidden');
+            regPhotoIcon.classList.remove('hidden');
+          }
+          regFeedback.textContent = 'Request sent! Admin will fill in your details and confirm your account before you can sign in.';
+          regFeedback.hidden = false;
         });
       }
 
       form.addEventListener('submit', function (event) {
         event.preventDefault();
         const email = (emailInput && emailInput.value ? emailInput.value.trim().toLowerCase() : '');
-        if (email.indexOf('coach') !== -1 || email.indexOf('admin') !== -1) {
+        const password = (passwordInput && passwordInput.value ? passwordInput.value : '');
+        if (!email) return;
+
+        var matchedAccount = null;
+        var hasAnyAccounts = false;
+        try {
+          var rawProfiles = localStorage.getItem('rkic_athlete_profiles');
+          var profiles = rawProfiles ? JSON.parse(rawProfiles) : {};
+          Object.keys(profiles).forEach(function (key) {
+            var prof = profiles[key];
+            if (prof && prof.email) {
+              hasAnyAccounts = true;
+              if (prof.email.trim().toLowerCase() === email) {
+                matchedAccount = Object.assign({ keyName: key }, prof);
+              }
+            }
+          });
+        } catch (e) {}
+
+        if (matchedAccount) {
+          var expectedPw = matchedAccount.password || matchedAccount.initialPassword || 'rkic2026';
+          if (password !== expectedPw) {
+            feedbackText.textContent = 'Incorrect password. Try again or ask Coach to reset it.';
+            homeLink.hidden = true;
+            feedback.hidden = false;
+            return;
+          }
+          if (matchedAccount.status === 'pending') {
+            feedbackText.textContent = 'Your account is waiting for Admin to fill in your details and confirm it.';
+            homeLink.hidden = true;
+            feedback.hidden = false;
+            return;
+          }
+          var isAdminRole = (matchedAccount.role || '').toLowerCase() === 'admin' || email.indexOf('coach') !== -1 || email.indexOf('admin') !== -1;
+          var displayName = matchedAccount.keyName || matchedAccount.name || email;
+          localStorage.setItem('rkic_role', isAdminRole ? 'admin' : 'athlete');
+          localStorage.setItem('rkic_user_email', email);
+          localStorage.setItem('rkic_user_name', displayName);
+          if (matchedAccount.avatar && !localStorage.getItem('rkic_athlete_avatar_' + displayName)) {
+            try { localStorage.setItem('rkic_athlete_avatar_' + displayName, matchedAccount.avatar); } catch (e) {}
+          }
+        } else if (email.indexOf('coach') !== -1 || email.indexOf('admin') !== -1) {
           localStorage.setItem('rkic_role', 'admin');
-        } else if (email) {
+          localStorage.setItem('rkic_user_email', email);
+          localStorage.setItem('rkic_user_name', 'Coach Admin');
+        } else if (hasAnyAccounts) {
+          feedbackText.textContent = 'Account not found. Ask Coach to create your account in Admin Panel.';
+          homeLink.hidden = true;
+          feedback.hidden = false;
+          return;
+        } else {
           localStorage.setItem('rkic_role', 'athlete');
+          localStorage.setItem('rkic_user_email', email);
+          localStorage.setItem('rkic_user_name', email.split('@')[0]);
         }
+
         feedbackText.textContent = 'Signed in. Opening your dashboard…';
         homeLink.hidden = false;
         feedback.hidden = false;
