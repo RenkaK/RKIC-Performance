@@ -146,7 +146,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </a>
 
         <div class="flex items-center gap-gutter-sm">
-          <span id="tp-month-label" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-secondary">DECEMBER 2026</span>
+          <span id="tp-month-label" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-secondary">JANUARY 2027</span>
         </div>
       </header>
 
@@ -675,7 +675,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function getMonthCalendarState() {
-        var currentMonday = getWeekMonday(new Date());
+        var now = new Date();
+        var currentMonday = getWeekMonday(now);
+        // Transition into January 2027 W1 starting New Year's Eve week
+        if (currentMonday.getFullYear() === 2026 && currentMonday.getMonth() === 11 && currentMonday.getDate() >= 28) {
+          var janFirstMonday = getFirstMondayOfMonth(2027, 0);
+          return {
+            currentMonday: new Date(2027, 0, 1),
+            firstMonday: janFirstMonday,
+            activeIdx: 0
+          };
+        }
         var firstMonday = getFirstMondayOfMonth(currentMonday.getFullYear(), currentMonday.getMonth());
         var diffDays = Math.round((currentMonday.getTime() - firstMonday.getTime()) / 86400000);
         var activeIdx = Math.max(0, Math.min(3, Math.floor(diffDays / 7)));

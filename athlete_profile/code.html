@@ -153,7 +153,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section aria-label="Athlete Identity" class="flex items-center gap-gutter-md">
         <!-- COMPONENT: avatar-image -->
         <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Athlete avatar" class="shrink-0 w-20 h-20 rounded-full p-1 bg-surface-container-lowest ring-2 ring-secondary-container overflow-hidden flex items-center justify-center">
-          <div class="w-full h-full rounded-full bg-on-primary-container flex items-center justify-center text-on-primary font-headline text-headline-md uppercase italic">
+          <div class="w-full h-full rounded-full bg-on-primary-container overflow-hidden flex items-center justify-center text-on-primary font-headline text-headline-md uppercase italic">
+            <img id="profile-avatar-img" alt="Athlete photo" class="hidden w-full h-full object-cover">
             <span id="profile-initials" data-design-text-token="headline-md">--</span>
           </div>
         </div>
@@ -711,38 +712,65 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       })();
 
-      // Sync biometrics & HR zones saved by coach
+      // Sync biometrics, avatar & HR zones saved by coach
       try {
+        const activeUserName = localStorage.getItem('rkic_user_name') || '';
+        const activeUserEmail = (localStorage.getItem('rkic_user_email') || '').trim().toLowerCase();
         const rawProfiles = localStorage.getItem('rkic_athlete_profiles');
-        if (rawProfiles) {
-          const allProfiles = JSON.parse(rawProfiles);
-          const activeUserName = localStorage.getItem('rkic_user_name') || '';
-          const p = allProfiles[activeUserName];
-          if (p) {
-            const setText = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
-            if (p.name) {
-              setText('profile-name', p.name.toUpperCase());
-              const initials = p.name.trim().split(/\s+/).slice(0, 2).map((w) => w.charAt(0).toUpperCase()).join('');
-              if (initials) setText('profile-initials', initials);
-            }
-            if (p.birthYear) {
-              setText('profile-born', 'Born ' + p.birthYear);
-              const yr = parseInt(p.birthYear, 10);
-              if (!isNaN(yr)) setText('bio-age', String(new Date().getFullYear() - yr));
-            }
-            if (p.height) setText('bio-height', p.height + ' cm');
-            if (p.weight) setText('bio-weight', p.weight + ' kg');
-            if (p.maxHr) setText('bio-maxhr', p.maxHr);
-            if (p.minHr) setText('bio-minhr', p.minHr);
-            if (p.z1) setText('hr-z1', p.z1);
-            if (p.z2) setText('hr-z2', p.z2);
-            if (p.z3) setText('hr-z3', p.z3);
-            if (p.z4) setText('hr-z4', p.z4);
-            if (p.z5) setText('hr-z5', p.z5);
-            const ltBadge = document.getElementById('longtrack-source-badge');
-            if (ltBadge && p.longTrackUrl) {
-              ltBadge.href = p.longTrackUrl;
-            }
+        const allProfiles = rawProfiles ? JSON.parse(rawProfiles) : {};
+        let matchedKey = activeUserName;
+        let p = allProfiles[activeUserName];
+        if (!p) {
+          const foundKey = Object.keys(allProfiles).find((k) => {
+            const prof = allProfiles[k];
+            if (!prof) return false;
+            if (activeUserName && k.toLowerCase() === activeUserName.toLowerCase()) return true;
+            if (activeUserEmail && prof.email && prof.email.trim().toLowerCase() === activeUserEmail) return true;
+            return false;
+          });
+          if (foundKey) {
+            matchedKey = foundKey;
+            p = allProfiles[foundKey];
+          }
+        }
+        const avatarUrl =
+          (p && p.avatar) ||
+          (matchedKey ? localStorage.getItem('rkic_athlete_avatar_' + matchedKey) : '') ||
+          (activeUserName ? localStorage.getItem('rkic_athlete_avatar_' + activeUserName) : '') ||
+          '';
+        if (avatarUrl) {
+          const avatarImg = document.getElementById('profile-avatar-img');
+          const initialsEl = document.getElementById('profile-initials');
+          if (avatarImg) {
+            avatarImg.src = avatarUrl;
+            avatarImg.classList.remove('hidden');
+            if (initialsEl) initialsEl.classList.add('hidden');
+          }
+        }
+        if (p) {
+          const setText = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
+          if (p.name) {
+            setText('profile-name', p.name.toUpperCase());
+            const initials = p.name.trim().split(/\s+/).slice(0, 2).map((w) => w.charAt(0).toUpperCase()).join('');
+            if (initials) setText('profile-initials', initials);
+          }
+          if (p.birthYear) {
+            setText('profile-born', 'Born ' + p.birthYear);
+            const yr = parseInt(p.birthYear, 10);
+            if (!isNaN(yr)) setText('bio-age', String(new Date().getFullYear() - yr));
+          }
+          if (p.height) setText('bio-height', p.height + ' cm');
+          if (p.weight) setText('bio-weight', p.weight + ' kg');
+          if (p.maxHr) setText('bio-maxhr', p.maxHr);
+          if (p.minHr) setText('bio-minhr', p.minHr);
+          if (p.z1) setText('hr-z1', p.z1);
+          if (p.z2) setText('hr-z2', p.z2);
+          if (p.z3) setText('hr-z3', p.z3);
+          if (p.z4) setText('hr-z4', p.z4);
+          if (p.z5) setText('hr-z5', p.z5);
+          const ltBadge = document.getElementById('longtrack-source-badge');
+          if (ltBadge && p.longTrackUrl) {
+            ltBadge.href = p.longTrackUrl;
           }
         }
       } catch (e) {}

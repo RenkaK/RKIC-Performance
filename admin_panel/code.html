@@ -230,13 +230,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="grid grid-cols-2 gap-gutter-sm">
             <div class="flex flex-col gap-1">
-              <label for="athlete-group-select" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Category</label>
-              <select id="athlete-group-select" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-2 text-body-md text-on-surface focus:border-secondary-container focus:ring-0">
-                <option value="Senior • Inline">Senior • Inline</option>
-                <option value="Junior • Inline">Junior • Inline</option>
-                <option value="Youth • Inline">Youth • Inline</option>
-                <option value="Senior • Bike">Senior • Bike</option>
-              </select>
+              <label for="athlete-birth-year-input" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Birth Year</label>
+              <input id="athlete-birth-year-input" type="number" placeholder="2010" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-2 text-body-md text-on-surface tabular-nums placeholder:text-outline focus:border-secondary-container focus:ring-0">
             </div>
             <div class="flex flex-col gap-1">
               <label for="athlete-role-select" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Role</label>
@@ -263,7 +258,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex items-start justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-xs">
             <div class="flex flex-col gap-0.5">
               <h3 id="selected-athlete-name" data-design-text-token="headline-md" class="font-headline text-headline-md uppercase italic text-on-surface">Athlete</h3>
-              <p id="selected-athlete-meta" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Category • Discipline</p>
+              <p id="selected-athlete-meta" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Birth Year • Email</p>
             </div>
             <div class="flex items-center gap-gutter-xs">
               <a id="selected-athlete-workouts-link" href="../my-workouts/MyWorkouts.html" class="inline-flex items-center gap-1 px-gutter-sm py-1.5 rounded-md bg-primary-container text-on-primary-container font-label text-label-sm uppercase tracking-wide hover:brightness-110 transition-all">
@@ -347,23 +342,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- Tab 1: Profile, Biometrics, HR Zones & Long Track ID -->
           <form id="admin-profile-form" class="flex flex-col gap-gutter-sm">
-            <div class="grid grid-cols-2 gap-gutter-xs">
-              <div class="flex flex-col gap-1">
-                <label for="prof-group" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Category</label>
-                <select id="prof-group" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-2 py-1.5 text-body-md text-on-surface focus:border-secondary-container focus:ring-0">
-                  <option value="Senior • Inline">Senior • Inline</option>
-                  <option value="Junior • Inline">Junior • Inline</option>
-                  <option value="Youth • Inline">Youth • Inline</option>
-                  <option value="Senior • Bike">Senior • Bike</option>
-                </select>
-              </div>
-              <div class="flex flex-col gap-1">
-                <label for="prof-role" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Role</label>
-                <select id="prof-role" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-2 py-1.5 text-body-md text-on-surface focus:border-secondary-container focus:ring-0">
-                  <option value="Athlete">Athlete</option>
-                  <option value="Admin">Admin</option>
-                </select>
-              </div>
+            <div class="flex flex-col gap-1">
+              <label for="prof-role" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary">Role</label>
+              <select id="prof-role" class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-2 py-1.5 text-body-md text-on-surface focus:border-secondary-container focus:ring-0">
+                <option value="Athlete">Athlete</option>
+                <option value="Admin">Admin</option>
+              </select>
             </div>
 
             <div class="grid grid-cols-3 gap-gutter-xs">
@@ -759,8 +743,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       function loadAthleteProfile(name) {
         var p = getProfilesMap()[name] || {};
         var setVal = function (id, val) { var el = document.getElementById(id); if (el) el.value = val || ''; };
-        var groupSel = document.getElementById('prof-group');
-        if (groupSel) groupSel.value = (p.group && p.group !== 'Pending Setup') ? p.group : 'Senior • Inline';
         var roleSel = document.getElementById('prof-role');
         if (roleSel) {
           var rosterMatch = (getRoster() || []).find(function (r) { return r && r.name === name; });
@@ -794,14 +776,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           var profiles = getProfilesMap();
           var existingProf = profiles[currentAthlete] || {};
           var wasPending = existingProf.status === 'pending';
-          var selectedGroup = getVal('prof-group') || 'Senior • Inline';
           var selectedRole = getVal('prof-role') === 'Admin' ? 'Admin' : 'Athlete';
+          var savedBirthYear = getVal('prof-birth-year');
 
           profiles[currentAthlete] = Object.assign({}, existingProf, {
             name: currentAthlete.toUpperCase(),
-            group: selectedGroup,
             role: selectedRole,
-            birthYear: getVal('prof-birth-year'),
+            birthYear: savedBirthYear,
             height: getVal('prof-height'),
             weight: getVal('prof-weight'),
             maxHr: getVal('prof-max-hr'),
@@ -822,7 +803,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           var rosterChanged = false;
           roster.forEach(function (r) {
             if (r && r.name === currentAthlete) {
-              r.group = selectedGroup;
+              r.birthYear = savedBirthYear;
               r.role = selectedRole;
               r.status = 'approved';
               rosterChanged = true;
@@ -832,7 +813,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             saveRoster(roster);
             renderRoster();
           }
-          detailMeta.textContent = existingProf.email ? (selectedGroup + ' • ' + existingProf.email) : selectedGroup;
+          var metaParts = [savedBirthYear ? ('Born ' + savedBirthYear) : '', existingProf.email || ''].filter(Boolean);
+          detailMeta.textContent = metaParts.join(' • ') || selectedRole;
 
           var pendingBanner = document.getElementById('pending-approval-banner');
           var submitLabel = document.getElementById('admin-profile-submit-label');
@@ -961,10 +943,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           var wrap = document.createElement('div');
           wrap.className = 'w-full rounded-md bg-surface-container border ' + (isPending ? 'border-discipline-gold/70' : 'border-outline-variant hover:border-secondary-container') + ' p-gutter-md flex items-center justify-between gap-gutter-sm transition-colors';
 
+          var birthYearVal = prof.birthYear || item.birthYear || '';
+          var metaText = [birthYearVal ? ('Born ' + birthYearVal) : '', item.email || ''].filter(Boolean).join(' • ') || (item.role || 'Athlete');
           var row = document.createElement('button');
           row.type = 'button';
           row.setAttribute('data-athlete', item.name);
-          row.setAttribute('data-meta', item.email ? item.group + ' • ' + item.email : item.group);
+          row.setAttribute('data-meta', metaText);
           row.className = 'athlete-row flex-1 min-w-0 text-left flex items-center justify-between gap-gutter-sm';
 
           var initials = (item.name || 'RK').split(/\s+/).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
@@ -989,7 +973,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           row.querySelector('h2').textContent = item.name;
           row.querySelector('p').textContent = isPending
             ? ('Tap to fill details • ' + (item.email || ''))
-            : (item.email ? item.group + ' • ' + item.email : item.group);
+            : metaText;
           row.querySelector('span[data-design-text-token="label-sm"]').textContent = isPending ? 'Pending' : (item.role || 'Athlete');
           wireAthleteRow(row);
 
@@ -1039,7 +1023,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         var name = (document.getElementById('athlete-name-input').value || '').trim();
         var email = (document.getElementById('athlete-email-input').value || '').trim();
         var initPassword = (document.getElementById('athlete-init-password').value || '').trim();
-        var group = document.getElementById('athlete-group-select').value;
+        var birthYear = (document.getElementById('athlete-birth-year-input').value || '').trim();
         var role = document.getElementById('athlete-role-select').value;
         if (!name) return;
 
@@ -1049,7 +1033,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           profiles[name] = Object.assign({}, profiles[name] || {}, {
             name: name.toUpperCase(),
             email: email,
-            group: group,
+            birthYear: birthYear,
             role: role,
             initialPassword: initPassword || 'rkic2026'
           });
@@ -1060,7 +1044,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         roster.unshift({
           name: name,
           email: email,
-          group: group,
+          birthYear: birthYear,
           role: role
         });
         saveRoster(roster);

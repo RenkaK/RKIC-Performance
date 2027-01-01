@@ -185,10 +185,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- Welcome Greeting -->
-      <section aria-label="Athlete Greeting" class="flex flex-col items-start gap-gutter-xs pt-gutter-xs">
-        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Welcome back,</span>
-        <h1 id="welcome-user-name" data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile uppercase italic text-secondary-container tracking-wide">JOLKA TEST!</h1>
-        <div class="w-24 h-1 rounded-full bg-secondary-container" aria-hidden="true"></div>
+      <section aria-label="Athlete Greeting" class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+        <div class="flex flex-col items-start gap-gutter-xs min-w-0">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Welcome back,</span>
+          <h1 id="welcome-user-name" data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile uppercase italic text-secondary-container tracking-wide truncate max-w-full">ATHLETE!</h1>
+          <div class="w-24 h-1 rounded-full bg-secondary-container" aria-hidden="true"></div>
+        </div>
+        <a id="home-user-avatar-wrap" href="../athlete-profile/AthleteProfile.html" aria-label="My Profile" class="hidden shrink-0 w-14 h-14 rounded-full p-0.5 bg-surface-container-lowest ring-2 ring-secondary-container overflow-hidden">
+          <img id="home-user-avatar" alt="Profile photo" class="w-full h-full rounded-full object-cover">
+        </a>
       </section>
 
       <!-- Account Approved & Profile Filled Notification Banner -->
@@ -347,6 +352,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           return found ? { key: found, profiles: profiles } : null;
         } catch (e) { return null; }
       }
+
+      (function syncHomeAvatar() {
+        var res = getCurrentProfileKey();
+        var prof = res && res.profiles ? res.profiles[res.key] : null;
+        var avatarUrl =
+          (prof && prof.avatar) ||
+          (res && res.key ? localStorage.getItem('rkic_athlete_avatar_' + res.key) : '') ||
+          (userName ? localStorage.getItem('rkic_athlete_avatar_' + userName) : '') ||
+          '';
+        if (avatarUrl) {
+          var wrap = document.getElementById('home-user-avatar-wrap');
+          var img = document.getElementById('home-user-avatar');
+          if (wrap && img) {
+            img.src = avatarUrl;
+            wrap.classList.remove('hidden');
+          }
+        }
+      })();
 
       function hasApprovedNotif() {
         var res = getCurrentProfileKey();
