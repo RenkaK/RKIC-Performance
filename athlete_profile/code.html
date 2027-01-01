@@ -355,12 +355,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg uppercase italic text-on-primary-container">Testing — Inline</h3>
                 <button id="inline-history-btn" type="button" data-design-text-token="label-sm" class="font-mono text-label-sm text-on-primary-container bg-surface-container-lowest/30 hover:bg-surface-container-lowest/50 px-2 py-0.5 rounded-full uppercase transition-colors">History</button>
               </header>
-              <div id="inline-testing-tabs" class="relative flex items-center gap-1 pt-2 overflow-x-auto no-scrollbar">
-                <button type="button" data-disc="100m" class="px-2 py-0.5 rounded-full font-mono text-label-sm uppercase bg-on-primary-container text-primary-container shrink-0">100m</button>
-                <button type="button" data-disc="300m" class="px-2 py-0.5 rounded-full font-mono text-label-sm uppercase bg-surface-container-lowest/25 text-on-primary-container shrink-0">300m</button>
-                <button type="button" data-disc="500m" class="px-2 py-0.5 rounded-full font-mono text-label-sm uppercase bg-surface-container-lowest/25 text-on-primary-container shrink-0">500m</button>
-                <button type="button" data-disc="1000m" class="px-2 py-0.5 rounded-full font-mono text-label-sm uppercase bg-surface-container-lowest/25 text-on-primary-container shrink-0">1000m</button>
-              </div>
+              <div id="inline-testing-tabs" class="relative flex items-center gap-1 pt-2 overflow-x-auto no-scrollbar"></div>
               <div id="inline-testing-rows" class="relative pt-2 flex flex-col gap-1">
                 <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary-container/70 text-center py-2">No results yet.</p>
               </div>
@@ -391,12 +386,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg uppercase italic text-on-primary-container">Testing — Gym</h3>
                 <button id="gym-history-btn" type="button" data-design-text-token="label-sm" class="font-mono text-label-sm text-on-primary-container bg-surface-container-lowest/30 hover:bg-surface-container-lowest/50 px-2 py-0.5 rounded-full uppercase transition-colors">History</button>
               </header>
-              <div id="gym-testing-tabs" class="relative flex items-center gap-1 pt-2 overflow-x-auto no-scrollbar">
-                <button type="button" data-disc="Vert. Jump" class="px-2 py-0.5 rounded-full font-mono text-label-sm uppercase bg-on-primary-container text-primary-container shrink-0">Vert. Jump</button>
-                <button type="button" data-disc="Broad Jump" class="px-2 py-0.5 rounded-full font-mono text-label-sm uppercase bg-surface-container-lowest/25 text-on-primary-container shrink-0">Broad Jump</button>
-                <button type="button" data-disc="Squat 1RM" class="px-2 py-0.5 rounded-full font-mono text-label-sm uppercase bg-surface-container-lowest/25 text-on-primary-container shrink-0">Squat</button>
-                <button type="button" data-disc="Plank" class="px-2 py-0.5 rounded-full font-mono text-label-sm uppercase bg-surface-container-lowest/25 text-on-primary-container shrink-0">Plank</button>
-              </div>
+              <div id="gym-testing-tabs" class="relative flex items-center gap-1 pt-2 overflow-x-auto no-scrollbar"></div>
               <div id="gym-testing-rows" class="relative pt-2 flex flex-col gap-1">
                 <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary-container/70 text-center py-2">No results yet.</p>
               </div>
@@ -571,7 +561,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             .sort((a, b) => parseDateMs(b.date) - parseDateMs(a.date));
         }
 
-        const activeDisc = { inline: '100m', gym: 'Vert. Jump' };
+        const activeDisc = { inline: '', gym: '' };
 
         function renderDiscipline(prefix, disc) {
           activeDisc[prefix] = disc;
@@ -668,7 +658,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           });
 
           const btns = Array.from(tabs.querySelectorAll('button'));
-          btns.forEach((btn) => {
+          btns.forEach((btn, idx) => {
+            btn.className = 'px-2 py-0.5 rounded-full font-mono text-label-sm uppercase shrink-0 ' + (idx === 0 ? 'bg-on-primary-container text-primary-container' : 'bg-surface-container-lowest/25 text-on-primary-container');
             btn.addEventListener('click', () => {
               btns.forEach((b) => {
                 const active = b === btn;
@@ -677,7 +668,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               renderDiscipline(prefix, btn.getAttribute('data-disc'));
             });
           });
-          if (btns[0]) renderDiscipline(prefix, btns[0].getAttribute('data-disc'));
+          if (btns[0]) {
+            renderDiscipline(prefix, btns[0].getAttribute('data-disc'));
+          } else {
+            const hb = document.getElementById(prefix + '-history-btn');
+            if (hb) hb.textContent = 'History (0)';
+          }
 
           const histBtn = document.getElementById(prefix + '-history-btn');
           const modal = document.getElementById('testing-history-modal');

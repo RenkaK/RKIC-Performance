@@ -2,6 +2,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Home Dashboard — RKIC Athletic</title>
+  <link rel="icon" type="image/png" href="../../uploads/a8b1c686-3a35-4e30-a7f9-563cd9bb1531-2342ea.png">
+  <link rel="apple-touch-icon" href="../../uploads/a8b1c686-3a35-4e30-a7f9-563cd9bb1531-2342ea.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="RKIC">
+  <meta name="theme-color" content="#03122E">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -139,47 +144,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <div class="relative min-h-[884px] w-full max-w-md mx-auto flex flex-col justify-between px-page-margin py-gutter-md overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
 
     <div class="relative flex flex-col gap-gutter-md">
-      <!-- Club Brand Logo with Overlaid Top Utility Bar -->
+      <!-- Club Brand Logo -->
       <section aria-label="Club Identity" class="relative flex flex-col items-center">
-        <header class="absolute top-0 inset-x-0 z-10 flex items-center justify-between">
-          <a href="../athlete-profile/AthleteProfile.html" aria-label="My Profile" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low/90 border border-secondary-container text-secondary hover:bg-primary-container/40 hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container">
-            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
-          </a>
-
-          <button id="notifications-btn" type="button" aria-label="Notifications" aria-expanded="false" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low/90 border border-secondary-container text-secondary hover:bg-primary-container/40 hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container">
-            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
-            <span id="header-notif-dot" class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-tertiary-container ring-2 ring-surface" aria-hidden="true"></span>
-          </button>
-        </header>
-
-        <!-- Notifications Popover -->
-        <div id="notifications-panel" hidden role="region" aria-label="Notifications" class="absolute top-12 right-0 z-20 w-72 rounded-md bg-surface-container-high border border-secondary-container/80 shadow-xl p-gutter-sm flex flex-col gap-gutter-xs">
-          <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
-            <span data-design-text-token="label-md" class="font-headline text-label-md uppercase tracking-wider text-on-surface">Notifications</span>
-            <button id="mark-all-read-btn" type="button" data-design-text-token="label-sm" class="font-label text-label-sm text-secondary hover:text-on-surface transition-colors">Mark all read</button>
-          </div>
-          <a href="../athlete-profile/AthleteProfile.html" id="notif-approved-row" hidden class="rounded bg-discipline-green/15 border border-discipline-green/60 p-gutter-xs flex items-center justify-between gap-gutter-xs hover:bg-discipline-green/25 transition-colors">
-            <div class="flex items-center gap-gutter-xs">
-              <span class="material-symbols-outlined text-title-lg text-discipline-green" aria-hidden="true">verified_user</span>
-              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Account approved &amp; profile ready</span>
-            </div>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-discipline-green shrink-0">New</span>
-          </a>
-          <a href="../messages/Messages.html" id="notif-msg-row" class="rounded bg-surface-container p-gutter-xs flex items-center justify-between gap-gutter-xs hover:bg-surface-container-highest transition-colors">
-            <div class="flex items-center gap-gutter-xs">
-              <span class="material-symbols-outlined text-title-lg text-secondary-container" aria-hidden="true">chat</span>
-              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">New messages</span>
-            </div>
-            <span id="notif-msg-count" data-design-text-token="label-sm" class="font-mono text-label-sm px-1.5 py-0.5 rounded-full bg-tertiary-container text-on-primary-container tabular-nums">3</span>
-          </a>
-          <a href="../community/Community.html" id="notif-comm-row" class="rounded bg-surface-container p-gutter-xs flex items-center justify-between gap-gutter-xs hover:bg-surface-container-highest transition-colors">
-            <div class="flex items-center gap-gutter-xs">
-              <span class="material-symbols-outlined text-title-lg text-secondary-container" aria-hidden="true">groups</span>
-              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">New community posts</span>
-            </div>
-            <span id="notif-comm-count" data-design-text-token="label-sm" class="font-mono text-label-sm px-1.5 py-0.5 rounded-full bg-tertiary-container text-on-primary-container tabular-nums">2</span>
-          </a>
-        </div>
 
         <img src="images/image_1.png" alt="RKIC — RK Inlinecenter Performance: Results, Knowledge, Innovation, Community" class="w-full mx-auto object-contain mix-blend-lighten">
       </section>
@@ -317,7 +283,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Bottom Sign Out & Club Footer -->
     <footer class="relative flex flex-col items-center gap-gutter-xs pt-gutter-md">
       <!-- COMPONENT: button-tertiary -->
-      <a href="../sign-in/SignIn.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-secondary font-label uppercase hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container">
+      <a id="sign-out-link" href="../sign-in/SignIn.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-secondary font-label uppercase hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary-container">
         <span data-design-text-token="label-lg" class="font-label text-label-lg">SIGN OUT</span>
       </a>
 
@@ -487,6 +453,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             notifPanel.hidden = true;
             if (notifBtn) notifBtn.setAttribute('aria-expanded', 'false');
           }
+        });
+      }
+      var signOutLink = document.getElementById('sign-out-link');
+      if (signOutLink) {
+        signOutLink.addEventListener('click', function () {
+          try {
+            localStorage.removeItem('rkic_user_email');
+            localStorage.removeItem('rkic_user_name');
+            localStorage.removeItem('rkic_role');
+          } catch (e) {}
         });
       }
     })();

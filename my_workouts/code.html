@@ -154,7 +154,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Page Title -->
       <section aria-label="My Workouts Title" class="flex flex-col items-start gap-gutter-xs">
         <h1 id="workouts-page-title" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile uppercase italic text-on-surface tracking-wide">MY WORKOUTS</h1>
-        <p id="workouts-page-subtitle" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-secondary">POLAR FLOW LOGS &amp; HR ZONES</p>
       </section>
 
       <!-- Monthly Plan Completion Donut Card -->
@@ -182,6 +181,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </span>
           </div>
         </div>
+      </section>
+
+      <!-- Weekly Feeling (Mon–Sun Running Average) -->
+      <section aria-label="Weekly Feeling Average" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary flex items-center gap-1">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">psychology</span>
+            Weekly Feeling (Mon–Sun)
+          </span>
+          <span id="mw-feel-badge" class="px-2 py-0.5 rounded-full font-label text-label-sm uppercase bg-surface-container-high text-on-surface-variant">No data</span>
+        </div>
+        <div class="flex items-baseline justify-between gap-2">
+          <span id="mw-feel-score" class="font-headline text-title-lg text-on-surface tabular-nums">— / 5</span>
+          <span id="mw-feel-count" class="font-mono text-label-sm text-on-surface-variant">0 check-ins this week</span>
+        </div>
+        <p id="mw-feel-note" class="font-body text-body-md text-on-surface-variant leading-snug">Save a workout feeling to start this week&#39;s average.</p>
       </section>
 
       <!-- Section Ribbon: ZONE BREAKDOWN -->
@@ -307,19 +322,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Polar Flow Link & File Upload Form -->
       <form id="polar-import-form" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
         <div class="flex flex-col gap-gutter-xs">
-          <label for="polar-url-input" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-secondary">Polar Flow Session Link</label>
-          <input id="polar-url-input" type="url" placeholder="https://flow.polar.com/training/analysis/..." class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">
+          <label for="polar-url-input" data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-secondary">Polar / Garmin Session Link</label>
+          <input id="polar-url-input" type="url" placeholder="https://flow.polar.com/... or connect.garmin.com/..." class="w-full rounded-sm bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs font-body text-body-md text-on-surface placeholder:text-outline focus:border-secondary-container focus:ring-0">
         </div>
 
-        <!-- Optional Polar CSV / TCX File Upload -->
+        <!-- Polar / Garmin File Upload (.TCX / .GPX / .CSV) -->
         <div class="flex flex-col gap-1.5 rounded-sm bg-surface-container-low border border-outline-variant/80 p-2">
           <div class="flex items-center justify-between gap-2">
             <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-secondary flex items-center gap-1">
               <span class="material-symbols-outlined text-label-md" aria-hidden="true">upload_file</span>
-              Polar Export (.CSV / .TCX)
+              Polar / Garmin (.TCX / .GPX / .CSV)
             </span>
             <label for="polar-file-input" class="cursor-pointer inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm uppercase hover:border-secondary-container transition-colors">Choose File</label>
-            <input id="polar-file-input" type="file" accept=".csv,.tcx,.xml,text/csv,application/xml,text/xml" class="hidden">
+            <input id="polar-file-input" type="file" accept=".csv,.tcx,.gpx,.xml,text/csv,application/xml,text/xml,application/gpx+xml" class="hidden">
           </div>
           <span id="polar-parsed-preview" class="font-mono text-label-sm text-discipline-green hidden"></span>
         </div>
@@ -547,6 +562,74 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
+      function renderWeeklyFeeling() {
+        var targetName = athleteName || localStorage.getItem('rkic_user_name') || 'Athlete';
+        var workouts = [];
+        try {
+          var rawPlan = localStorage.getItem('rkic_monthly_plan');
+          var allPlans = rawPlan ? JSON.parse(rawPlan) : {};
+          var mp = allPlans[targetName];
+          if (mp && Array.isArray(mp.workouts)) workouts = mp.workouts;
+        } catch (e) {}
+
+        var nowDt = new Date();
+        var dayIdx = (nowDt.getDay() + 6) % 7; // 0 = Monday .. 6 = Sunday
+        var weekStartMs = new Date(nowDt.getFullYear(), nowDt.getMonth(), nowDt.getDate() - dayIdx).getTime();
+        var weekEndMs = weekStartMs + 7 * 86400000 - 1;
+
+        var weekFeelings = workouts.filter(function (w) {
+          if (typeof w.feeling !== 'number' || w.feeling < 1 || w.feeling > 5) return false;
+          var d = parseWorkoutDate(w.date);
+          if (!d) return false;
+          var ms = d.getTime();
+          return ms >= weekStartMs && ms <= weekEndMs;
+        });
+
+        var badgeEl = document.getElementById('mw-feel-badge');
+        var scoreEl = document.getElementById('mw-feel-score');
+        var countEl = document.getElementById('mw-feel-count');
+        var noteEl = document.getElementById('mw-feel-note');
+
+        if (weekFeelings.length === 0) {
+          if (badgeEl) {
+            badgeEl.textContent = 'No data';
+            badgeEl.className = 'px-2 py-0.5 rounded-full font-label text-label-sm uppercase bg-surface-container-high text-on-surface-variant';
+          }
+          if (scoreEl) scoreEl.textContent = '— / 5';
+          if (countEl) countEl.textContent = '0 check-ins this week';
+          if (noteEl) noteEl.textContent = 'Save a workout feeling to start this week\'s average.';
+          return;
+        }
+
+        var avg = weekFeelings.reduce(function (acc, w) { return acc + w.feeling; }, 0) / weekFeelings.length;
+        var avgRounded = (Math.round(avg * 10) / 10).toFixed(1);
+        if (scoreEl) scoreEl.textContent = avgRounded + ' / 5';
+        if (countEl) countEl.textContent = weekFeelings.length + ' check-in' + (weekFeelings.length === 1 ? '' : 's') + ' this week';
+
+        var statusTxt = 'Steady';
+        var statusCls = 'bg-secondary-container/20 text-secondary';
+        if (avg >= 4.0) {
+          statusTxt = 'Fresh';
+          statusCls = 'bg-discipline-green/20 text-discipline-green';
+        } else if (avg < 2.2) {
+          statusTxt = 'Low';
+          statusCls = 'bg-discipline-red/20 text-discipline-red-text';
+        } else if (avg < 3.0) {
+          statusTxt = 'Tired';
+          statusCls = 'bg-discipline-gold/20 text-discipline-gold';
+        }
+        if (badgeEl) {
+          badgeEl.textContent = statusTxt;
+          badgeEl.className = 'px-2 py-0.5 rounded-full font-label text-label-sm uppercase ' + statusCls;
+        }
+        var latest = weekFeelings[0];
+        if (noteEl) {
+          noteEl.textContent = (latest && latest.feelingNote)
+            ? ('Latest (' + (latest.date || '') + '): "' + latest.feelingNote + '"')
+            : ('Running Mon–Sun average updated from ' + (latest.date || 'today') + '.');
+        }
+      }
+
       function renderZones() {
         recomputeZoneStats();
         var key = activeFilter || 'all';
@@ -557,6 +640,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           document.getElementById(z + '-bar').style.width = data[z][1] + '%';
         });
         renderDailyStrip();
+        renderWeeklyFeeling();
       }
 
       var periodBtns = document.querySelectorAll('.period-btn');
@@ -723,6 +807,43 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         var targetName = athleteName || localStorage.getItem('rkic_user_name') || 'Athlete';
         var maxHrRef = getAthleteMaxHr(targetName);
         var res = { dateIso: '', durationSec: 0, avgHr: 0, maxHr: 0, zonesSec: [0, 0, 0, 0, 0], label: fileName };
+
+        if (/\.gpx$/i.test(fileName) || text.indexOf('<gpx') !== -1) {
+          var gpxDoc = new DOMParser().parseFromString(text, 'text/xml');
+          var times = gpxDoc.querySelectorAll('trkpt > time, metadata > time');
+          if (times.length > 0) {
+            var firstT = times[0].textContent || '';
+            var dmGpx = firstT.match(/^(\d{4}-\d{2}-\d{2})/);
+            if (dmGpx) res.dateIso = dmGpx[1];
+            var tStart = Date.parse(firstT);
+            var tEnd = Date.parse(times[times.length - 1].textContent || '');
+            if (!isNaN(tStart) && !isNaN(tEnd) && tEnd > tStart) {
+              res.durationSec = Math.round((tEnd - tStart) / 1000);
+            }
+          }
+          var hrEls = gpxDoc.getElementsByTagNameNS('*', 'hr');
+          var gpxHrs = [];
+          for (var hi = 0; hi < hrEls.length; hi++) {
+            var hv = parseInt(hrEls[hi].textContent, 10);
+            if (!isNaN(hv) && hv > 30 && hv < 240) gpxHrs.push(hv);
+          }
+          if (gpxHrs.length > 0) {
+            var sumGpx = 0, mxGpx = 0;
+            gpxHrs.forEach(function (hr) {
+              sumGpx += hr;
+              if (hr > mxGpx) mxGpx = hr;
+              var pct = hr / maxHrRef;
+              if (pct < 0.60) res.zonesSec[0] += 1;
+              else if (pct < 0.70) res.zonesSec[1] += 1;
+              else if (pct < 0.80) res.zonesSec[2] += 1;
+              else if (pct < 0.90) res.zonesSec[3] += 1;
+              else res.zonesSec[4] += 1;
+            });
+            res.avgHr = Math.round(sumGpx / gpxHrs.length);
+            res.maxHr = mxGpx;
+          }
+          return res;
+        }
 
         if (/\.tcx$/i.test(fileName) || text.indexOf('<TrainingCenterDatabase') !== -1) {
           var doc = new DOMParser().parseFromString(text, 'text/xml');

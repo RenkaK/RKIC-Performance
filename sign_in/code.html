@@ -2,6 +2,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sign In — RKIC Athletic</title>
+  <link rel="icon" type="image/png" href="../../uploads/a8b1c686-3a35-4e30-a7f9-563cd9bb1531-2342ea.png">
+  <link rel="apple-touch-icon" href="../../uploads/a8b1c686-3a35-4e30-a7f9-563cd9bb1531-2342ea.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="RKIC">
+  <meta name="theme-color" content="#03122E">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -269,6 +274,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const forgotLink = document.querySelector('a[href="#forgot-password"]');
       const requestBtn = document.getElementById('request-access-btn');
 
+      (function autoSignInIfRemembered() {
+        try {
+          if (location.hostname.indexOf('github.io') === -1 && window.top !== window.self) return;
+          var savedEmail = (localStorage.getItem('rkic_user_email') || '').trim().toLowerCase();
+          if (!savedEmail) return;
+          var rawProfiles = localStorage.getItem('rkic_athlete_profiles');
+          if (rawProfiles) {
+            var profiles = JSON.parse(rawProfiles);
+            var keys = Object.keys(profiles || {});
+            if (keys.length > 0) {
+              var found = null;
+              keys.forEach(function (k) {
+                var p = profiles[k];
+                if (p && p.email && p.email.trim().toLowerCase() === savedEmail) found = p;
+              });
+              if (!found || found.status === 'pending') {
+                localStorage.removeItem('rkic_user_email');
+                localStorage.removeItem('rkic_user_name');
+                localStorage.removeItem('rkic_role');
+                return;
+              }
+            }
+          }
+          var target = location.hostname.indexOf('github.io') !== -1 ? '../home_dashboard/code.html' : '../home/Home.html';
+          location.replace(target);
+        } catch (e) {}
+      })();
+
       toggleBtn.addEventListener('click', function () {
         const isHidden = passwordInput.type === 'password';
         passwordInput.type = isHidden ? 'text' : 'password';
@@ -415,56 +448,45 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (!email) return;
 
         var matchedAccount = null;
-        var hasAnyAccounts = false;
         try {
           var rawProfiles = localStorage.getItem('rkic_athlete_profiles');
           var profiles = rawProfiles ? JSON.parse(rawProfiles) : {};
           Object.keys(profiles).forEach(function (key) {
             var prof = profiles[key];
-            if (prof && prof.email) {
-              hasAnyAccounts = true;
-              if (prof.email.trim().toLowerCase() === email) {
-                matchedAccount = Object.assign({ keyName: key }, prof);
-              }
+            if (prof && prof.email && prof.email.trim().toLowerCase() === email) {
+              matchedAccount = Object.assign({ keyName: key }, prof);
             }
           });
         } catch (e) {}
 
-        if (matchedAccount) {
-          var expectedPw = matchedAccount.password || matchedAccount.initialPassword || 'rkic2026';
-          if (password !== expectedPw) {
-            feedbackText.textContent = 'Incorrect password. Try again or ask Coach to reset it.';
-            homeLink.hidden = true;
-            feedback.hidden = false;
-            return;
-          }
-          if (matchedAccount.status === 'pending') {
-            feedbackText.textContent = 'Your account is waiting for Admin to fill in your details and confirm it.';
-            homeLink.hidden = true;
-            feedback.hidden = false;
-            return;
-          }
-          var isAdminRole = (matchedAccount.role || '').toLowerCase() === 'admin' || email.indexOf('coach') !== -1 || email.indexOf('admin') !== -1;
-          var displayName = matchedAccount.keyName || matchedAccount.name || email;
-          localStorage.setItem('rkic_role', isAdminRole ? 'admin' : 'athlete');
-          localStorage.setItem('rkic_user_email', email);
-          localStorage.setItem('rkic_user_name', displayName);
-          if (matchedAccount.avatar && !localStorage.getItem('rkic_athlete_avatar_' + displayName)) {
-            try { localStorage.setItem('rkic_athlete_avatar_' + displayName, matchedAccount.avatar); } catch (e) {}
-          }
-        } else if (email.indexOf('coach') !== -1 || email.indexOf('admin') !== -1) {
-          localStorage.setItem('rkic_role', 'admin');
-          localStorage.setItem('rkic_user_email', email);
-          localStorage.setItem('rkic_user_name', 'Coach Admin');
-        } else if (hasAnyAccounts) {
-          feedbackText.textContent = 'Account not found. Ask Coach to create your account in Admin Panel.';
+        if (!matchedAccount) {
+          feedbackText.textContent = 'Account not found. Request access or ask Coach to create and approve your account.';
           homeLink.hidden = true;
           feedback.hidden = false;
           return;
-        } else {
-          localStorage.setItem('rkic_role', 'athlete');
-          localStorage.setItem('rkic_user_email', email);
-          localStorage.setItem('rkic_user_name', email.split('@')[0]);
+        }
+
+        var expectedPw = matchedAccount.password || matchedAccount.initialPassword || 'rkic2026';
+        if (password !== expectedPw) {
+          feedbackText.textContent = 'Incorrect password. Try again or ask Coach to reset it.';
+          homeLink.hidden = true;
+          feedback.hidden = false;
+          return;
+        }
+        if (matchedAccount.status === 'pending') {
+          feedbackText.textContent = 'Your account is waiting for Admin to fill in your details and confirm it.';
+          homeLink.hidden = true;
+          feedback.hidden = false;
+          return;
+        }
+        var roleLower = (matchedAccount.role || '').toLowerCase();
+        var isAdminRole = roleLower === 'admin' || roleLower === 'coach';
+        var displayName = matchedAccount.keyName || matchedAccount.name || email;
+        localStorage.setItem('rkic_role', isAdminRole ? 'admin' : 'athlete');
+        localStorage.setItem('rkic_user_email', email);
+        localStorage.setItem('rkic_user_name', displayName);
+        if (matchedAccount.avatar && !localStorage.getItem('rkic_athlete_avatar_' + displayName)) {
+          try { localStorage.setItem('rkic_athlete_avatar_' + displayName, matchedAccount.avatar); } catch (e) {}
         }
 
         feedbackText.textContent = 'Signed in. Opening your dashboard…';

@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mental Readiness &amp; Post-Workout Feeling Preview</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#AAC7FF',
+        'on-primary': '#002F65',
+        'primary-container': '#0264C8',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#95CCFF',
+        'on-secondary': '#003352',
+        'secondary-container': '#04A8FF',
+        'on-secondary-container': '#00233B',
+        'tertiary': '#FFB693',
+        'on-tertiary': '#562000',
+        'tertiary-container': '#AC4700',
+        'on-tertiary-container': '#FFDED0',
+        'discipline-green': '#00DC7D',
+        'on-discipline-green': '#002414',
+        'discipline-gold': '#FFB800',
+        'on-discipline-gold': '#291B00',
+        'discipline-red': '#FF4252',
+        'on-discipline-red': '#290005',
+        'discipline-red-text': '#FF858F',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#03122E',
+        'on-background': '#F1F5FF',
+        'surface': '#03122E',
+        'surface-dim': '#020C21',
+        'surface-bright': '#1B2A46',
+        'surface-container-lowest': '#000D28',
+        'surface-container-low': '#0B1B37',
+        'surface-container': '#101F3B',
+        'surface-container-high': '#1B2A46',
+        'surface-container-highest': '#263452',
+        'on-surface': '#F1F5FF',
+        'surface-variant': '#22304D',
+        'on-surface-variant': '#B8C6EB',
+        'outline': '#8C919E',
+        'outline-variant': '#22304D',
+        'inverse-surface': '#D8E2FF',
+        'inverse-on-surface': '#0B1B37',
+        'inverse-primary': '#005CBA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Red Hat Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '0.75px', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '24px', letterSpacing: '0.5px', fontWeight: '800' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'carousel-slide': '240ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'carousel-slide': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'carousel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,700;0,800;1,700;1,800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased p-3">
+  <div class="w-full rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+    <!-- Mental Readiness & Recovery Summary -->
+    <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-sm flex flex-col gap-1.5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-label text-label-sm uppercase text-secondary flex items-center gap-1">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">psychology</span>
+          Mental Readiness
+        </span>
+        <span class="px-2 py-0.5 rounded-full font-label text-label-sm uppercase bg-discipline-green/15 text-discipline-green border border-discipline-green/40">Fresh / Optimal</span>
+      </div>
+      <div class="flex items-baseline justify-between gap-2">
+        <span class="font-headline text-title-lg text-on-surface tabular-nums">4.3 / 5</span>
+        <span class="font-mono text-label-sm text-discipline-green">3 check-ins • Improving</span>
+      </div>
+      <p class="font-body text-body-md text-on-surface-variant leading-snug">Athlete feels fresh and handles current training load well. Latest note: &#34;Nohy super, rýchle kolá&#34;</p>
+    </div>
+
+    <!-- Uploaded Workouts (Synced from Athlete) -->
+    <div class="flex flex-col gap-1">
+      <span class="font-label text-label-sm uppercase text-secondary">Uploaded Workouts (Synced from Athlete)</span>
+
+      <div class="flex items-center justify-between gap-2 rounded bg-surface-container-low px-gutter-sm py-1.5">
+        <span class="font-mono text-label-sm text-secondary tabular-nums shrink-0">02.01.2027</span>
+        <span class="font-body text-body-md text-on-surface truncate flex-1">Track Intervals • Polar — Nohy super, rýchle kolá</span>
+        <span class="font-mono text-label-sm px-1.5 py-0.5 rounded bg-primary-container/30 text-secondary shrink-0">5/5</span>
+        <span class="font-mono text-label-sm text-on-surface-variant shrink-0">Z4</span>
+        <span class="font-label text-label-sm uppercase text-discipline-green shrink-0">Done</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 rounded bg-surface-container-low px-gutter-sm py-1.5">
+        <span class="font-mono text-label-sm text-secondary tabular-nums shrink-0">01.01.2027</span>
+        <span class="font-body text-body-md text-on-surface truncate flex-1">Aerobic Tempo • Polar — Dobré tempo</span>
+        <span class="font-mono text-label-sm px-1.5 py-0.5 rounded bg-primary-container/30 text-secondary shrink-0">4/5</span>
+        <span class="font-mono text-label-sm text-on-surface-variant shrink-0">Z2</span>
+        <span class="font-label text-label-sm uppercase text-discipline-green shrink-0">Done</span>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 rounded bg-surface-container-low px-gutter-sm py-1.5">
+        <span class="font-mono text-label-sm text-secondary tabular-nums shrink-0">30.12.2026</span>
+        <span class="font-body text-body-md text-on-surface truncate flex-1">Gym Strength — Ťažšie nohy po sústredení</span>
+        <span class="font-mono text-label-sm px-1.5 py-0.5 rounded bg-primary-container/30 text-secondary shrink-0">4/5</span>
+        <span class="font-mono text-label-sm text-on-surface-variant shrink-0">Z3</span>
+        <span class="font-label text-label-sm uppercase text-discipline-green shrink-0">Done</span>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>
